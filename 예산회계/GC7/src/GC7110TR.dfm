@@ -1,0 +1,607 @@
+object GC7110SR: TGC7110SR
+  Left = 379
+  Top = 194
+  Width = 517
+  Height = 447
+  Caption = #54224#44592#47588#44033#51312#49436'('#44288#47532#48512#49436#50857') (GC7110SR)'
+  Color = clBtnFace
+  Font.Charset = HANGEUL_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = #44404#47548#52404
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = False
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 12
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 509
+    Height = 362
+    Align = alClient
+    BevelInner = bvRaised
+    BevelOuter = bvLowered
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 109
+      Top = 227
+      Width = 48
+      Height = 12
+      Caption = #49324#50857#48512#49436
+    end
+    object Label2: TLabel
+      Left = 109
+      Top = 187
+      Width = 48
+      Height = 12
+      Caption = #44288#47532#48512#49436
+    end
+    object Label5: TLabel
+      Left = 109
+      Top = 267
+      Width = 48
+      Height = 12
+      Caption = #44228#51221#44284#47785
+    end
+    object Label6: TLabel
+      Left = 237
+      Top = 267
+      Width = 8
+      Height = 13
+      Caption = '~'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label7: TLabel
+      Left = 106
+      Top = 150
+      Width = 52
+      Height = 12
+      Caption = #54924#44228#45380#46020
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlue
+      Font.Height = -12
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Panel5: TPanel
+      Left = 70
+      Top = 297
+      Width = 379
+      Height = 40
+      BevelOuter = bvNone
+      TabOrder = 1
+      Visible = False
+      object Label3: TLabel
+        Left = 40
+        Top = 13
+        Width = 54
+        Height = 12
+        Caption = #52376#48516#51068#51088' '
+      end
+      object Label4: TLabel
+        Left = 204
+        Top = 13
+        Width = 8
+        Height = 13
+        Caption = '~'
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object dtp_t: TDateTimePicker
+        Left = 217
+        Top = 9
+        Width = 96
+        Height = 20
+        Date = 36468.627180439800000000
+        Time = 36468.627180439800000000
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        TabOrder = 1
+      end
+      object dtp_f: TDateTimePicker
+        Left = 104
+        Top = 9
+        Width = 96
+        Height = 20
+        Date = 36468.627155671300000000
+        Time = 36468.627155671300000000
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        TabOrder = 0
+      end
+      object bbtnDateSelector: TBitBtn
+        Left = 318
+        Top = 9
+        Width = 20
+        Height = 20
+        Caption = #9679#9679#9679
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = 4227327
+        Font.Height = -4
+        Font.Name = #44404#47548#52404
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnClick = bbtnDateSelectorClick
+      end
+    end
+    object rg1: TRadioGroup
+      Left = 109
+      Top = 22
+      Width = 284
+      Height = 40
+      Caption = #52636#47141#49436#49885
+      Columns = 2
+      ItemIndex = 0
+      Items.Strings = (
+        #52376#48516#50696#51221#51088#49328
+        #52376#48516#50756#47308#51088#49328)
+      TabOrder = 0
+      OnClick = rg1Click
+    end
+    object rg2: TRadioGroup
+      Left = 109
+      Top = 82
+      Width = 284
+      Height = 40
+      Caption = #52376#48516#50696#51221#51088#49328' '#51221#47148#48169#48277
+      Columns = 2
+      ItemIndex = 0
+      Items.Strings = (
+        #49324#50857#48512#49436#48324
+        #44228#51221#48324)
+      TabOrder = 2
+    end
+    object ed_dept: TEdit
+      Left = 173
+      Top = 223
+      Width = 60
+      Height = 20
+      CharCase = ecUpperCase
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 3
+      OnExit = ed_deptExit
+      OnKeyPress = ed_deptKeyPress
+    end
+    object DBLCBoxCU: TDBLookupComboBox
+      Left = 234
+      Top = 223
+      Width = 160
+      Height = 20
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      KeyField = 'DEPT_CD'
+      ListField = 'DEPT_NM'
+      ListSource = GC7DMS.DSCU
+      TabOrder = 4
+      OnClick = DBLCBoxCUClick
+      OnKeyDown = DBLCBoxCUKeyDown
+      OnKeyPress = DBLCBoxCUKeyPress
+    end
+    object ed_mgtdept: TEdit
+      Left = 173
+      Top = 183
+      Width = 60
+      Height = 20
+      CharCase = ecUpperCase
+      Enabled = False
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 5
+    end
+    object st_mgtdeptnm: TStaticText
+      Left = 235
+      Top = 183
+      Width = 160
+      Height = 21
+      AutoSize = False
+      BorderStyle = sbsSingle
+      Color = clInfoBk
+      ParentColor = False
+      TabOrder = 6
+    end
+    object Edit1: TEdit
+      Left = 173
+      Top = 263
+      Width = 60
+      Height = 20
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 7
+      OnKeyPress = ed_deptKeyPress
+    end
+    object Edit2: TEdit
+      Left = 250
+      Top = 263
+      Width = 60
+      Height = 20
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 8
+      OnKeyPress = ed_deptKeyPress
+    end
+    object st_fisyr: TEdit
+      Left = 174
+      Top = 146
+      Width = 41
+      Height = 20
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 9
+      Text = '2004'
+    end
+    object UpDown2: TUpDown
+      Left = 215
+      Top = 146
+      Width = 15
+      Height = 20
+      Associate = st_fisyr
+      Min = 1900
+      Max = 2100
+      Position = 2004
+      TabOrder = 10
+      Thousands = False
+    end
+  end
+  object Panel2: TPanel
+    Left = 0
+    Top = 362
+    Width = 509
+    Height = 58
+    Align = alBottom
+    BevelInner = bvRaised
+    BevelOuter = bvLowered
+    TabOrder = 1
+    object BitBtn1: TBitBtn
+      Left = 391
+      Top = 12
+      Width = 100
+      Height = 35
+      Caption = #51333#47308
+      TabOrder = 0
+      OnClick = BitBtn1Click
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+    end
+    object Bbt_Preview: TBitBtn
+      Left = 12
+      Top = 12
+      Width = 100
+      Height = 35
+      Caption = #48120#47532#48372#44592
+      TabOrder = 1
+      OnClick = Bbt_PreviewClick
+      Glyph.Data = {
+        4E010000424D4E01000000000000760000002800000012000000120000000100
+        040000000000D800000000000000000000001000000010000000000000000000
+        BF0000BF000000BFBF00BF000000BF00BF00BFBF0000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00DDDDDDDDDDDD
+        DDDDDD000000DDDDDDDDDDDDDDDDDD000000D000000000000DD00D000000D0FF
+        FFFFFFFF0D000D000000D0FFFFFFF0000800DD000000D0FFFFFF0877808DDD00
+        0000D0FFFFF0877E880DDD000000D0FFFFF07777870DDD000000D0FFFFF07E77
+        870DDD000000D0FFFFF08EE7880DDD000000D0FFFFFF087780DDDD000000D0FF
+        FFFFF0000DDDDD000000D0FFFFFFFFFF0DDDDD000000D0FFFFFFF0000DDDDD00
+        0000D0FFFFFFF070DDDDDD000000D0FFFFFFF00DDDDDDD000000DD00000000DD
+        DDDDDD000000DDDDDDDDDDDDDDDDDD000000}
+    end
+    object Bbt_Print: TBitBtn
+      Left = 111
+      Top = 12
+      Width = 100
+      Height = 35
+      Caption = #52636#47141
+      TabOrder = 2
+      OnClick = Bbt_PreviewClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000130B0000130B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00300000000000
+        00033FFFFFFFFFFFFFFF0888888888888880777777777777777F088888888888
+        8880777777777777777F0000000000000000FFFFFFFFFFFFFFFF0F8F8F8F8F8F
+        8F80777777777777777F08F8F8F8F8F8F9F0777777777777777F0F8F8F8F8F8F
+        8F807777777777777F7F0000000000000000777777777777777F3330FFFFFFFF
+        03333337F3FFFF3F7F333330F0000F0F03333337F77773737F333330FFFFFFFF
+        03333337F3FF3FFF7F333330F00F000003333337F773777773333330FFFF0FF0
+        33333337F3FF7F3733333330F08F0F0333333337F7737F7333333330FFFF0033
+        33333337FFFF7733333333300000033333333337777773333333}
+      NumGlyphs = 2
+    end
+    object bbt_GWApprove: TBitBtn
+      Left = 210
+      Top = 12
+      Width = 100
+      Height = 35
+      Caption = 'GW '#44208#51116
+      TabOrder = 3
+      OnClick = Bbt_PreviewClick
+      Glyph.Data = {
+        76060000424D7606000000000000360400002800000017000000180000000100
+        08000000000040020000C40E0000C40E00000001000000000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000C0DCC000F0CA
+        A6000020400000206000002080000020A0000020C0000020E000004000000040
+        20000040400000406000004080000040A0000040C0000040E000006000000060
+        20000060400000606000006080000060A0000060C0000060E000008000000080
+        20000080400000806000008080000080A0000080C0000080E00000A0000000A0
+        200000A0400000A0600000A0800000A0A00000A0C00000A0E00000C0000000C0
+        200000C0400000C0600000C0800000C0A00000C0C00000C0E00000E0000000E0
+        200000E0400000E0600000E0800000E0A00000E0C00000E0E000400000004000
+        20004000400040006000400080004000A0004000C0004000E000402000004020
+        20004020400040206000402080004020A0004020C0004020E000404000004040
+        20004040400040406000404080004040A0004040C0004040E000406000004060
+        20004060400040606000406080004060A0004060C0004060E000408000004080
+        20004080400040806000408080004080A0004080C0004080E00040A0000040A0
+        200040A0400040A0600040A0800040A0A00040A0C00040A0E00040C0000040C0
+        200040C0400040C0600040C0800040C0A00040C0C00040C0E00040E0000040E0
+        200040E0400040E0600040E0800040E0A00040E0C00040E0E000800000008000
+        20008000400080006000800080008000A0008000C0008000E000802000008020
+        20008020400080206000802080008020A0008020C0008020E000804000008040
+        20008040400080406000804080008040A0008040C0008040E000806000008060
+        20008060400080606000806080008060A0008060C0008060E000808000008080
+        20008080400080806000808080008080A0008080C0008080E00080A0000080A0
+        200080A0400080A0600080A0800080A0A00080A0C00080A0E00080C0000080C0
+        200080C0400080C0600080C0800080C0A00080C0C00080C0E00080E0000080E0
+        200080E0400080E0600080E0800080E0A00080E0C00080E0E000C0000000C000
+        2000C0004000C0006000C0008000C000A000C000C000C000E000C0200000C020
+        2000C0204000C0206000C0208000C020A000C020C000C020E000C0400000C040
+        2000C0404000C0406000C0408000C040A000C040C000C040E000C0600000C060
+        2000C0604000C0606000C0608000C060A000C060C000C060E000C0800000C080
+        2000C0804000C0806000C0808000C080A000C080C000C080E000C0A00000C0A0
+        2000C0A04000C0A06000C0A08000C0A0A000C0A0C000C0A0E000C0C00000C0C0
+        2000C0C04000C0C06000C0C08000C0C0A000F0FBFF00A4A0A000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00070708070708
+        0808080807070707070808080708080807000707080808080807070708080707
+        0707070808070707080008070707070808080808070707070707070808080707
+        0700080708080807070808080807070708080708080708080800080808F7A4F7
+        ECECECF5F5ECECECEDF50707070707080800080807A4EC0909EBE3E299505099
+        9A9AF7F7070808070700080809ECECF4E399D9E2E2EBF4F3A250515AA4F50808
+        0800080809EC9A99D9E2E2EAEAEAEAF309099A519AAC07080700070808ECE198
+        E1E2EAEAEAEAEAF30909999A51ED07080800070708ECEAE1EAEAEAE2E2E1D9EB
+        EB090909A29AF5070700070808F4EBEAEAEAEBDA9A0909EBA2EBF409EB9AF508
+        080007080809F4EAEAE9E2E148999999999999999A9AA40708000807080909EC
+        EAEAE9E1E1E1E1E2E1E1E2E19A99A3080800080707070909F3EAF2EAE1E2EAE2
+        EAEAEAEBEB91ED08070008080707F509F4F3F3E1980909E2E1E1EAEAE299ED07
+        070007F60807EC090909F4EB999090E2EAEAEAE2E2EC09080700EF07080808F5
+        F5090909EBE1E2EAEAEAEBEB990909080800EF07080808F5F5090909F3EAE9EA
+        EAEAEAEBE20909080800070707080807F5090909F3F2E9E9EAEAE2EBECF50708
+        08000707070808070707F5090909F3F3EBEAF4F409F507070700070707080808
+        070707F5EDECABECF4F4F4EC07F7070707000707070808080808080707080808
+        0807F7F707F70708080008080707070708080808070708080808080808080808
+        0700080807070707070807080807080807080808070808070700}
+    end
+  end
+  object CDS: TADOQuery
+    Connection = GC7DMS.ADOConnection1
+    CursorType = ctStatic
+    LockType = ltBatchOptimistic
+    OnCalcFields = CDSCalcFields
+    Parameters = <>
+    SQL.Strings = (
+      ' SELECT'
+      '      A.MGTNO             MGTNO,'
+      '      A.ACCT_CD           ACCT_CD,'
+      '      A.ACCT_NM           ACCT_NM,'
+      '      A.MODEL_NM          MODEL_NM,'
+      '      A.SZ                SZ,'
+      '      A.UNT               UNT,'
+      '      A.ACQ_DTE           ACQ_DTE,'
+      '      SUM(B.ACQ_PRC)      ACQ_PRC,'
+      '      A.ASSET_OPER_DEPT   ASSET_OPER_DEPT,'
+      '      A.DEPT_NM           DEPT_NM,'
+      '      CONVERT(VARCHAR(4), A.ENDUYR)            ENDUYR,'
+      '      A.DEAL_DTE          DEAL_DTE,'
+      '      MAX(A.DEAL_RQ_DTE)  DEAL_RQ_DTE,'
+      '      SUM(B.DEAL_MONY)    DEAL_MONY,'
+      '      SUM(C.PRE_DPRC_SUM) PRE_DPRC_SUM,'
+      '      SUM(C.DPRC01)       DPRC01,'
+      '      SUM(C.DPRC02)       DPRC02,'
+      '      SUM(C.DPRC03)       DPRC03,'
+      '      SUM(C.DPRC04)       DPRC04,'
+      '      SUM(C.DPRC05)       DPRC05,'
+      '      SUM(C.DPRC06)       DPRC06,'
+      '      SUM(C.DPRC07)       DPRC07,'
+      '      SUM(C.DPRC08)       DPRC08,'
+      '      SUM(C.DPRC09)       DPRC09,'
+      '      SUM(C.DPRC10)       DPRC10,'
+      '      SUM(C.DPRC11)       DPRC11,'
+      '      SUM(C.DPRC12)       DPRC12,'
+      '      1.0                 QTY,'
+      '      0.0                 REMAIN,'
+      '      0.0                 SSUM,'
+      '      0.0                 BENEFIT,'
+      '      B.JUNK_NO           JUNK_NO,'
+      
+        '      (SELECT REASON FROM GCJUNKRT WHERE JUNK_NO = B.JUNK_NO) RE' +
+        'ASON'
+      ' FROM'
+      '      (SELECT'
+      
+        '         A.MGTNO, A.ACCT_CD, A.MODEL_NM, A.SZ, A.UNT, A.ACQ_DTE,' +
+        ' A.DEAL_DTE,'
+      
+        '         A.DEAL_RQ_DTE, B.ASSET_OPER_DEPT, B.ENDUYR, C.ACCT_NM, ' +
+        'D.DEPT_NM'
+      '       FROM GCFXASDT A, GCFXASTT B, GCCACCTT C, CCDEPART D'
+      '       WHERE 1=0'
+      '      ) A,'
+      '      GCFXASDT B,'
+      '      GCFADYDT C'
+      ' WHERE 1=0'
+      
+        ' GROUP BY A.MGTNO, A.ACCT_CD, A.ACCT_NM, A.MODEL_NM, A.SZ, A.UNT' +
+        ', A.ACQ_DTE,'
+      
+        '          A.ASSET_OPER_DEPT, A.DEPT_NM, A.DEAL_DTE, A.ENDUYR, B.' +
+        'JUNK_NO'
+      ' ORDER BY A.ASSET_OPER_DEPT, A.ACCT_CD, A.MGTNO')
+    Left = 438
+    Top = 54
+    object CDSMGTNO: TStringField
+      FieldName = 'MGTNO'
+    end
+    object CDSACCT_CD: TStringField
+      FieldName = 'ACCT_CD'
+      Size = 9
+    end
+    object CDSACCT_NM: TStringField
+      FieldName = 'ACCT_NM'
+      Size = 30
+    end
+    object CDSMODEL_NM: TStringField
+      FieldName = 'MODEL_NM'
+      Size = 50
+    end
+    object CDSSZ: TStringField
+      FieldName = 'SZ'
+      Size = 40
+    end
+    object CDSUNT: TStringField
+      FieldName = 'UNT'
+    end
+    object CDSACQ_DTE: TStringField
+      FieldName = 'ACQ_DTE'
+    end
+    object CDSACQ_PRC: TFloatField
+      FieldName = 'ACQ_PRC'
+    end
+    object CDSASSET_OPER_DEPT: TStringField
+      FieldName = 'ASSET_OPER_DEPT'
+    end
+    object CDSDEPT_NM: TStringField
+      FieldName = 'DEPT_NM'
+    end
+    object CDSENDUYR: TStringField
+      FieldName = 'ENDUYR'
+    end
+    object CDSDEAL_DTE: TStringField
+      FieldName = 'DEAL_DTE'
+      EditMask = '####-##-##;0;'
+    end
+    object CDSDEAL_MONY: TFloatField
+      FieldName = 'DEAL_MONY'
+    end
+    object CDSPRE_DPRC_SUM: TFloatField
+      FieldName = 'PRE_DPRC_SUM'
+    end
+    object CDSDPRC01: TFloatField
+      FieldName = 'DPRC01'
+    end
+    object CDSDPRC02: TFloatField
+      FieldName = 'DPRC02'
+    end
+    object CDSDPRC03: TFloatField
+      FieldName = 'DPRC03'
+    end
+    object CDSDPRC04: TFloatField
+      FieldName = 'DPRC04'
+    end
+    object CDSDPRC05: TFloatField
+      FieldName = 'DPRC05'
+    end
+    object CDSDPRC06: TFloatField
+      FieldName = 'DPRC06'
+    end
+    object CDSDPRC07: TFloatField
+      FieldName = 'DPRC07'
+    end
+    object CDSDPRC08: TFloatField
+      FieldName = 'DPRC08'
+    end
+    object CDSDPRC09: TFloatField
+      FieldName = 'DPRC09'
+    end
+    object CDSDPRC10: TFloatField
+      FieldName = 'DPRC10'
+    end
+    object CDSDPRC11: TFloatField
+      FieldName = 'DPRC11'
+    end
+    object CDSDPRC12: TFloatField
+      FieldName = 'DPRC12'
+    end
+    object CDSQTY: TFloatField
+      FieldName = 'QTY'
+    end
+    object CDSREMAIN: TFloatField
+      FieldName = 'REMAIN'
+    end
+    object CDSSSUM: TFloatField
+      FieldName = 'SSUM'
+    end
+    object CDSBENEFIT: TFloatField
+      FieldName = 'BENEFIT'
+    end
+    object CDSca_remain: TFloatField
+      FieldKind = fkCalculated
+      FieldName = 'ca_remain'
+      Calculated = True
+    end
+    object CDSca_ssum: TFloatField
+      FieldKind = fkCalculated
+      FieldName = 'ca_ssum'
+      Calculated = True
+    end
+    object CDSca_benefit: TFloatField
+      FieldKind = fkCalculated
+      FieldName = 'ca_benefit'
+      Calculated = True
+    end
+    object CDSJUNK_NO: TStringField
+      FieldName = 'JUNK_NO'
+      Size = 17
+    end
+    object CDSREASON: TStringField
+      FieldName = 'REASON'
+      Size = 255
+    end
+    object CDSDEAL_RQ_DTE: TStringField
+      FieldName = 'DEAL_RQ_DTE'
+      EditMask = '####-##-##;0;'
+      Size = 10
+    end
+  end
+end

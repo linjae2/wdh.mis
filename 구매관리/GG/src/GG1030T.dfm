@@ -1,0 +1,444 @@
+object GG1030S0: TGG1030S0
+  Left = 340
+  Top = 268
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'GG1030S0-'#51109#48708#47785#47197#51312#54924
+  ClientHeight = 536
+  ClientWidth = 892
+  Color = clBtnFace
+  Font.Charset = HANGEUL_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = #44404#47548#52404
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = False
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 892
+    Height = 57
+    Align = alTop
+    BevelInner = bvLowered
+    TabOrder = 0
+    object lb_SeekChar: TLabel
+      Left = 309
+      Top = 34
+      Width = 79
+      Height = 15
+      Alignment = taCenter
+      AutoSize = False
+      Caption = #51109#48708' '#48264#54840
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlue
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label1: TLabel
+      Left = 316
+      Top = 12
+      Width = 63
+      Height = 13
+      Caption = #49324#50857' '#48512#49436
+    end
+    object SpeedButton1: TSpeedButton
+      Left = 566
+      Top = 31
+      Width = 23
+      Height = 21
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000C40E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00000000
+        7F7F000000BFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000007F7F7F7F00BFBF
+        BFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBF000000007F7F7F7F00BFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBF000000007F7F7F7F00BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00
+        0000BFBFBFBFBFBFBFBFBFBFBFBF0000000000000000000000007F7F7FBFBFBF
+        000000FFFFFF7F7F00BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBF
+        BFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBF0000000000007F7F0000
+        0000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBF
+        000000BFBFBFFFFF00FFFFFFFFFFFFFFFFFFFFFF00000000000000BFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000BFBFBFFF
+        FF00FFFF00BFBFBF7F7F007F7F00FFFFFFFFFF000000007F7F7FBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00BFBFBF7F7F00FFFFFFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFFFFFFFF00FFFF00
+        FFFF00FFFF007F7F00FFFFFFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFFFFFFFF00FFFF00FFFFFFFF
+        FF00BFBFBFFFFFFFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBFFFFF00FFFFFFFFFF00FFFF00FFFF00FFFF
+        00FFFF00000000000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00
+        0000BFBFBF000000000000BFBFBFFFFF00FFFFFFFFFFFFFFFFFFFFFF00BFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBF
+        BFBFBFBF000000000000BFBFBFFFFF00FFFF00BFBFBFBFBFBF000000BFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBF
+        BFBFBF000000BFBFBF000000000000000000000000BFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+      OnClick = SpeedButton1Click
+    end
+    object ed_SeekChar: TEdit
+      Left = 401
+      Top = 31
+      Width = 163
+      Height = 21
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ParentFont = False
+      TabOrder = 2
+    end
+    object bbt_Exit: TBitBtn
+      Left = 772
+      Top = 11
+      Width = 89
+      Height = 34
+      Caption = #51333#47308'(&X)'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 5
+      OnClick = bbt_ExitClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+      NumGlyphs = 2
+      Spacing = 7
+    end
+    object bbt_Query: TBitBtn
+      Left = 670
+      Top = 11
+      Width = 89
+      Height = 34
+      Caption = #51312#54924
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clRed
+      Font.Height = -13
+      Font.Name = #44404#47548
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 4
+      OnClick = bbt_QueryClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333300000000
+        0000333377777777777733330FFFFFFFFFF033337F3FFF3F3FF733330F000F0F
+        00F033337F777373773733330FFFFFFFFFF033337F3FF3FF3FF733330F00F00F
+        00F033337F773773773733330FFFFFFFFFF033337FF3333FF3F7333300FFFF00
+        F0F03333773FF377F7373330FB00F0F0FFF0333733773737F3F7330FB0BF0FB0
+        F0F0337337337337373730FBFBF0FB0FFFF037F333373373333730BFBF0FB0FF
+        FFF037F3337337333FF700FBFBFB0FFF000077F333337FF37777E0BFBFB000FF
+        0FF077FF3337773F7F37EE0BFB0BFB0F0F03777FF3733F737F73EEE0BFBF00FF
+        00337777FFFF77FF7733EEEE0000000003337777777777777333}
+      NumGlyphs = 2
+      Spacing = 7
+    end
+    object rg_Seek: TRadioGroup
+      Left = 9
+      Top = 7
+      Width = 221
+      Height = 41
+      Caption = #51312#54924#49692#49436
+      Columns = 5
+      ItemIndex = 0
+      Items.Strings = (
+        #51109#48708#48264#54840
+        #51109#48708#47749
+        #46020#51077#51068#51088
+        #51228#51312#54924#49324
+        #45824#47532#51216)
+      TabOrder = 3
+      Visible = False
+      OnClick = rg_SeekClick
+    end
+    object ed_req_dept: TEdit
+      Left = 402
+      Top = 8
+      Width = 96
+      Height = 21
+      CharCase = ecUpperCase
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548
+      Font.Style = []
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ParentFont = False
+      TabOrder = 0
+      OnExit = ed_req_deptExit
+      OnKeyPress = ed_req_deptKeyPress
+    end
+    object DBLuCbo: TDBLookupComboBox
+      Left = 498
+      Top = 8
+      Width = 151
+      Height = 21
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      KeyField = 'DEPT_CD'
+      ListField = 'DEPT_NM'
+      ListSource = GGDMS.DS_USE
+      ParentFont = False
+      TabOrder = 1
+      OnClick = DBLuCboClick
+    end
+  end
+  object DBGrid1: TDBGrid
+    Left = 0
+    Top = 57
+    Width = 892
+    Height = 479
+    Align = alClient
+    DataSource = DS_LIST
+    ImeName = #54620#44397#50612'('#54620#44544')'
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+    TabOrder = 1
+    TitleFont.Charset = HANGEUL_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -13
+    TitleFont.Name = #44404#47548#52404
+    TitleFont.Style = []
+    Columns = <
+      item
+        Color = clInfoBk
+        Expanded = False
+        FieldName = 'MGTNO'
+        Title.Alignment = taCenter
+        Title.Caption = #51109#48708#48264#54840
+        Width = 75
+        Visible = True
+      end
+      item
+        Color = clInfoBk
+        Expanded = False
+        FieldName = 'MODEL_NM'
+        Title.Alignment = taCenter
+        Title.Caption = #51109#48708#47749
+        Width = 158
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'SZ'
+        Title.Alignment = taCenter
+        Title.Caption = #44508#44201
+        Width = 108
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ACQ_PRC'
+        Title.Alignment = taCenter
+        Title.Caption = #52712#46301#44552#50529
+        Width = 95
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ACQ_DTE'
+        Title.Alignment = taCenter
+        Title.Caption = #46020#51077#51068#51088
+        Width = 75
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'SET_END_DTE'
+        Title.Alignment = taCenter
+        Title.Caption = #49444#52824#50756#47308#51068
+        Width = 75
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'MAKER_NM'
+        Title.Alignment = taCenter
+        Title.Caption = #51228#51312#54924#49324
+        Width = 100
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'VENDOR_NM'
+        Title.Alignment = taCenter
+        Title.Caption = #45824#47532#51216
+        Width = 92
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ASSET_FRCT_CD'
+        Title.Alignment = taCenter
+        Title.Caption = #51088#49328#49345#53468
+        Width = 135
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ACCT_CD'
+        Visible = True
+      end>
+  end
+  object DS_LIST: TDataSource
+    DataSet = CDSET_LIST
+    Left = 640
+    Top = 192
+  end
+  object CDSET_LIST: TADOQuery
+    Connection = GGDMS.ADOConnection1
+    LockType = ltBatchOptimistic
+    Parameters = <>
+    SQL.Strings = (
+      'select A.MGTNO           MGTNO,             /*'#51109#48708#44288#47532#48264#54840'*/'
+      '       B.ACQ_DTE         ACQ_DTE,           /*'#52712#46301#51068#51088'*/'
+      '       B.MODEL_NM        MODEL_NM,          /*'#47932#54408#47749'*/'
+      '       B.SZ              SZ,                /*'#44508#44201'*/'
+      '       A.ACCT_CD         ACCT_CD,           /*'#44228#51221'*/'
+      '       A.ASSET_OPER_DEPT ASSET_OPER_DEPT,   /*'#49444#52824#48512#49436'*/'
+      '       A.POS_CD          POS_CD,            /*'#50948#52824'*/'
+      '       B.ACQ_PRC         ACQ_PRC,           /*'#52712#46301#44032#50529'*/'
+      '       A.ASSET_FRCT_CD   ASSET_FRCT_CD,     /*'#51088#49328#48516#47448#53076#46300'*/'
+      '       B.ASSET_ACQ_CD    ASSET_ACQ_CD,      /*'#52712#46301#44396#48516#53076#46300'*/'
+      '       B.MAKER_CD        MAKER_CD,          /*'#51228#51312#54924#49324'*/'
+      '       C.MAKER_NM        MAKER_NM,'
+      '       B.SERIAL_NO       SERIAL_NO,         /*'#51228#51089#48264#54840'*/'
+      '       B.VENDOR_CD       VENDOR_CD,'
+      '       D.VENDOR_NM       VENDOR_NM,'
+      '       E.SET_END_DTE    SET_END_DTE'
+      ' from GCFXASTT A, GCFXASDT B, GEMANCOT C, GEVNDIFT D, GGABASET E'
+      'where A.MGTNO     = B.MGTNO'
+      '  and B.SEQNO     = 1'
+      '  and A.MGTNO     = E.EQUIP_MGTNO'
+      '  and B.MAKER_CD *= C.MAKER_CD'
+      '  and B.VENDOR_CD*= D.VENDOR_CD')
+    Left = 560
+    Top = 192
+    object CDSET_LISTMGTNO: TStringField
+      FieldName = 'MGTNO'
+      Size = 9
+    end
+    object CDSET_LISTACQ_DTE: TStringField
+      FieldName = 'ACQ_DTE'
+      Size = 10
+    end
+    object CDSET_LISTMODEL_NM: TStringField
+      FieldName = 'MODEL_NM'
+      Size = 60
+    end
+    object CDSET_LISTSZ: TStringField
+      FieldName = 'SZ'
+      Size = 30
+    end
+    object CDSET_LISTACCT_CD: TStringField
+      FieldName = 'ACCT_CD'
+      Size = 9
+    end
+    object CDSET_LISTASSET_OPER_DEPT: TStringField
+      FieldName = 'ASSET_OPER_DEPT'
+      Size = 5
+    end
+    object CDSET_LISTPOS_CD: TStringField
+      FieldName = 'POS_CD'
+      Size = 10
+    end
+    object CDSET_LISTACQ_PRC: TBCDField
+      FieldName = 'ACQ_PRC'
+      Precision = 16
+      Size = 2
+    end
+    object CDSET_LISTASSET_FRCT_CD: TStringField
+      FieldName = 'ASSET_FRCT_CD'
+      Size = 6
+    end
+    object CDSET_LISTASSET_ACQ_CD: TStringField
+      FieldName = 'ASSET_ACQ_CD'
+      Size = 2
+    end
+    object CDSET_LISTMAKER_CD: TStringField
+      FieldName = 'MAKER_CD'
+      Size = 5
+    end
+    object CDSET_LISTMAKER_NM: TStringField
+      FieldName = 'MAKER_NM'
+      Size = 40
+    end
+    object CDSET_LISTSERIAL_NO: TStringField
+      FieldName = 'SERIAL_NO'
+    end
+    object CDSET_LISTVENDOR_CD: TStringField
+      FieldName = 'VENDOR_CD'
+      Size = 5
+    end
+    object CDSET_LISTVENDOR_NM: TStringField
+      FieldName = 'VENDOR_NM'
+      Size = 40
+    end
+    object CDSET_LISTSET_END_DTE: TStringField
+      FieldName = 'SET_END_DTE'
+      Size = 10
+    end
+  end
+end

@@ -1,0 +1,1 @@
+convert -i -t -s *.*

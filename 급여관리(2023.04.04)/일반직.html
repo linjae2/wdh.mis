@@ -1,0 +1,223 @@
+<!-- rec_jobtype_1 일반직-->
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=euc-kr">
+<title>급여명세서</title>
+<style type="text/css">
+<!--
+.ct_header{font-size: 18pt; font-weight: bold; }
+.ct_title {font-size: 9pt; font-weight: bold; }
+
+table.pay  {
+  background: white;
+  font-size: 8pt;
+ }
+table.pay th    {
+  font-size: 9pt; font-weight: bold;
+  padding:5px 0px;
+  border-width=1px 1px 1px 1px; border-style=solid; border-color: black;
+  background-color: #4E4E4E;
+  color: white
+ }
+
+table.pay td    {
+  text-align=right;
+  padding-top:4px;
+ }
+
+td.ctx    {
+  padding-right:45px;
+  border-width=0px 1px 1px 0px; border-style=solid; border-color: black;
+  background-color: white;
+ }
+
+td.pay_title    {
+  font-weight: bold;
+  padding-right:10px;
+  border-width=0px 1px 1px 1px; border-style=solid; border-color: black;
+  background-color: #EEDEEE
+ }
+
+
+-->
+</style>
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red">
+<div align="center">
+<table width="676" border="0" cellpadding="0" cellspacing="0">
+  <tr><td width="676" align="left"><div align="left"></div>
+    <table width="99%" height="79" border="0" cellpadding="0" cellspacing="0">
+      <tr><td width="672" height="79" align="center" nowrap class="ct_header">@YEAR년 &nbsp;@M월 급여 지급 명세서</td></tr>
+      </table></td>
+  </tr>
+  <tr><td>
+    <table width="673" border="0" cellpadding="2" cellspacing="0">
+        <tr>
+          <td width="79" align="center" class="ct_title">개인 번호</td>
+          <td width="140" align="left" class="ct_title">@ID</td>
+          <td width="70" align="center" class="ct_title">성&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;명</td>
+          <td width="118" align="left" class="ct_title">@NM</td>
+          <td width="77" align="center" class="ct_title">소&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;속</td>
+	  <td width="200" align="left" class="ct_title">@COST_UNT_NAME</td>
+        </tr>                                                                
+        <tr>                                                                 
+          <td width="79" align="center" class="ct_title">직&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;종</td>
+          <td colspan="3" align="left" class="ct_title">@JOBTYPE</td>
+          <td width="77" align="center" class="ct_title">직&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;급</td>
+          <td width="200" align="left" class="ct_title">@POSRK</td>
+        </tr>                                                                
+    </table>
+    <br></td></tr>
+  <tr><td valign=top>
+    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+      <tr><td width=50% align=left valign=top rowspan=2>
+        <table class=pay width=95% cellpadding="0" cellspacing="0"><tr>
+	  <th height=20 width="158">지 급 내 역</th>
+	  <th>지 급 액</th></tr>
+
+          <tr><td class="pay_title">기본급여</td>
+	  <td class="ctx">@PYMT_BON</td></tr>
+
+          <tr><td class="pay_title">장애인진료(지원)수당</td>
+	  <td class="ctx">@OTH5_ALW</td></tr>
+
+          <tr><td class="pay_title">직제수당</td>
+	  <td class="ctx">@DUTY_ALW</td></tr>
+
+          <tr><td class="pay_title">가족수당</td>
+	  <td class="ctx">@FAMLY_ALW</td></tr>
+
+          <tr><td class="pay_title">시간외수당</td>
+	  <td class="ctx">@OT_ALW</td></tr>
+
+          <tr><td class="pay_title">휴일근무수당</td>
+	  <td class="ctx">@HOLI_ALW</td></tr>
+
+          <tr><td class="pay_title">연월차수당</td>
+	  <td class="ctx">@NOREST_ALW</td></tr>
+
+          <tr><td class="pay_title">행사지원수당</td>
+	  <td class="ctx">@SDAY_ALW</td></tr>
+
+          <tr><td class="pay_title">생휴공제</td>
+	  <td class="ctx">@OTH_D_MN2</td></tr>
+
+          <tr><td class="pay_title">성과급</td>
+	  <td class="ctx">@BNS</td></tr>
+
+          <tr><td class="pay_title">특별상여</td>
+	  <td class="ctx">@SPC_BNS</td></tr>
+
+          <tr><td class="pay_title">명절효도비</td>
+	  <td class="ctx">@TVAC_BON</td></tr>
+
+          <tr><td class="pay_title">여름휴가비</td>
+	  <td class="ctx">@STVAC_BON</td></tr>
+
+          <tr><td class="pay_title">선택적복지</td>
+	  <td class="ctx">@WFARE_ALW</td></tr>
+
+          <tr><td class="pay_title">기본급여소급액</td>
+	  <td class="ctx">@OTHER_PY3</td></tr>
+
+          <tr><td class="pay_title">시간외 및<br>휴일근무수당소급액</td>
+	  <td class="ctx">&nbsp;</td></tr>
+
+          <tr><td class="pay_title">장기근속수당</td>
+	  <td class="ctx">@LTERM_ALW</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+
+          <tr><td height=120>&nbsp;</td>
+	  <td>&nbsp;</td></tr>
+
+          <tr><td height=40 width="158" class="pay_title" style="border-top:solid 1px">급여총액</td>
+	  <td class="ctx" style="border-top:solid 1px">@PY_T_SUM</td></tr>
+	</table></td>
+      <td width=50% align=right valign=top>
+        <table class=pay width=95% cellpadding="0" cellspacing="0"><tr>
+	  <th height=20 width="158">공 제 내 역</th>
+	  <th>공 제 액</th></tr>
+
+          <tr><td class="pay_title">소득세</td>
+	  <td class="ctx">@CALC_GATAX</td></tr>
+
+          <tr><td class="pay_title">주민세</td>
+	  <td class="ctx">@CALC_RES</td></tr>
+
+          <tr><td class="pay_title">건강보험</td>
+	  <td class="ctx">@SPARE_2</td></tr>
+
+          <tr><td class="pay_title">장기요양보험</td>
+	  <td class="ctx">@SPARE_1</td></tr>
+
+          <tr><td class="pay_title">국민연금</td>
+	  <td class="ctx">@NPEN_MONY</td></tr>
+
+          <tr><td class="pay_title">고용보험</td>
+	  <td class="ctx">@EMP_INS</td></tr>
+
+          <tr><td class="pay_title">채권압류금</td>
+	  <td class="ctx">@CREDIT_FS</td></tr>
+
+          <tr><td class="pay_title">기타공제</td>
+	  <td class="ctx">@OTH_D_MN1</td></tr>
+
+          <tr><td class="pay_title">건강보험연말정산</td>
+	  <td class="ctx">&nbsp;</td></tr>
+
+          <tr><td class="pay_title">연말정산소득세</td>
+	  <td class="ctx">@RETCOM_ALW</td></tr>
+
+          <tr><td class="pay_title">연말정산주민세</td>
+	  <td class="ctx">@RETCOM_D_MN</td></tr>
+
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td class="pay_title">&nbsp;</td>
+	  <td class="ctx">&nbsp;</td></tr>
+          <tr><td height=40 class="pay_title">공제액계</td>
+	  <td class="ctx">@D_MONY_SUM</td></tr>
+
+          <tr><td height=20>&nbsp;</td>
+	  <td>&nbsp;</td></tr>
+
+	  <tr><td height=40 width="158" class="pay_title" style="border-top:solid 1px">실수령액</td>
+	  <td class="ctx" style="border-top:solid 1px">@NETINCOM</td></tr>
+
+          <tr><td>&nbsp;</td>
+	  <td>&nbsp;</td></tr>
+          <tr><td colspan=2 style="text-align:left">은행구좌번호 : @PY_BOOK_1</td></tr>
+          <tr><td>&nbsp;</td>
+	  <td>&nbsp;</td></tr>
+	</table></td>
+      </tr>
+      <tr><td valign=bottom align=center>
+        <table width=85% height=100% border=0 cellpadding="0" cellspacing="0">
+        <tr><td height=200 valign=top style="font-size:9pt;">@DOC</td></tr>
+        <tr><td>&nbsp;</td></tr></table>
+    </table></td></tr>
+
+    <tr><td height=100>
+        <table width=100% height=100% border=0 cellpadding="0" cellspacing="0">
+        <tr><td>&nbsp;</td><td align=right>
+ 	  <span style="font-size:8pt;"><strong><em>※ 귀하의 노고에 진심으로 감사드립니다.</em></strong></span><br><br>
+          <img src="http://www.sdh.go.kr/img/logo.gif" width="255" height="49"></td></tr>
+        </table>
+    </td></tr>
+</table>
+</body>
+</html>

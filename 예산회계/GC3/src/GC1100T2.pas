@@ -1,0 +1,458 @@
+unit GC1100T2;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, myDialogs,
+  StdCtrls, ComCtrls, ExtCtrls, Grids, DBGrids, Buttons, Mask,
+  DBCtrls, Db, DBClient, QuickRpt, Qrctrls;
+
+type
+  TGC1100S2 = class(TForm)
+    QuickRep1: TQuickRep;
+    SBand1: TQRBand;
+    QRShape7: TQRShape;
+    QRShape8: TQRShape;
+    QRLabel11: TQRLabel;
+    ChildBand2: TQRChildBand;
+    QRLabel2: TQRLabel;
+    PAGE: TQRLabel;
+    QRSubDetail1: TQRSubDetail;
+    QRShape35: TQRShape;
+    QRShape34: TQRShape;
+    QRDBText3: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRShape46: TQRShape;
+    QRDBText1: TQRDBText;
+    QRShape47: TQRShape;
+    QRDBText4: TQRDBText;
+    QRBand1: TQRBand;
+    qrs_total: TQRShape;
+    qrl_Total: TQRLabel;
+    qrs_Dtotal: TQRShape;
+    qrs_Ctotal: TQRShape;
+    qrl_Dtotal: TQRExpr;
+    qrl_Ctotal: TQRExpr;
+    QRL_End: TQRLabel;
+    SummaryBand1: TQRBand;
+    DBand1: TQRBand;
+    QRLabel1: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel29: TQRLabel;
+    QRShape1: TQRShape;
+    QRShape2: TQRShape;
+    QRShape3: TQRShape;
+    QRShape4: TQRShape;
+    QRLabel13: TQRLabel;
+    QRDBText6: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRL_VendorNm: TQRLabel;
+    QRLSheetNo: TQRLabel;
+    QRLabel3: TQRLabel;
+    QRShape5: TQRShape;
+    QRDBText9: TQRDBText;
+    QRShape41: TQRShape;
+    QRLabel24: TQRLabel;
+    QRShape45: TQRShape;
+    QRLabel25: TQRLabel;
+    QRShape44: TQRShape;
+    QRShape6: TQRShape;
+    QRLabel22: TQRLabel;
+    QRLgejng: TQRLabel;
+    QRShape9: TQRShape;
+    QRLabel9: TQRLabel;
+    QRShape10: TQRShape;
+    QRDBText12: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRL_Title: TQRLabel;
+    ChildBand1: TQRChildBand;
+    QRShape11: TQRShape;
+    QRShape12: TQRShape;
+    QRShape13: TQRShape;
+    QRL_TOT: TQRLabel;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    QRB_4: TQRShape;
+    QRB_3: TQRShape;
+    QRB_2: TQRShape;
+    QRB_1: TQRShape;
+    QRS_4: TQRShape;
+    QRS_3: TQRShape;
+    QRS_2: TQRShape;
+    QRS_1: TQRShape;
+    Qrl_4: TQRLabel;
+    Qrl_3: TQRLabel;
+    Qrl_2: TQRLabel;
+    Qrl_1: TQRLabel;
+    QRB_5: TQRShape;
+    QRS_5: TQRShape;
+    Qrl_5: TQRLabel;
+    QRB_6: TQRShape;
+    QRS_6: TQRShape;
+    Qrl_6: TQRLabel;
+    QRNo: TQRLabel;
+    qrlbl_PreConfirm: TQRLabel;
+    QRShp: TQRShape;
+    procedure DBand1BeforePrint(Sender: TQRCustomBand;
+      var PrintBand: Boolean);
+    procedure qrl_DtotalPrint(sender: TObject; var Value: string);
+    procedure qrl_CtotalPrint(sender: TObject; var Value: string);
+    procedure ChildBand2BeforePrint(Sender: TQRCustomBand;
+      var PrintBand: Boolean);
+    procedure DBand1AfterPrint(Sender: TQRCustomBand;
+      BandPrinted: Boolean);
+    procedure QuickRep1NeedData(Sender: TObject; var MoreData: Boolean);
+    procedure SummaryBand1AfterPrint(Sender: TQRCustomBand;
+      BandPrinted: Boolean);
+    procedure QRLSheetNoPrint(sender: TObject; var Value: string);
+    procedure QRLcom_4Print(sender: TObject; var Value: string);
+    procedure QRExpr3Print(sender: TObject; var Value: string);
+    procedure QRExpr4Print(sender: TObject; var Value: string);
+    procedure QuickRep1BeforePrint(Sender: TCustomQuickRep;
+      var PrintReport: Boolean);
+    procedure QRSubDetail1AfterPrint(Sender: TQRCustomBand;
+      BandPrinted: Boolean);
+    procedure ChildBand1AfterPrint(Sender: TQRCustomBand;
+      BandPrinted: Boolean);
+    procedure QRBand1AfterPrint(Sender: TQRCustomBand;
+      BandPrinted: Boolean);
+    procedure QRSubDetail1BeforePrint(Sender: TQRCustomBand;
+      var PrintBand: Boolean);
+    procedure QRNoPrint(sender: TObject; var Value: string);
+    procedure QRDBText2Print(sender: TObject; var Value: string);
+    procedure QRDBText12Print(sender: TObject; var Value: string);
+  private
+    { Private declarations }
+    D_Mony, C_Mony: Currency;
+    D_Mony1, C_Mony1: Currency;
+    fPAGE: Integer;
+    fSheetNo: string;
+    fCheckNo: string;
+    fNo: Integer;
+    procedure ControlEnabled(bTF: Boolean);
+  public
+    { Public declarations }
+  end;
+
+var
+  GC1100S2: TGC1100S2;
+
+implementation
+
+uses GC1100T, GCCommon;
+
+{$R *.DFM}
+
+procedure TGC1100S2.QuickRep1BeforePrint(Sender: TCustomQuickRep;
+  var PrintReport: Boolean);
+begin
+  D_Mony := 0;
+  C_Mony := 0;
+  D_Mony1 := 0;
+  C_Mony1 := 0;
+  ChildBand1.Height := 0;
+end;
+
+// 타이틀 출력
+
+procedure TGC1100S2.DBand1BeforePrint(Sender: TQRCustomBand;
+  var PrintBand: Boolean);
+var
+  wSlpCd: string;
+  wCnt: Integer;
+  i: Integer;
+  wName: array[1..6] of string;
+begin
+  if (DBand1.Height < 365) then Exit;
+
+  // 관리부장결재체크
+//  wCheck := GC1100S.chk_Bujang.Checked;
+  wSlpCd := GC1100S.CDSet1.FieldByName('SLP_CD').AsString;
+  wCnt := 0;
+
+  // 상호
+  GC1100S.DBLCBoxVC.KeyValue := QRSubDetail1.DataSet.FieldByName('VENDOR').AsString;
+  QRL_VendorNm.Caption := GC1100S.DBLCBoxVC.Text + '(' +
+    QRSubDetail1.DataSet.FieldByName('VENDOR').AsString + ')';
+
+  // 타이틀 출력
+  if GC1100S.CDSet1.Locate('ACCT_CD', '11291', [loCaseInsensitive]) then begin
+    if (GC1100S.CDSet3.FieldByName('SLP_CD').AsString = '2') then
+      QRL_Title.Caption := '전도금지출결의서'
+    else QRL_Title.Caption := '전도금정산서';
+    GC1100S.CDSet1.First;
+  end
+  else
+    QRL_Title.Caption := GC1100S.CDSet3.FieldByName('c_TITLE').AsString;
+
+  // 수입/지출/대체에 따른 결재라인 생성
+  wName[1] := '원장';
+  wName[2] := '관리부장';
+
+  // 수입/지출/대체에 따른 결재라인 생성
+  if (wSlpCd = '1') or (QRL_Title.Caption = '전도금정산서') then begin
+    wCnt := 5;
+    wName[3] := '과장';
+    wName[4] := '계장';
+    wName[5] := '작성자';
+  end
+  else if wSlpCd = '3' then begin
+    wCnt := 5;
+    wName[3] := '과장';
+    wName[4] := '계장';
+    wName[5] := '계';
+  end
+  else begin
+    wCnt := 5;
+    wName[3] := '과장';
+    wName[4] := '계장';
+    wName[5] := '작성자';
+  end;
+
+  for i := 0 to ComponentCount - 1 do begin
+    // PageHeader만 처리한다.
+    if Components[i].GetParentComponent <> TQRBand(DBand1) then Continue;
+
+    // 결재라인
+    if (TQRPrintable(Components[i]).Tag > (wCnt + 20)) then
+      TQRPrintable(Components[i]).Enabled := False
+    else begin
+      if (TQRPrintable(Components[i]).Tag > 20) then
+      begin
+        TQRPrintable(Components[i]).Enabled := True;
+
+        if Components[i].ClassName = 'TQRLabel' then
+          TQRLabel(Components[i]).Caption := wName[TQRLabel(Components[i]).Tag - 20];
+
+        // 자동지출전표 출력시 결재자가 관리부장인경우
+        // 전결문자를 결재란에 출력한다.
+        if SameText(wName[TQRLabel(Components[i]).Tag - 20], '관리부장') and
+        SameText(GC1100S.CDSet3.FieldByName('SLP_CD').AsString, '5') and
+          not qrlbl_PreConfirm.Enabled then
+        begin
+          qrlbl_PreConfirm.Enabled := True;
+          qrlbl_PreConfirm.Top := 138;
+          qrlbl_PreConfirm.Left := TQRLabel(Components[i]).Left;
+        end;
+
+      end;
+
+    end
+  end;
+
+  QuickRep1.ReportTitle := QRL_Title.Caption;
+
+
+end;
+
+// 차변합계금액
+
+procedure TGC1100S2.qrl_DtotalPrint(sender: TObject; var Value: string);
+begin
+  Value := Format('%m', [D_Mony]);
+  D_Mony := 0;
+end;
+
+// 대변합계금액
+
+procedure TGC1100S2.qrl_CtotalPrint(sender: TObject; var Value: string);
+begin
+  Value := Format('%m', [C_Mony]);
+  C_Mony := 0;
+end;
+
+// 페이지 출력
+
+procedure TGC1100S2.ChildBand2BeforePrint(Sender: TQRCustomBand;
+  var PrintBand: Boolean);
+begin
+  Inc(fPAGE);
+  PAGE.Caption := '- ' + IntToStr(fPAGE) + ' -';
+end;
+
+// 타이틀을 처리한다.
+
+procedure TGC1100S2.ControlEnabled(bTF: Boolean);
+const
+  nDiff: Integer = 168;
+var
+  i, nPos: Integer;
+begin
+  if bTF then begin
+    nPos := nDiff;
+  end
+  else begin
+    nPos := nDiff * -1;
+  end;
+
+  for i := 0 to (ComponentCount - 1) do begin
+    if (TQRPrintable(Components[i]).Tag = 0) then Continue;
+
+    if (TQRPrintable(Components[i]).Tag >= 19) then begin
+      TQRPrintable(Components[i]).Enabled := bTF;
+    end
+    else begin
+
+      if (nPos > 0) or (TQRPrintable(Components[i]).Top > 190) then
+        TQRPrintable(Components[i]).Top := TQRPrintable(Components[i]).Top + nPos;
+    end;
+  end;
+end;
+
+// 타이틀을 출력후 처리
+
+procedure TGC1100S2.DBand1AfterPrint(Sender: TQRCustomBand;
+  BandPrinted: Boolean);
+begin
+  if (DBand1.Height > 300) then fPAGE := 0;
+  DBand1.Height := 195;
+  ControlEnabled(False); // 처음 찍구서는 없애기
+  fSheetNo := GC1100S.CDSet3.FieldByName('c_SheetNo').AsString;
+  fCheckNo := GC1100S.CDSet1.FieldByName('CHECK_NO').AsString;
+  fNO := 0;
+end;
+
+// 데이타 가져오기
+
+procedure TGC1100S2.QuickRep1NeedData(Sender: TObject;
+  var MoreData: Boolean);
+begin
+  MoreData := not (GC1100S.CDSet3.EOF);
+  if not MoreData then HideWait;
+end;
+
+// SummaryData 가져오기
+
+procedure TGC1100S2.SummaryBand1AfterPrint(Sender: TQRCustomBand;
+  BandPrinted: Boolean);
+begin
+  GC1100S.CDSet3.First;
+end;
+
+// 전표번호
+
+procedure TGC1100S2.QRLSheetNoPrint(sender: TObject; var Value: string);
+begin
+  Value := fSheetNo;
+end;
+
+// 수표번호
+
+procedure TGC1100S2.QRLcom_4Print(sender: TObject; var Value: string);
+begin
+  Value := fCheckNo;
+end;
+
+// 차변 소계금액 출력
+
+procedure TGC1100S2.QRExpr3Print(sender: TObject; var Value: string);
+begin
+  Value := Format('%m', [D_Mony1]);
+  D_Mony1 := 0;
+end;
+
+// 대변 소계금액 출력
+
+procedure TGC1100S2.QRExpr4Print(sender: TObject; var Value: string);
+begin
+  Value := Format('%m', [C_Mony1]);
+  C_Mony1 := 0;
+end;
+
+// 디테일 데이타를 출력한 후 <소계부분>을 처리.
+
+procedure TGC1100S2.QRSubDetail1AfterPrint(Sender: TQRCustomBand;
+  BandPrinted: Boolean);
+begin
+  // 첫장인 경우
+  if fPAGE = 0 then begin
+    if (GC1100S.CDSet1.FieldByName('ROWNO').AsInteger) = 19 then begin
+      if (GC1100S.CDSet1.FieldByName('ROWNO').AsInteger) <>
+        (GC1100S.CDSet1.RecordCount) then ChildBand1.Height := 26;
+    end;
+  end
+  // 첫장이 아닌 경우
+  else begin
+    // 레코드 건수가 28건인 경우
+    if (((GC1100S.CDSet1.FieldByName('ROWNO').AsInteger) - 19) mod 28) = 0 then begin
+      ChildBand1.Height := 26;
+      if (GC1100S.CDSet1.FieldByName('ROWNO').AsInteger) = (GC1100S.CDSet1.RecordCount) then
+        ChildBand1.Height := 26;
+    end
+    // 마지막 데이타인 경우
+    else if (GC1100S.CDSet1.FieldByName('ROWNO').AsInteger) = (GC1100S.CDSet1.RecordCount) then
+      ChildBand1.Height := 26
+    else
+      ChildBand1.Height := 0;
+  end;
+end;
+
+// 소계출력후 처리
+
+procedure TGC1100S2.ChildBand1AfterPrint(Sender: TQRCustomBand;
+  BandPrinted: Boolean);
+begin
+  if ChildBand1.Height = 26 then begin
+    // 자료를 아직 다 출력하지 않은 경우나, 그룹이 틀려진 경우에는 페이지를 넘긴다.
+    if (GC1100S.CDSet1.FieldByName('ROWNO').AsInteger) <>
+      (GC1100S.CDSet1.RecordCount) then
+      QuickRep1.NewPage;
+  end;
+end;
+
+// 합계출려후에는 페이지를 넘긴다.
+
+procedure TGC1100S2.QRBand1AfterPrint(Sender: TQRCustomBand;
+  BandPrinted: Boolean);
+begin
+  C_Mony := 0;
+  D_Mony := 0;
+  C_Mony1 := 0;
+  D_Mony1 := 0;
+  ChildBand1.Height := 0;
+  DBand1.Height := 365;
+
+  // SummaryData를 Next하고 타이틀을 뿌리고 페이지를 넘긴다.
+  GC1100S.CDSet3.Next;
+  // 타이틀 모두 나오기
+  ControlEnabled(True);
+
+  if not (GC1100S.CDSet3.EOF) then QuickRep1.NewPage;
+end;
+
+procedure TGC1100S2.QRSubDetail1BeforePrint(Sender: TQRCustomBand;
+  var PrintBand: Boolean);
+begin
+  D_Mony := D_Mony + GC1100S.CDSet1.FieldByName('d_mony').AsFloat;
+  D_Mony1 := D_Mony1 + GC1100S.CDSet1.FieldByName('d_mony').AsFloat;
+
+  C_Mony := C_Mony + GC1100S.CDSet1.FieldByName('c_mony').AsFloat;
+  C_Mony1 := C_Mony1 + GC1100S.CDSet1.FieldByName('c_mony').AsFloat;
+end;
+
+procedure TGC1100S2.QRNoPrint(sender: TObject; var Value: string);
+begin
+  Inc(fNo);
+  Value := IntToStr(fNo);
+end;
+
+procedure TGC1100S2.QRDBText2Print(sender: TObject; var Value: string);
+begin
+  // 최대칸수만큼 글자수를 보여주기 위함 (2005-01-21)
+  Value := Copy(Value, 1, 33);
+end;
+
+procedure TGC1100S2.QRDBText12Print(sender: TObject; var Value: string);
+begin
+  // 최대칸수만큼 글자수를 보여주기 위함 (2005-01-21)
+  Value := Copy(Value, 1, 17);
+end;
+
+end.
+

@@ -1,0 +1,231 @@
+unit GB6240B;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Qrctrls, QuickRpt, ExtCtrls, Db, ADODB;
+
+type
+  TGB6240R = class(TForm)
+    QuickRep1: TQuickRep;
+    PageHeaderBand1: TQRBand;
+    DetailBand1: TQRBand;
+    QRLabel36: TQRLabel;
+    QRLabel1: TQRLabel;
+    qrlb_Sequence: TQRLabel;
+    QRShape2: TQRShape;
+    QRLabel37: TQRLabel;
+    qrlb_Y_M: TQRLabel;
+    qrlb_Date: TQRLabel;
+    qrlb_Page: TQRLabel;
+    QRSysData_Page: TQRSysData;
+    qrlb_Sysdate: TQRLabel;
+    QRShape1: TQRShape;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRLabel19: TQRLabel;
+    QRLabel20: TQRLabel;
+    QRLabel22: TQRLabel;
+    QRLabel26: TQRLabel;
+    QRLabel29: TQRLabel;
+    QRLabel31: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRLabel18: TQRLabel;
+    QRLabel17: TQRLabel;
+    QRLabel21: TQRLabel;
+    QRLabel23: TQRLabel;
+    QRLabel25: TQRLabel;
+    QRLabel27: TQRLabel;
+    QRLabel28: TQRLabel;
+    QRLabel30: TQRLabel;
+    QRLabel32: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRLabel15: TQRLabel;
+    QRLabel16: TQRLabel;
+    QRLabel34: TQRLabel;
+    QRLabel35: TQRLabel;
+    QRShape3: TQRShape;
+    QRSysData1: TQRSysData;
+    QRDBText1: TQRDBText;
+    QRDBText2: TQRDBText;
+    QRDBText3: TQRDBText;
+    QRDBText4: TQRDBText;
+    QRDBText5: TQRDBText;
+    QRDBText6: TQRDBText;
+    QRDBText7: TQRDBText;
+    QRDBText8: TQRDBText;
+    QRDBText9: TQRDBText;
+    QRDBText10: TQRDBText;
+    QRDBText11: TQRDBText;
+    QRDBText13: TQRDBText;
+    QRDBText14: TQRDBText;
+    QRDBText15: TQRDBText;
+    QRDBText16: TQRDBText;
+    QRDBText17: TQRDBText;
+    QRDBText18: TQRDBText;
+    QRDBText19: TQRDBText;
+    QRDBText20: TQRDBText;
+    QRDBText21: TQRDBText;
+    QRDBText22: TQRDBText;
+    QRDBText23: TQRDBText;
+    QRDBText24: TQRDBText;
+    QRDBText25: TQRDBText;
+    QRDBText26: TQRDBText;
+    QRDBText27: TQRDBText;
+    QRDBText28: TQRDBText;
+    QRDBText29: TQRDBText;
+    QRDBText30: TQRDBText;
+    QRDBText31: TQRDBText;
+    QRDBText32: TQRDBText;
+    QRDBText33: TQRDBText;
+    QRDBText34: TQRDBText;
+    QRShape5: TQRShape;
+    PageFooterBand1: TQRBand;
+    QRLabel39: TQRLabel;
+    QRShape4: TQRShape;
+    SummaryBand1: TQRBand;
+    QRShape6: TQRShape;
+    QRShape7: TQRShape;
+    QRLabel40: TQRLabel;
+    QRExpr1: TQRExpr;
+    QRExpr3: TQRExpr;
+    QRExpr4: TQRExpr;
+    QRExpr5: TQRExpr;
+    QRExpr6: TQRExpr;
+    QRExpr7: TQRExpr;
+    QRExpr8: TQRExpr;
+    QRExpr9: TQRExpr;
+    QRExpr10: TQRExpr;
+    QRExpr11: TQRExpr;
+    QRExpr12: TQRExpr;
+    QRExpr13: TQRExpr;
+    QRExpr14: TQRExpr;
+    QRExpr15: TQRExpr;
+    QRLabel24: TQRLabel;
+    QRDBText12: TQRDBText;
+    QRLabel41: TQRLabel;
+    QRDBText35: TQRDBText;
+    QRLabel33: TQRLabel;
+    QRLabel42: TQRLabel;
+    QRLabel43: TQRLabel;
+    QRLabel44: TQRLabel;
+    QRDBText36: TQRDBText;
+    QRDBText37: TQRDBText;
+    QRExpr2: TQRExpr;
+    QRExpr16: TQRExpr;
+    QRExpr18: TQRExpr;
+    QRExpr19: TQRExpr;
+    QRExpr20: TQRExpr;
+    QRExpr21: TQRExpr;
+    QRExpr22: TQRExpr;
+    QRExpr23: TQRExpr;
+    QRExpr24: TQRExpr;
+    QRExpr25: TQRExpr;
+    QRExpr26: TQRExpr;
+    QRExpr17: TQRExpr;
+    QRShape8: TQRShape;
+    QRLabel38: TQRLabel;
+    QRDBText38: TQRDBText;
+    CDSet1: TADOQuery;
+    CDSet1Lu_JikJong: TStringField;
+    CDSet1Lu_JikGub: TStringField;
+    CDSet1Lu_CostUntNm: TStringField;
+    CDSet1ID: TStringField;
+    CDSet1RET_DT: TStringField;
+    CDSet1ADJMT_DT: TStringField;
+    CDSet1MID_RET_DT: TStringField;
+    CDSet1JOBTYPE_CD: TStringField;
+    CDSet1NM: TStringField;
+    CDSet1SSN: TStringField;
+    CDSet1JOBTYPE1_CD: TStringField;
+    CDSet1POSRK_CD: TStringField;
+    CDSet1COST_UNT_CD: TStringField;
+    CDSet1CU_DUTY_CD: TStringField;
+    CDSet1PYSTEP: TStringField;
+    CDSet1IN_HOSPI_DT: TStringField;
+    CDSet1TELEPHONE: TStringField;
+    CDSet1ADDR: TStringField;
+    CDSet1RET_RSN: TStringField;
+    CDSet1RINSU_NO: TStringField;
+    CDSet1RET_PNO: TStringField;
+    CDSet1PY_BOOK_1: TStringField;
+    CDSet1T_WK_DAYS: TIntegerField;
+    CDSet1RET_ALW: TBCDField;
+    CDSet1RET_INCM_D: TBCDField;
+    CDSet1RET_INCM_T: TBCDField;
+    CDSet1AVR_TAXST: TBCDField;
+    CDSet1EXP_WORKAT: TBCDField;
+    CDSet1COMPUT_TAX: TBCDField;
+    CDSet1TAXD: TBCDField;
+    CDSet1GATAX: TBCDField;
+    CDSet1RES_TAX: TBCDField;
+    CDSet1DB_MON_CNT: TBCDField;
+    CDSet1PA_MON_CNT: TIntegerField;
+    CDSet1ACCU_MON: TIntegerField;
+    CDSet1ACCU_YR: TIntegerField;
+    CDSet1RETMN_APP: TBCDField;
+    CDSet1YEAR_YN: TStringField;
+    CDSet1HRET_YN: TStringField;
+    CDSet1HRET_ALW: TBCDField;
+    CDSet1RINSU_MONY: TBCDField;
+    CDSet1YMVAC: TBCDField;
+    CDSet1AVR_SALARY: TBCDField;
+    CDSet1RET_MONY: TBCDField;
+    CDSet1B_OTH_PY: TBCDField;
+    CDSet1HOLI_PY: TBCDField;
+    CDSet1OT_PY: TBCDField;
+    CDSet1NGT_PY: TBCDField;
+    CDSet1NPEN_BON: TBCDField;
+    CDSet1NPEN_PA: TBCDField;
+    CDSet1MEAL_SPRT_RET: TBCDField;
+    CDSet1TRAF_SPRT_RET: TBCDField;
+    CDSet1NOREST_RET: TBCDField;
+    CDSet1CAREINS_MN: TBCDField;
+    CDSet1PY_RET: TBCDField;
+    CDSet1TAX_RET: TBCDField;
+    CDSet1CREDIT_ATTMONY: TBCDField;
+    CDSet1EMP_INS: TBCDField;
+    CDSet1NORMAL_SAL: TBCDField;
+    CDSet1REAL_RET_MN: TBCDField;
+    CDSet1RPT_MINUS_MONY: TBCDField;
+    CDSet1RPT_BORA_RET_MONY: TBCDField;
+    CDSet1RPT_BORA_HRET_ALW: TBCDField;
+    CDSet1RPT_BORA_RET_ALW: TBCDField;
+    CDSet1RET_MN_DEV: TBCDField;
+    CDSet1BORA_RET_MN: TBCDField;
+    CDSet1RET_MN_TOT: TBCDField;
+    CDSet1RET_MN_TOT2: TBCDField;
+    CDSet1MINUS_MN_TOT: TBCDField;
+    CDSet1EDIT_DT: TStringField;
+    CDSet1EDIT_ID: TStringField;
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  GB6240R: TGB6240R;
+
+implementation
+
+USES GBDMT;
+{$R *.DFM}
+
+procedure TGB6240R.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  Action := caFree;
+end;
+
+end.

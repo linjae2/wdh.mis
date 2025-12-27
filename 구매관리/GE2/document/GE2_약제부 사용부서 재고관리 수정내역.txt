@@ -1,0 +1,93 @@
+[2009-04-28 17:22] Version 090428
+1.위치: 1)조회관리 -> 기간별입출고현황(GE5402S1) D:\Dev\SRC\mis\구매관리\GE5\src\GE5402T1.pas
+        
+2.내용: 1.약국 NSIP 재고량 조회시 재고수량이 맞지않음(미리보기하면 정상적으로 데이타는 나옴)
+          원인분석결과 NSIP 재고가 3.26일자 부터 틀어짐.
+
+SELECT B_M_STCK_QTY '이월재고수량',
+       PUTIN_SUM_QTY '입고누적수량',
+       * 
+FROM  GEUSDLDT D  --사용부서품목별일통계
+WHERE D.MTR_CD = 'NSIP'
+  AND D.USE_DEPT_CD = '14AA'
+  AND D.DTE > '2009-02-28' AND D.DTE < '2009-04-01'
+
+Result>
+            
+이월재고수량	입고누적수량	USE_DEPT_CD	MANA_DEPT_CD	ASSET_CLS	MTR_CD	MTR_SUBCD	DTE
+1795.00	1000.00	14AA	14AA	1	NSIP	01	2009-03-05
+1500.00	500.00	14AA	14AA	1	NSIP	01	2009-03-26 ****
+669.00	0.00	14AA	14AA	1	NSIP	01	2009-03-31          
+        
+=> 3/26일자 입고량 부터 재고량이 맞지않았음(백업데이타 load 후 약제부 사용부서 재고재계산 처리(NSIP) 후 데이타확인결과
+재고량이 정상적인걸 확인 후 소스적용함)
+
+3.해당소스 1.GE54O2S1.CDSet8.SQL -> -- 2009.4.28 ADD 부분  
+
+select
+     aa.Dte,
+     substring(aa.Dte, 1, 7) mon,
+     aa.Num,
+     aa.Dept,
+     aa.inQty,
+     aa.outQty,
+     bb.DEPT_NM,
+     CurrQty                  CurrQty
+from
+  (select
+     A.PUTIN_DTE                                        Dte,
+     A.PUTIN_CLS||'-'||A.DEPT_CD||'-'||A.YR||'-'||convert(char, A.SEQ) Num,
+     A.SEND_DEPT_CD                                     Dept,
+     B.QTY                                              inQty,
+     0                                                  outQty,
+     E.B_M_STCK_QTY                                     CurrQty
+   from GEUSDICT A, GEUSDIDT B, GEUSDLDT E
+   where B.DEPT_CD   = :I_DEPT_CD
+     and B.ASSET_CLS = :I_ASSET_CLS
+     and B.MTR_CD    = :I_MTR_CD
+     and B.MTR_SUBCD = :I_MTR_SUBCD
+     and A.PUTIN_DTE between :I_DTE_F and :I_DTE_T
+     and A.PUTIN_CLS = B.PUTIN_CLS
+     and A.PUTIN_CLS <> 'S'
+     and A.DEPT_CD   = B.DEPT_CD
+     and A.YR        = B.YR
+     and A.SEQ       = B.SEQ
+     AND A.PUTIN_DTE = E.DTE
+     AND A.DEPT_CD = E.USE_DEPT_CD -- 2009.4.28 ADD     
+     AND B.MTR_CD = E.MTR_CD
+     AND B.MTR_SUBCD = E.MTR_SUBCD
+     AND B.ASSET_CLS = E.ASSET_CLS
+   union all
+   select
+     C.TOUT_DTE                                        Dte,
+     C.TOUT_CLS||'-'||C.DEPT_CD||'-'||C.YR||'-'||convert(char, C.SEQ) Num,
+     C.RECE_DEPT_CD                                    Dept,
+     0                                                 inQty,
+     D.QTY * (CASE WHEN C.TOUT_CLS = 'C' THEN -1 ELSE 1 END) outQty,
+     E.B_M_STCK_QTY                                    CurrQty
+   from GEUSDOCT C, GEUSDODT D, GEUSDLDT E
+   where D.DEPT_CD   = :II_DEPT_CD
+     and D.ASSET_CLS = :II_ASSET_CLS
+     and D.MTR_CD    = :II_MTR_CD
+     and D.MTR_SUBCD = :II_MTR_SUBCD
+     and C.TOUT_DTE between :II_DTE_F and :II_DTE_T
+     and C.TOUT_CLS <> 'S'
+     and C.TOUT_CLS  = D.TOUT_CLS
+     and C.DEPT_CD   = D.DEPT_CD
+     and C.YR        = D.YR
+     and C.SEQ       = D.SEQ
+     AND C.TOUT_DTE = E.DTE
+     AND C.DEPT_CD = E.USE_DEPT_CD -- 2009.4.28 ADD     
+     AND D.MTR_CD = E.MTR_CD
+     AND D.MTR_SUBCD = E.MTR_SUBCD
+     AND D.ASSET_CLS = E.ASSET_CLS
+     ) aa,
+  CCDEPART bb
+where bb.DEPT_CD =* aa.Dept
+order by aa.Dte
+
+
+4.Document(근거) : 약무팀장 확인요청
+5.참고자료: D:\03.MIS\GE2_약제부 사용부서 재고관리\등록관리_약품재고등록_일반약품 실재고등록\물품코드로 조회.sql
+
+

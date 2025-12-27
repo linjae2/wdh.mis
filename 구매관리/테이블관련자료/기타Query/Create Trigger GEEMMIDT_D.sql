@@ -1,0 +1,171 @@
+drop Trigger GEEMMIDT_D
+go
+
+Create Trigger GEEMMIDT_D
+    On GEEMMIDT
+    For Delete
+As
+-------------------------------------------------------------------------------------------------------------
+ Declare @PUTIN_CLS  varchar(01),
+         @DEPT_CD varchar(05),
+         @YR  varchar(04),
+         @SEQ Int,
+         @LINE_NO Int,
+         @ASSET_CLS varchar(01),
+         @MTR_CD  varchar(07),
+         @MTR_SUBCD varchar(02),
+         @QTY Float,
+         @DMD_QTY Float,
+         @RET_STATUS Int
+
+ Declare @REQ_DEPT_CD  varchar(05),
+         @SUB_DOC_NO varchar(15),
+         @TOUT_DTE  varchar(10),
+         @MTR_CNT   Int,
+         @ID    varchar(05),
+         @PUTIN_DTE varchar(10),
+         @USER_DATE varchar(10),
+         @DMD_CLS varchar(01),
+         @DMD_CLS_DEPT_CD varchar(05),
+         @DMD_CLS_YR varchar(04),
+         @DMD_CLS_SEQ Int
+
+ Declare @sMsg   varchar(300)
+    -------------------------------------------------------------------------------------------------------
+    -- 델파이에서 트리거 에러 메세지처리오류때문에 빈쿼리 하나를 select한다..                             --
+    -------------------------------------------------------------------------------------------------------
+    SELECT @sMsg = ''
+
+----------------------------------------------------------------------------------------------------------
+   Select @PUTIN_CLS = '',@DEPT_CD = '',@YR = '',@SEQ = 0,@LINE_NO = 0 ,@ASSET_CLS = '',@MTR_CD = '',@MTR_SUBCD = '',
+          @QTY = 0,@DMD_QTY = 0,@RET_STATUS= 0
+   Select @REQ_DEPT_CD = '',@SUB_DOC_NO = '',@TOUT_DTE = '',@MTR_CNT  = 0,@PUTIN_DTE = '',
+          @ID    = '',@USER_DATE = '',@DMD_CLS = '',@DMD_CLS_DEPT_CD = '',@DMD_CLS_YR = '',@DMD_CLS_SEQ = 0
+
+   ----------------------------------------------------------------------------------------------------------
+   ------- 비상약품입고명세(GEEMMIDT)
+   ----------------------------------------------------------------------------------------------------------
+   declare curGEEMMIDT cursor for
+      SELECT  PUTIN_CLS,           -- 입고구분('A')
+              DEPT_CD,             -- 부서코드
+              YR,                  -- 년도
+              SEQ,                 -- SQL
+              LINE_NO,             -- Line
+              ASSET_CLS,           --자산구분
+              MTR_CD,              --물품코드
+              MTR_SUBCD,           --물품부코드
+              (case when (PUTIN_CLS='C') then -1 else 1 end) * IsNull(QTY,0),       -- 수량
+              IsNull(DMD_QTY,0)    -- 청구수량
+        FROM deleted
+
+   open curGEEMMIDT
+   fetch curGEEMMIDT into @PUTIN_CLS ,
+                          @DEPT_CD   ,
+                          @YR        ,
+                          @SEQ       ,
+                          @LINE_NO   ,
+                          @ASSET_CLS ,
+                          @MTR_CD    ,
+                          @MTR_SUBCD ,
+                          @QTY       ,
+                          @DMD_QTY
+
+   while @@sqlstatus = 0
+   begin
+      ----------------------------------------------------------------------------------------------------------
+      -------  비상약품입고공통(GEEMMICT)
+      ----------------------------------------------------------------------------------------------------------
+      Select @REQ_DEPT_CD = REQ_DEPT_CD,           --부서코드(병동)
+             @DMD_CLS     = Left(SUB_DOC_NO,1),    --불출구분
+             @DMD_CLS_DEPT_CD= str_replace(Substring(SUB_DOC_NO,2,5),'-',''), --불출부서
+             @DMD_CLS_YR  = Substring(SUB_DOC_NO,7,4), --불출년도
+             @DMD_CLS_SEQ = Convert(int,IsNull(Substring(SUB_DOC_NO,11,5),'')),-- 불출일련번호
+             @PUTIN_DTE   = PUTIN_DTE,   --입고일자
+             @MTR_CNT     = MTR_CNT,     --물품건수
+             @ID          = ID,
+             @USER_DATE   = USER_DATE From GEEMMICT
+      Where PUTIN_CLS= @PUTIN_CLS
+        And DEPT_CD  = @DEPT_CD
+        And YR       = @YR
+        And SEQ      = @SEQ
+      ----------------------------------------------------------------------------------------------------------
+      ----------------------------------------------------------------------------------------------------------
+      --비상약품 재고 GEEMMSTT
+      ----------------------------------------------------------------------------------------------------------
+      If Not exists(Select 1 From GEEMMSTT
+                    Where USE_DEPT_CD = @DEPT_CD
+                      And WARD_CD     = @REQ_DEPT_CD And ASSET_CLS =  @ASSET_CLS
+                      And MTR_CD = @MTR_CD And MTR_SUBCD = @MTR_SUBCD )
+      Begin
+
+         ROLLBACK TRIGGER WITH RAISERROR 20100 '이후제고조정(SETCALCGEUSDODT) Error'
+      End Else
+      Begin
+         Update GEEMMSTT set
+           CURR_STCK_QTY = CURR_STCK_QTY - ((case when (@PUTIN_CLS='C') then -1 else 1 end) * @QTY )
+         Where USE_DEPT_CD = @DEPT_CD
+           And WARD_CD     = @REQ_DEPT_CD
+           And ASSET_CLS   = @ASSET_CLS
+           And MTR_CD      = @MTR_CD
+           And MTR_SUBCD   = @MTR_SUBCD
+         If @@ERROR <> 0
+         Begin
+
+            ROLLBACK TRIGGER WITH RAISERROR 20200 'Update GEEMMSTT Error'
+         End
+      End
+      ----------------------------------------------------------------------------------------------------------
+      --  비상약품품목별월통계   (입고량,불출량,반납입고량,반납출고량,입력구분)
+ ----------------------------------------------------------------------------------------------------------
+      if @PUTIN_CLS = 'C'
+      begin
+         Exec @RET_STATUS = SETGEEMMLDT   @DEPT_CD           /*비품관리부서*/
+                                        , @REQ_DEPT_CD       /*비품사용부서*/
+                                        , @ASSET_CLS         /*자산 구분   */
+                                        , @MTR_CD            /*물품 코드   */
+                                        , @MTR_SUBCD         /*물품부코드  */
+                                        , @PUTIN_DTE         /*일자        */
+                                        , 0                  /*입고수량    */
+                                        , 0                  /*불출수량   */
+                                        , 0                  /*반입수량    */
+                                        , @QTY               /*반출수량    */
+                                        , 'Y'                /*삭제구분    */
+                                        , @sMsg output
+      end
+      else
+      begin
+         Exec @RET_STATUS = SETGEEMMLDT   @DEPT_CD           /*비품관리부서*/
+                                        , @REQ_DEPT_CD       /*비품사용부서*/
+                                        , @ASSET_CLS         /*자산 구분   */
+                                        , @MTR_CD            /*물품 코드   */
+                                        , @MTR_SUBCD         /*물품부코드  */
+                                        , @PUTIN_DTE         /*일자        */
+                                        , @QTY               /*입고수량    */
+                                        , 0                  /*불출수량    */
+                                        , 0                  /*반입수량    */
+                                        , 0                  /*반출수량    */
+                                        , 'Y'                /*삭제구분    */
+                                        , @sMsg output
+      end
+      If @RET_STATUS <>0
+      Begin
+         ROLLBACK TRIGGER WITH RAISERROR 20300 @sMsg
+      End
+
+      fetch curGEEMMIDT into @PUTIN_CLS ,
+                             @DEPT_CD   ,
+                             @YR        ,
+                             @SEQ       ,
+                             @LINE_NO   ,
+                             @ASSET_CLS ,
+                             @MTR_CD    ,
+                             @MTR_SUBCD ,
+                             @QTY       ,
+                             @DMD_QTY
+
+   end  /*end-while @@sqlstatus = 0 */
+   /* Cursor Close */
+   close curGEEMMIDT
+   /* Cusor Deallocate */
+   deallocate cursor curGEEMMIDT
+Return

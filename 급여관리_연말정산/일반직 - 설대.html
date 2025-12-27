@@ -1,0 +1,453 @@
+<html>
+
+<head>
+<meta http-equiv="content-type" content="text/html; charset=euc-kr">
+<title>급여명세서</title>
+<meta name="generator" content="Namo WebEditor v5.0">
+<meta name="namo_guide" content="h14">
+<style type="text/css">
+<!--
+.style2 {font-size: 9pt}
+.style3 {font-size: 7pt}
+.style12 {
+	font-size: 18pt;
+	font-weight: bold;
+}
+.style13 {font-size: 10pt}
+.style14 {font-size: 8pt}
+-->
+</style>
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red">
+<div align="center">
+<table width="676" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="676" align="left"><div align="left"></div>
+        <table width="99%" height="79" border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td width="672" height="79" nowrap><div align="center" class="style12">
+              <p>@YEAR년 &nbsp;@M월 급여 지급 명세서</p>
+              </div></td>
+          </tr>
+      </table></td>
+  </tr>
+  <tr>
+    <td align=""><div align=""></div>
+    <table width="673" cellpadding="2" cellspacing="0" style="border-collapse:collapse;">
+        <tr>
+          <td width="79" style="border-width:0; border-color:black; border-style:solid;">
+            <p align="center" class="style2"><strong><span style="">개인 번호</span></strong></p></td>
+          <td width="140" align="left" class="style2" style="border-width:0; border-color:black; border-style:solid;">
+            <p class="style2"><span class="style2"><strong><span style="">&nbsp;&nbsp;@ID</span></strong></span></p></td>
+          <td width="70" align="center" class="style2" style="border-width:0; border-color:black; border-style:solid;"><strong><span style="">성&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;명</span></strong></td>
+          <td width="118" align="left" class="style2" style="border-width:0; border-color:black; border-style:solid;"><span class="style2"><strong><span style="">&nbsp;&nbsp@NM</span></strong></span></td>
+          <td width="77" style="border-width:0; border-color:black; border-style:solid;" align="center">
+            <p class="style2"><strong><span style="">소&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;속</span></strong></p></td>
+          <td width="200" align="left" class="style2" style="border-width:0; border-color:black; border-style:solid;">
+            <p class="style2"><span class="style2"><strong><span style="">&nbsp;&nbsp@COST_UNT_NAME</span></strong></span></td>
+        </tr>                                                                
+        <tr>                                                                 
+          <td width="79" style="border-width:0; border-color:black; border-style:solid;" align="center">
+            <p class="style2"><strong><span style="">직&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;종</span></strong></p></td>
+          <td colspan="3" align="left" class="style2" style="border-width:0; r-color:black; border-style:solid;">
+            <p class="style2"><strong><span style="">&nbsp;&nbsp@JOBTYPE</span></strong></p></td>
+          <td width="77" style="border-width:0; border-color:black; border-style:solid;" align="center">
+            <p class="style2"><strong><span style="">급&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp호</span></strong></p></td>
+          <td width="200" align="left" class="style2" style="border-width:0; border-color:black; border-style:solid;">
+            <p class="style2"><strong><span style="">&nbsp;&nbsp@POSRK / @PYSTEP</span></strong></p></td>
+        </tr>                                                                
+    </table>                                                                 
+    <br></td>                                                                
+  </tr>                                                                      
+  <tr>                                                                       
+    <td><table width="674" cellspacing="0" style="border-collapse:collapse;">
+        <tr height="11">                                                     
+          <td width="154" nowrap bordercolor="#FFFFFF" bgcolor="black" style="border-top-width:1; border-right-width:1; border-bottom-width:0; border-left-width:1; border-color:black; border-style:solid;" collspan="52">
+            <p align="center"><strong><span style="font-size:9pt;"><font color="white">지&nbsp;급&nbsp;내 역</font></span></strong></p>
+          <th width="158" height="20" nowrap bordercolor="#FFFFFF" bgcolor="black" style="border-top-width:1; border-right-width:1; border-bottom-width:0; border-left-width:1; border-color:black; border-style:solid;">
+            <p><span style="font-size:9pt;"><font color="white">지&nbsp;급&nbsp;액&nbsp;</font></span></p>
+          <th width="34" height="20" nowrap  style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;">
+            <p align="center">&nbsp;</p></th>                                
+          <th width="158" height="20" nowrap bordercolor="#FFFFFF" bgcolor="black" style="border-top-width:1; border-right-width:1; border-bottom-width:1; border-left-width:1; border-color:black; border-style:solid;">
+            <p><span style="font-size:9pt;"><font color="white">공 제 내 역</font></span></p>
+          <th width="158" height="20" nowrap bordercolor="#FFFFFF" bgcolor="black" style="border-top-width:1; border-right-width:1; border-bottom-width:1; border-left-width:1; border-color:black; border-style:solid;">
+            <p><span style="font-size:9pt;"><font color="white">공</font><font color="white">&nbsp;제&nbsp;액</font></span></p>        </tr>
+        <tr height="11">                                                     
+          <th width="154" height="11" nowrap bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">기본급여&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@PYMT_BON&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">갑근세&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@CALC_GATAX&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">정기상여&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@BNS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11"  style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">주민세&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@CALC_RES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">특별상여&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">@SPC_BNS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11"  style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><div align="right"><span style="font-size:8pt;">건강보험&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="1" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><div align="right"><span style="font-size:8pt;">@CAREINS_MN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">가계지원비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@PTRAIN_MN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">국민연금&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@NPEN_MONY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">효도휴가비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TVAC_BON&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">고용보험&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@EMP_INS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">대민지원비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OTH1_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">교원공제&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TEACH_MN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">업무지원비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@SP_C_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">교원대출상환&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TEACH_LND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">업무보조비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@PRMT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">마을금고상환&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@VILBNK_RPY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">직책수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@DUTY_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">노동조합비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@UNFEE_DED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">장기근속수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@LTERM_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">주차비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@PARKI_DED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">가계보조수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@LVSPRT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">채권압류금</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@CREDIT_FS</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">기술수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TECH_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">후원회비</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@LFUND_DED</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">별정수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@SPEC_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">함춘회비</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@HAMSU_DED</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">위험수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@DNGR_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span class="style14">노조기금</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@CON_TRT_ALW</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">가족수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@FAMLY_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">기타공제&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OTH_D_MN1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">출납수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@MNTR_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">전담수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@JD_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span class="style14">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">급식보조비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@MEAL_SPRT_M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">교통보조비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TRAF_SPRT_M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">중고학비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TEEN_FEE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">대학학비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@UNIV_SPRT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+          <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">비서수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@SEC_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">대우수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@DWOO_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="20" bgcolor="#eeeeee" rowspan="2" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="center" class="style13"><span style="font-size:9pt;">공제액계&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="20" rowspan="2" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:9pt;">@D_MONY_SUM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">감사수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@AUDT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">휴일수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@HOLI_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" style="border-top-width:1; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">시간외수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:1; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:1; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">야간근무수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@NGT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="20" bgcolor="#eeeeee" rowspan="2" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="center" class="style13"><span style="font-size:9pt;">실수령액&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="20" rowspan="2" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:9pt;">@NETINCOM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">통상야근수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@NNGT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">야간가산금&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@COO_TRT_ALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" style="border-top-width:1; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">명절근무수당&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@TVAC_WKALW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th height="11" colspan="2" bgcolor="#eeeeee" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;font-size:9pt;"><div align="left"><span style="font-size:8pt;"><span class="style14">은행구좌번호 : @PY_BOOK_1</span></span></div></th>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;">당직비&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@ONWTCH_MN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">보건수당</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@OTH2_ALW</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:1; border-left-width:0; border-color:black; border-style:solid;"><div align="left"><span style="font-size:8pt;"><span class="style14">※연장근무내역&nbsp;&nbsp;</span></span></div></th>
+          <td width="158" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:1; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">생휴공제</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">-@OTH_D_MN2</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span class="style14">휴일근무일수&nbsp;&nbsp;</span></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_HOL_WK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">업무연구수당</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@SP_P_ALW</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">시간외 시간&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_OVR_TM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">보육수당</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@HEALTH_ALW</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">야간근무시간&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_NGT_TM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">연차보전수당</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@NOREST_ALW</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">통상야근시간&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_NORMAL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@YONCHA</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@NPEN_DCSN</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">명절근무시간&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_TM1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;">
+            <div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">기타지급</span>&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><span style="font-size:8pt;">@OTHER_PY2</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>                                                     
+          <th width="34" height="11" style="border-top-width:0; border-right-width:2; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">야간근무일수&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">@OT_TM3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th width="158" height="11" style="border-top-width:1; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></td>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td  height="11" align="left" rowspan="7"colspan = "2" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="left"><span style="font-size:8pt;">&nbsp;&nbsp;@DOC</span></div></td>
+  	  </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th height="11" colspan = "2" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+		                                                             
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <th width="34" height="11" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <th height="11" colspan = "2" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"><strong><em>※ 귀하의 노고에 진심으로 감사드립니다.</em></strong></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" align="right" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>		  
+          <td width="34" height="11" align="right" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+          <td  height="11" align="right" rowspan="4"colspan = "2" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:0; border-color:black; border-style:solid;"><div align="right"><span class="style3"><img src="http://www.snudh.or.kr/img/tt_logo.gif" width="316" height="61"></span></div>
+          </tr>                                                              
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;</span></div></th>
+          <td width="158" height="11" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>
+          <td width="34" height="11" align="right" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+          <th width="154" height="11" bgcolor="#eeeeee" rowspan = "2" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"> <div align="center"><span style="font-size:9pt;">급여총계&nbsp;&nbsp;</span></div></th>		
+          <td width="158" height="11" rowspan="2" style="border-top-width:1; border-right-width:2; border-bottom-width:1; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:9pt;">@PY_T_SUM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></td>		  
+          <td width="34" height="18" align="right" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;"><div align="right"><span style="font-size:8pt;"></span></div></th>
+        </tr>                                                                
+        <tr height="11">                                                     
+                                                                             
+          <td width="34" height="16" align="right" style="border-top-width:0; border-right-width:0; border-bottom-width:0; border-left-width:2; border-color:black; border-style:solid;">
+            <p align="right" class="style3">&nbsp;</p></td>                  
+        </tr>									   																																																																		
+    </table></td>                                                            
+  </tr>                                                                      
+</table>                                                                     
+</body>                                                                      
+</html>                                                                      

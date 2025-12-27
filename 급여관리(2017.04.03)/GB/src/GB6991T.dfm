@@ -1,0 +1,274 @@
+object GB6991S: TGB6991S
+  Left = 373
+  Top = 163
+  BorderStyle = bsSingle
+  Caption = 'GB6991S - '#49457#47749#51312#54924
+  ClientHeight = 436
+  ClientWidth = 618
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = False
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object DBGrid1: TDBGrid
+    Left = 0
+    Top = 0
+    Width = 618
+    Height = 377
+    Align = alTop
+    DataSource = DS1
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ImeName = #54620#44397#50612'('#54620#44544')'
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect]
+    ParentFont = False
+    ReadOnly = True
+    TabOrder = 0
+    TitleFont.Charset = HANGEUL_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -13
+    TitleFont.Name = #44404#47548#52404
+    TitleFont.Style = []
+    OnDblClick = bbt_OKClick
+    OnKeyDown = DBGrid1KeyDown
+    OnTitleClick = DBGrid1TitleClick
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'NM'
+        Title.Alignment = taCenter
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ID'
+        Title.Alignment = taCenter
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ADJMT_DT'
+        Title.Alignment = taCenter
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'GB'
+        Title.Alignment = taCenter
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'RET_DT'
+        Title.Alignment = taCenter
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'Lu_JikJong'
+        Title.Alignment = taCenter
+        Visible = True
+      end>
+  end
+  object bbt_Exit: TBitBtn
+    Left = 514
+    Top = 384
+    Width = 85
+    Height = 31
+    Caption = #51333#47308'(&X)'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+    OnClick = bbt_ExitClick
+    Glyph.Data = {
+      6E040000424D6E04000000000000360000002800000013000000120000000100
+      18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+      BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+      BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+      BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+      FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+      FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+      BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+      FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+      FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+      FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+      BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+      BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+      0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+      000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+      BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+      FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+      FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+      7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+      0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+      000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+      00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+      BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+      FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+      FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+      7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+      BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+      7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+      0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+      7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+      BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+      7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+      00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+      BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+      BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+  end
+  object bbt_OK: TBitBtn
+    Left = 418
+    Top = 384
+    Width = 82
+    Height = 31
+    Caption = #54869#51064'(&O)'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 2
+    OnClick = bbt_OKClick
+    Glyph.Data = {
+      DE010000424DDE01000000000000760000002800000024000000120000000100
+      0400000000006801000000000000000000001000000000000000000000000000
+      80000080000000808000800000008000800080800000C0C0C000808080000000
+      FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+      3333333333333333333333330000333333333333333333333333F33333333333
+      00003333344333333333333333388F3333333333000033334224333333333333
+      338338F3333333330000333422224333333333333833338F3333333300003342
+      222224333333333383333338F3333333000034222A22224333333338F338F333
+      8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
+      33333338F83338F338F33333000033A33333A222433333338333338F338F3333
+      0000333333333A222433333333333338F338F33300003333333333A222433333
+      333333338F338F33000033333333333A222433333333333338F338F300003333
+      33333333A222433333333333338F338F00003333333333333A22433333333333
+      3338F38F000033333333333333A223333333333333338F830000333333333333
+      333A333333333333333338330000333333333333333333333333333333333333
+      0000}
+    NumGlyphs = 2
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 417
+    Width = 618
+    Height = 19
+    Panels = <>
+  end
+  object DS1: TDataSource
+    DataSet = CDSet1
+    Left = 274
+    Top = 232
+  end
+  object CDSet1: TADOQuery
+    Connection = GBDMS.ADOConnection1
+    LockType = ltBatchOptimistic
+    Parameters = <
+      item
+        Name = 'NM_IN'
+        Size = -1
+        Value = Null
+      end
+      item
+        Name = 'NM_IN'
+        Size = -1
+        Value = Null
+      end>
+    SQL.Strings = (
+      'SELECT'
+      #9#9#9'/*'#44396#48516'*/'#9#9#9'GB,'
+      #9#9#9'/*'#44060#51064#48264#54840'*/'#9#9#9'ID,'
+      #9#9#9'/*'#53748#51649#51068#51088'*/'#9#9#9'RET_DT,'
+      #9#9#9'/*'#51089#50629#51068#51088'*/'#9#9#9'ADJMT_DT,'
+      #9#9#9'/*'#51649#51333#53076#46300'*/'#9#9#9'JOBTYPE_CD,'
+      #9#9#9'/*'#49457#47749'*/'#9#9#9'NM,'
+      #9#9#9'/*'#51649#51333#44396#48516'*/'#9#9#9'JOBTYPE1_CD,'
+      #9#9#9'/*'#52293#51076#54924#44228#45800#50948#53076#46300'*/'#9#9'COST_UNT_CD'
+      '  FROM'
+      #9'(/*'#53748#51649#45236#50669' Table*/'
+      
+        #9' SELECT  '#39#51221#44508#39#9'GB, ID,RET_DT,ADJMT_DT,JOBTYPE_CD,NM,JOBTYPE1_CD,' +
+        'COST_UNT_CD FROM GBRETIRT'
+      '  '#9'WHERE NM LIKE '#39'%'#39'|| :NM_IN ||'#39'%'#39
+      #9' UNION'
+      #9'/*'#51473#44036#51221#49328' Table*/'
+      
+        #9' SELECT '#39#51473#44036#39#9'GB, ID, MID_RET_DT, ADJMT_DT, JOBTYPE_CD, NM,JOBTY' +
+        'PE1_CD,COST_UNT_CD FROM GBRETMIT'
+      #9' WHERE NM LIKE '#39'%'#39'|| :NM_IN ||'#39'%'#39')'
+      ' ORDER BY NM, ADJMT_DT')
+    Left = 200
+    Top = 232
+    object CDSet1Lu_JikJong: TStringField
+      DisplayLabel = #51649#51333
+      FieldKind = fkLookup
+      FieldName = 'Lu_JikJong'
+      LookupDataSet = GBDMS.Lockup_Query
+      LookupKeyFields = 'ID'
+      LookupResultField = 'JOBTYPE_NAME'
+      KeyFields = 'ID'
+      Lookup = True
+    end
+    object CDSet1GB: TStringField
+      Alignment = taCenter
+      DisplayLabel = #44396#48516
+      DisplayWidth = 4
+      FieldName = 'GB'
+    end
+    object CDSet1ID: TStringField
+      Alignment = taCenter
+      DisplayLabel = #44060#51064#48264#54840
+      DisplayWidth = 5
+      FieldName = 'ID'
+    end
+    object CDSet1RET_DT: TStringField
+      Alignment = taCenter
+      DisplayLabel = #53748#51649'('#51221#49328')'#51068#51088
+      DisplayWidth = 14
+      FieldName = 'RET_DT'
+      EditMask = '9999-99-99;0;_'
+    end
+    object CDSet1ADJMT_DT: TStringField
+      Alignment = taCenter
+      DisplayLabel = #51089#50629#51068#51088
+      FieldName = 'ADJMT_DT'
+      EditMask = '9999-99-99;0;_'
+    end
+    object CDSet1JOBTYPE_CD: TStringField
+      DisplayLabel = #51649#51333
+      FieldName = 'JOBTYPE_CD'
+    end
+    object CDSet1NM: TStringField
+      DisplayLabel = #49457#47749
+      DisplayWidth = 10
+      FieldName = 'NM'
+    end
+    object CDSet1JOBTYPE1_CD: TStringField
+      DisplayLabel = #54028#53944
+      DisplayWidth = 8
+      FieldName = 'JOBTYPE1_CD'
+    end
+    object CDSet1COST_UNT_CD: TStringField
+      DisplayLabel = #48512#49436
+      FieldName = 'COST_UNT_CD'
+    end
+  end
+end

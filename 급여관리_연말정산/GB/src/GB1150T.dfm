@@ -1,0 +1,247 @@
+object GB1150S: TGB1150S
+  Left = 470
+  Top = 176
+  BorderStyle = bsSingle
+  Caption = 'GB1150S-'#45800#52404#53748#51649#48372#54744' '#51204#49569#50857' '#51088#47308' '#49373#49457
+  ClientHeight = 515
+  ClientWidth = 475
+  Color = clBtnFace
+  Font.Charset = HANGEUL_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = #44404#47548#52404
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel2: TPanel
+    Left = 0
+    Top = 0
+    Width = 475
+    Height = 80
+    Align = alTop
+    BevelInner = bvLowered
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    object Label4: TLabel
+      Left = 7
+      Top = 47
+      Width = 170
+      Height = 24
+      Alignment = taCenter
+      AutoSize = False
+      Caption = #53748#51649' '#51221#49328#51068#51088
+      Color = clNavy
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWhite
+      Font.Height = -16
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object bbt_Exit: TBitBtn
+      Left = 324
+      Top = 40
+      Width = 82
+      Height = 34
+      Caption = #51333#47308'(&X)'
+      TabOrder = 0
+      OnClick = bbt_ExitClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+    end
+    object rg_Jobtype: TRadioGroup
+      Left = 2
+      Top = 2
+      Width = 471
+      Height = 36
+      Align = alTop
+      Caption = #51649#51333' '#49440#53469
+      Columns = 5
+      Enabled = False
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlue
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      Items.Strings = (
+        #51204#52404
+        #51068#48152#51649
+        #51204#44277#51032
+        #44368#49688#51649
+        #45800#49884#44036)
+      ParentFont = False
+      TabOrder = 1
+    end
+    object dtp_Adjmt_Dt: TDateTimePicker
+      Left = 184
+      Top = 47
+      Width = 116
+      Height = 21
+      Date = 36470.747753935180000000
+      Time = 36470.747753935180000000
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ParentFont = False
+      TabOrder = 2
+    end
+  end
+  object GroupBox1: TGroupBox
+    Left = 0
+    Top = 80
+    Width = 475
+    Height = 435
+    Align = alClient
+    Caption = 'DATA '#52376#47532
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clRed
+    Font.Height = -16
+    Font.Name = #44404#47548#52404
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    object Label6: TLabel
+      Left = 7
+      Top = 58
+      Width = 169
+      Height = 24
+      Alignment = taCenter
+      AutoSize = False
+      Caption = #51204#49569#50857' FILE'#47749
+      Color = clTeal
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clAqua
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object ed_SaveFile: TEdit
+      Left = 184
+      Top = 58
+      Width = 273
+      Height = 21
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ParentFont = False
+      ReadOnly = True
+      TabOrder = 0
+    end
+    object bbt_Act: TBitBtn
+      Left = 7
+      Top = 22
+      Width = 295
+      Height = 34
+      Caption = #45800#52404#53748#51649#48372#54744' '#51204#49569#50857' DATA '#49373#49457
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+      OnClick = bbt_ActClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        333333FFFFFFFFFFFFF33000077777770033377777777777773F000007888888
+        00037F3337F3FF37F37F00000780088800037F3337F77F37F37F000007800888
+        00037F3337F77FF7F37F00000788888800037F3337777777337F000000000000
+        00037F3FFFFFFFFFFF7F00000000000000037F77777777777F7F000FFFFFFFFF
+        00037F7F333333337F7F000FFFFFFFFF00037F7F333333337F7F000FFFFFFFFF
+        00037F7F333333337F7F000FFFFFFFFF00037F7F333333337F7F000FFFFFFFFF
+        00037F7F333333337F7F000FFFFFFFFF07037F7F33333333777F000FFFFFFFFF
+        0003737FFFFFFFFF7F7330099999999900333777777777777733}
+      NumGlyphs = 2
+    end
+    object lbx_Error: TListBox
+      Left = 2
+      Top = 84
+      Width = 471
+      Height = 330
+      Align = alBottom
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clNavy
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ItemHeight = 13
+      ParentFont = False
+      TabOrder = 2
+    end
+    object StatusBar1: TStatusBar
+      Left = 2
+      Top = 414
+      Width = 471
+      Height = 19
+      Panels = <>
+    end
+  end
+  object Svdlg_File: TSaveDialog
+    Filter = 'Text_File(*.txt)|*.txt|*.TXT'
+    InitialDir = 'C:\'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Left = 320
+    Top = 12
+  end
+end

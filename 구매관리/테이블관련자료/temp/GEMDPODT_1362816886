@@ -1,0 +1,14 @@
+
+-----------------------------------------------------------------------------
+-- Dependent DDL for Object(s)
+-----------------------------------------------------------------------------
+print '----------- Generating DDL for Foreign Key Constraint: [GEMDPODT_1362816886] of the Table: [mis.dbo.GEMDPODT]'
+go
+
+alter table mis.dbo.GEMDPODT
+add constraint GEMDPODT_1362816886 FOREIGN KEY (TOUT_CLS,DEPT_CD,YR,SEQ) REFERENCES mis.dbo.GEMDPOCT(TOUT_CLS,DEPT_CD,YR,SEQ)
+go
+
+
+
+

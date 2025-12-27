@@ -1,0 +1,29 @@
+[2008-12-09 14:14] Version 081209
+1.위치: GC5200S 추가예산 요구 및 배정
+2.내용: 추가요구액(추경액) 저장시 GCBGEXTT(실행예산)_ADD_BUD(추가액)에 반영안됨
+3.해당소스: //2008-12-09 modify ( FieldByName('BUD_CD').AsString => st_Bud_cd)
+4.Document(근거) : 심민경씨 확인요청
+
+<< Data update >>
+1.의료정보팀             자본 12380 전산장비       2008-06-27 100,000,000
+2.구강보건정책연구개발팀 비용 51491 의료사회사업비 2008-07-08 100,000,000
+
+SELECT * FROM GCBGEXTT
+--update GCBGEXTT  set ADD_BUD = 100000000
+WHERE FIS_YR = '2008'
+  AND COST_UNT LIKE '22CB'
+  and FIS_MONTH = '04'
+  AND ACCT_CD  LIKE '12380'
+
+SELECT * FROM GCBGEXTT
+--update GCBGEXTT  set ADD_BUD = 100000000
+WHERE FIS_YR = '2008'
+  AND COST_UNT LIKE '22CE'
+  and FIS_MONTH = '07'
+  AND ACCT_CD  LIKE '51491'                 
+
+[2008-11-04 17:19]
+1.위치: 
+2.내용: 메인메뉴 Version표시 추가
+3.해당소스
+4.Document(근거) :

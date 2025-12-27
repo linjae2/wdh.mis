@@ -1,0 +1,186 @@
+//==============================================================================
+// 시스템  명 : 일반관리-고정자산관리 (GC7210S1 - 고정자산보험환급명세)
+// 작  성  일 : 2004.04.01
+// 작  성  자 : 박찬희
+// 수  정  일 :
+// 수  정  자 :
+// 수정  내용 :
+//==============================================================================
+
+unit GC7210T1;
+
+interface
+
+uses
+   Windows,
+   Messages,
+   SysUtils,
+   Classes,
+   Graphics,
+   Controls,
+   Forms,
+   Dialogs,
+   myDialogs,
+   QuickRpt,
+   Qrctrls,
+   ExtCtrls,
+   Db,
+   ADODB;
+
+type
+   TGC7210S1 = class(TForm)
+      QuickRep1 : TQuickRep;
+      TitleBand1 : TQRBand;
+      QRLabel1 : TQRLabel;
+      DetailBand1 : TQRBand;
+      ColumnHeaderBand1 : TQRBand;
+      QRLabel3 : TQRLabel;
+      QRLabel4 : TQRLabel;
+      QRLabel6 : TQRLabel;
+      QRLabel7 : TQRLabel;
+      QRLabel8 : TQRLabel;
+      QRLabel9 : TQRLabel;
+      QRLabel10 : TQRLabel;
+      QRLabel11 : TQRLabel;
+      QRDBText1 : TQRDBText;
+      QRDBText3 : TQRDBText;
+      QRDBText5 : TQRDBText;
+      QRDBText6 : TQRDBText;
+      QRDBText7 : TQRDBText;
+      QRDBText8 : TQRDBText;
+      QRDBText9 : TQRDBText;
+      QRDBText10 : TQRDBText;
+      QRLabel2 : TQRLabel;
+      QRLabel12 : TQRLabel;
+      QRLabel13 : TQRLabel;
+      QRDBText2 : TQRDBText;
+      QRBand1 : TQRBand;
+      QRLabel5 : TQRLabel;
+      QRLabel14 : TQRLabel;
+      QRLabel15 : TQRLabel;
+      QRSysData1 : TQRSysData;
+      QRSysData2 : TQRSysData;
+      QRShape2 : TQRShape;
+      QRLabel18 : TQRLabel;
+      QRLabel19 : TQRLabel;
+      QRGroup1 : TQRGroup;
+      QRBand2 : TQRBand;
+      QRGroup2 : TQRGroup;
+      QRBand3 : TQRBand;
+      QRLabel22 : TQRLabel;
+      QRLabel23 : TQRLabel;
+      QRExpr1 : TQRExpr;
+      QRExpr2 : TQRExpr;
+      QRExpr3 : TQRExpr;
+      QRExpr4 : TQRExpr;
+      QRDBText11 : TQRDBText;
+      QRExpr5 : TQRExpr;
+      QRExpr6 : TQRExpr;
+      QRExpr7 : TQRExpr;
+      QRExpr8 : TQRExpr;
+      QRLabel16 : TQRLabel;
+      QRDBText4 : TQRDBText;
+      CDSet1 : TADOQuery;
+      CDSet1MGTNO : TStringField;
+      CDSet1SEQNO : TIntegerField;
+      CDSet1ACCT_CD : TStringField;
+      CDSet1MODEL_NM : TStringField;
+      CDSet1SZ : TStringField;
+      CDSet1UNT : TStringField;
+      CDSet1ACQ_DTE : TStringField;
+      CDSet1ACQ_PRC : TFloatField;
+      CDSet1DEAL_MONY : TFloatField;
+      CDSet1PRE_DPRC_SUM : TFloatField;
+      CDSet1DPRC01 : TFloatField;
+      CDSet1DPRC02 : TFloatField;
+      CDSet1DPRC03 : TFloatField;
+      CDSet1DPRC04 : TFloatField;
+      CDSet1DPRC05 : TFloatField;
+      CDSet1DPRC06 : TFloatField;
+      CDSet1DPRC07 : TFloatField;
+      CDSet1DPRC08 : TFloatField;
+      CDSet1DPRC09 : TFloatField;
+      CDSet1DPRC10 : TFloatField;
+      CDSet1DPRC11 : TFloatField;
+      CDSet1DPRC12 : TFloatField;
+      CDSet1REMAIN : TFloatField;
+      CDSet1SSUM : TFloatField;
+      CDSet1ca_sum : TFloatField;
+      CDSet1ca_remain : TFloatField;
+      CDSet1ASSET_OPER_DEPT : TStringField;
+      CDSet1INS_MGTNO : TStringField;
+      CDSet1GDTE : TStringField;
+      DS1 : TDataSource;
+      procedure FormClose(Sender : TObject; var Action : TCloseAction);
+      procedure CDSet1CalcFields(DataSet : TDataSet);
+      procedure QRLabel19Print(sender : TObject; var Value : string);
+      procedure QRLabel16Print(sender : TObject; var Value : string);
+   private
+      { Private declarations }
+   public
+      { Public declarations }
+   end;
+
+var
+   GC7210S1 : TGC7210S1;
+
+implementation
+
+uses GC7DMT;
+
+{$R *.DFM}
+
+procedure TGC7210S1.FormClose(Sender : TObject; var Action : TCloseAction);
+begin
+   Action := CaFree;
+   GC7210S1 := nil;
+
+end;
+
+procedure TGC7210S1.CDSet1CalcFields(DataSet : TDataSet);
+var
+   i, a : integer;
+   acqprc, bsum : double;
+   arrValue : array[1..12] of Double;
+   sPeriod : string;
+begin
+
+   with DataSet do
+   begin
+      a := StrToInt(Copy(FormatDateTime('YYYYMMDD', Date), 5, 2));
+      acqprc := FieldByName('ACQ_PRC').AsFloat;
+      bsum := FieldByName('PRE_DPRC_SUM').AsFloat;
+
+      //월별 값 할당
+      for i := 1 to 12 do
+      begin
+         sPeriod := 'DPRC' + FormatFloat('00', i);
+         arrValue[i] := FieldByName(sPeriod).AsFloat;
+      end;
+
+      //현재 월까지 값 누적
+      for i := 1 to a do
+      begin
+         bsum := bsum + arrValue[i];
+      end;
+      FieldByName('ca_sum').AsFloat := bsum;
+      FieldByName('ca_remain').AsFloat := acqprc - bsum;
+   end;
+
+end;
+
+procedure TGC7210S1.QRLabel19Print(sender : TObject; var Value : string);
+begin
+   //  Value := DateToStr(GC7220S.dtp2_f.Date)  + ' ~ ' + DateToStr(GC7220S.dtp2_t.Date);
+end;
+
+procedure TGC7210S1.QRLabel16Print(sender : TObject; var Value : string);
+var
+   sdte : string;
+begin
+   //  sdte := CDSet1.FieldByName('GDTE').AsString;
+   //  Value := Copy(sdte, 1,4) + '-' + Copy(sdte, 5,2) + '-' + Copy(sdte, 7,2) + ' ~ ' +
+   //           Copy(sdte, 9,4) + '-' + Copy(sdte, 13,2) + '-' + Copy(sdte, 15,2)
+end;
+
+end.

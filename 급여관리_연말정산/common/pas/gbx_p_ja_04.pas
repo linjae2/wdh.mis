@@ -1,0 +1,1170 @@
+{*****************************************************************************
+|    1. SYSTEM 명      : 급여관리                                            |
+|    2. SUB-SYSTEM 명  : 세금계산처리                                        |
+|    3. PROGRAM    명  : 월급여 세금계산처리                                 |
+|    4. PROGRAM    ID  : gbx_p_01.pc                                         |
+|    5. 작   성    일  : 1999.04.21              작 성 자 : 권혁준           |
+|    6. 1 차 수 정 일  :                         수 정 자 :                  |
+|    7. 환         경  : DEC, UNIX, Entera, Oracle                           |
+|    8. Make File      : Makefile / gbx_p_01.def                             |
+|    9. 수         정  : 1999.09.02 세법 변경으로 인해 차액분 산출 등..      |
+|                        1999.09.05 세금계산 처리시 옵션을 받도록 수정       |
+*****************************************************************************}
+
+unit gbx_p_ja_04;
+
+interface
+uses
+    Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+    Grids, DBGrids, ComCtrls, StdCtrls, Buttons, ExtCtrls, Db, ComObj, ADODB,
+    DBClient, DBCtrls, Mask, Clipbrd, Variants, GBDMT;
+
+var
+  tmo_BNS_GATAX_C_1: LongInt;
+  tmo_BNS_RES_TAX_1: LongInt;
+  Check_UnFree: Integer; //노조공제여부...
+  MsgListBox: TListBox;
+
+function GNRO_MAX:  LongInt; //*  근로소득      공제한도액  */
+function GNRO_BASE: LongInt; //*  근로소득      공제기준액  */
+function BASE_GJ:   LongInt; //*  기초          공제액      */
+function WIFE_GJ:   LongInt; //*  배우자        공제액      */
+function FMLY_GJ:   LongInt; //*  부양가족      공제액      */
+function SOSU_GJ:   LongInt; //*  소수공제자 추가 공제액    */
+function SPEC_GJ:   LongInt; //*  표준(특별)    공제액      */
+  
+
+function gbx_calc04_proc_ja(var oerrmsg: string;
+    ipay_dt: string;
+    ipay_cd: string;
+    ijobtype1_cd: string;
+    ioption_cls: string;
+    ROW_CNT: Variant;
+    ITEM_LIST: Variant;
+    iid_wk: string;
+    ikita2: string;
+    iBns_Moneh: string;
+    iid_unfee: string;
+    iCon_Trt_Alw: LongInt;
+    mListBox: TListBox): Integer;
+
+function calc_month_tax_ja(): LongInt;
+function fn_update_tax(): Integer;
+function update_tax_gbmosalt(): Integer;
+
+procedure fn_calc_tax_ja();
+
+function fn_calc_tax_201309(): Integer;
+
+implementation
+
+uses comfunc, pay, mUtils, UTEval,
+    GBSALBCT, //* 급여기본정보 테이블 */
+    GBPYNMMT, //* 급여항목금액 테이블 */
+    GBCARECT, //* 의료보험금액 테이블 */
+    GBTAXRAT, //* 급여세율 테이블     */
+    GBMOSALT, //* 월별 급여 테이블    */
+    GBKTEMPT; //* 세금차액 테이블     */
+
+function GNRO_MAX: LongInt;
+begin
+    Result := TAX_BASE[0];
+end;
+
+function GNRO_BASE: LongInt;
+begin
+    Result := TAX_BASE[1];
+end;
+
+function BASE_GJ: LongInt;
+begin
+    Result := TAX_BASE[2];
+end;
+
+function WIFE_GJ: LongInt;
+begin
+    Result := TAX_BASE[3];
+end;
+
+function FMLY_GJ: LongInt;
+begin
+    Result := TAX_BASE[4];
+end;
+
+function SOSU_GJ: LongInt;
+begin
+    Result := TAX_BASE[5];
+end;
+
+function SPEC_GJ: LongInt;
+begin
+    Result := TAX_BASE[6];
+end;
+
+function fn_calc_tax_201309(): Integer;
+var
+    i_yp, i_gn, i_gwapyo, i_gigum, i_bulamt, i_EXEMPT: Integer;
+    i_GANSO_SUM, i_GANSO_CHOSUM : longint  ;
+    i_GANSO_IN  : Integer  ;
+    rQuery: TADOQuery;
+begin
+    i_yp := 0;
+    i_gn := 0;
+    i_gwapyo := 0;
+    i_gigum  := 0;
+    i_bulamt := 0;
+
+    i_GANSO_SUM :=0 ;   //*월급여액 */
+    i_GANSO_IN  :=0 ;   //*공제인원수 */
+    i_GANSO_CHOSUM := 0 ; //*세액계산을 위한 월급여액(천만원이상이면 천만원으로 산정)*/
+    i_EXEMPT       := 0 ; //*비과세
+
+    i_NTMP_TOTBONG := 0;
+    i_NTMP1 := 0;
+    i_NTMP2 := 0;
+//2012.09.14 간이세액 테이블(GBTAXGASE)에서 해당 소득세를 갖고오는 로직 -start
+     //1.월급여액  =급여총액 -비과세-(중고학비+ 대학학비)
+     i_GANSO_SUM := tmo_PY_T_SUM  - tmo_EXEMPT - ( tmo_TEEN_FEE +  tmo_UNIV_SPRT) ;
+
+     //2.월급여액이 천만원 넘는경우 차액 산출
+      if i_GANSO_SUM > 10000000 then
+       begin
+       i_GANSO_CHOSUM := 10000000 ;
+       end
+      else
+       begin
+       i_GANSO_CHOSUM := i_GANSO_SUM ;
+       end ;
+
+     //3.공제대상 인원수 산출
+     if (tsa_ROLD_SPRT >= 2 ) then //*다자녀 공제 (20세미만 자녀가 2명 이상이면) */
+      begin
+                    //전체공제인원수 + (다자녀공제인원수-1)
+      i_GANSO_IN := tsa_SPRT +( tsa_ROLD_SPRT-1) ;
+      end
+     else
+      begin
+      i_GANSO_IN := tsa_SPRT  ;
+      end ;
+
+     //4.간이세액표에 의한 세액 계산
+     // 4-1: 공제대상인원이 1명에서 11명까지는 GBTAXGASE에 있는 값을 사용하고
+     // 4-2:  11명 이상인경우 = 공제대상 11명 세액 -((공제대상 10명 세액 - 공제대상 11명 세액) X (11명초과하는 가족수) )
+        rQuery :=  TADOQuery.Create(Application);
+        rQuery.Connection := GBDMS.ADOConnection1;
+        With rQuery Do Begin
+            Close;
+            SQL.Clear;
+            SQl.Add(' SELECT CASE WHEN   ' + IntToStr(i_GANSO_IN) + ' = 1 THEN    FM1        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 2 THEN    FM2        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 3 THEN    FM3        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 4 THEN    FM4        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 5 THEN    FM5        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 6 THEN    FM6        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 7 THEN    FM7        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 8 THEN    FM8        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' = 9 THEN    FM9        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' =10 THEN   FM10        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + ' =11 THEN   FM11        ');
+            SQl.Add('             WHEN   ' + IntToStr(i_GANSO_IN) + '>=12 THEN               ');
+            SQl.Add('     ( FM11 -((FM10 -FM11) * ((' + IntToStr(i_GANSO_IN) + ' -11) ))) END');
+            SQl.Add('  FROM GBTAXGASE                                                        ');
+            SQl.Add(' WHERE  FROMDATE <='''+ PAY_DT+'''                                      ');
+            Sql.Add('   AND  YR_FMONY <= ' + IntToStr(i_GANSO_CHOSUM) + '                    ');
+            Sql.Add('   AND  YR_TMONY >  ' + IntToStr(i_GANSO_CHOSUM) + '                    ');
+            OPEN ;
+             If rQuery.RecordCount > 0 Then
+              Begin
+              tmo_PY_GATAX_C     :=Fields[0].AsInteger;
+              tmo_BNS_GATAX_C    := 0 ;
+              tmo_BNS_RES_TAX    := 0 ;
+              End
+             Else
+              begin
+              tmo_PY_GATAX_C  := 0;
+              tmo_BNS_GATAX_C := 0;
+              tmo_PY_RES_TAX  := 0;
+              tmo_BNS_RES_TAX := 0;
+              end
+          End;
+        rQuery.Destroy;
+
+   //5.  천만원(10,000,000) 초과 한 경우
+   //5-1. 천만원초과 이천팔백만원 이하  (10,000,000 초과  28,000,000이하)
+   //     (10,000,000원인 경우의 해당 세액) + (10,000,000원을 초과하는 금액 중 95%를 곱한 금액의 35% 상당액)
+   //5-2. 이천팔백만원 초과  (28,000,000초과)
+   //     (10,000,000원인 경우의 해당세액) + (5,985,000원)+ (28,000,000원을 초과하는 금액 중 95%를 곱한 금액의 38% 상당액)
+
+         //5-1.
+      if  (i_GANSO_SUM > 10000000) and (i_GANSO_SUM <= 28000000)  then
+       begin
+       tmo_PY_GATAX_C := tmo_PY_GATAX_C + Trunc(((i_GANSO_SUM -10000000) * 0.95) * 0.35)  ;
+       end
+      else if  (i_GANSO_SUM > 28000000)  then
+       begin
+       tmo_PY_GATAX_C := tmo_PY_GATAX_C + 5985000+ Trunc(((i_GANSO_SUM -28000000) * 0.95) * 0.38) ;
+       end
+      else
+       begin
+       tmo_PY_GATAX_C := tmo_PY_GATAX_C ;
+       end;
+
+   //6.주민세를 구한다. 소득세의 10%
+    //   tmo_PY_RES_TAX     := cut_10(Trunc(tmo_PY_GATAX_C * 0.1));
+   //7.소득세를 원단위 절사해준다.
+       tmo_PY_GATAX_C      := cut_10(tmo_PY_GATAX_C);
+
+//2013.09.10 간이세액 테이블(GBTAXGASE)에서 해당 소득세를 갖고오는 로직 -end
+//*****************************************************************************//
+     Result :=  tmo_PY_GATAX_C;
+
+     MsgListBox.Items.Add('( ' + tsa_ID + ' ) 산출세액 : ' + FormatFloat('#,###', Result));
+     MsgListBox.Repaint;
+
+
+end;
+
+
+{*----------------------------------------------------------------------------*
+     MAIN  MODULE - 세금 계산
+ *----------------------------------------------------------------------------*}
+
+function gbx_calc04_proc_ja(var oerrmsg: string;
+    ipay_dt: string;
+    ipay_cd: string;
+    ijobtype1_cd: string;
+    ioption_cls: string;
+    ROW_CNT: Variant;
+    ITEM_LIST: Variant;
+    iid_wk: string;
+    ikita2: string;
+    iBns_Moneh: string;
+    iid_unfee: string;
+    iCon_Trt_Alw: LongInt;
+    mListBox: TListBox): Integer;
+var
+    i, count: Integer;
+    wADOQuery: TADOQuery;
+    wRc: Integer;
+    fail_sum: Integer;
+begin
+    Result := 0;
+    fail_sum := 0;
+
+    apay_dt := '';
+    apay_cd := '';
+    ajobtype1_cd := '';
+    aoption_cls := '';
+    aid_calc := '';
+    aid_wk := '';
+    akita2 := '';
+    temp_BNS_MONTH := '';
+    g_Con_trt_alw := 0;
+    g_Con_trt_alw := iCon_Trt_Alw;
+
+    apay_dt := ipay_dt;
+    apay_cd := ipay_cd;
+    ajobtype1_cd := ijobtype1_cd;
+    aoption_cls := ioption_cls;
+    aid_wk := iid_wk;
+    akita2 := ikita2;
+    Check_UnFree := StrToInt(iid_unfee);
+    MsgListBox := mListBox;
+
+    PAY_DT := apay_dt;
+    PAY_CD := apay_cd;
+    JOBTYPE1_CD := ajobtype1_cd;
+    OPTION_CLS := aoption_cls;
+    ID_WK := aid_wk;
+    temp_BNS_MONTH := iBns_Moneh;
+    MsgListBox.Clear;
+
+   //* 세금계산에 사용되는 변수를 모두 지운다 */
+    clear_all_variables();
+
+   //* 급여작업/기준일, 근태기준일을 구한다. */
+    if (get_last_pay_working_day() = FAILURE) then
+    begin
+        Result := 99;
+        oerrmsg := '급여작업/기준일, 근태기준일 구하기 오류입니다.';
+        Exit;
+    end;
+
+
+    count := StrToInt(ROW_CNT);
+
+    if (count > 0) then //**일부 세금계산**/
+    begin
+      //* 개인번호 갯수 만큼 루프를 돌린다 */
+        for i := 0 to count - 1 do
+        begin
+            ID_CALC := ''; //*    개인번호 clear      */
+            aid_calc := '';
+            ID_CALC := Copy(ITEM_LIST[i], 1, 7); //작업할 개인번호*/
+
+         {******************************************************************
+         *  세금계산 MAIN 모듈                                             *
+         *******************************************************************}
+            fail_sum := calc_month_tax_ja();
+        end;
+    end
+    else //**전체 세금계산**/
+    begin
+        ID_CALC := ''; //*    개인번호 clear      */
+        fail_sum := calc_month_tax_ja();
+    end;
+
+    oerrmsg := IntToStr(fail_sum) + ' 건 저장 실패';
+
+   //*    exit(0);  어떤 값을 리턴할 지는 더 생각하여야 함.*/
+    result := g_error;
+
+end;
+
+{*----------------------------------------------------------------------------*
+ *    세금계산 대상자 수를 구한다.                                            *
+ *----------------------------------------------------------------------------*}
+
+function fn_get_taxid_ja(): Integer;
+var
+  wADOQuery: TADOQuery;
+  sSql: string;
+  wRc: Integer;
+begin
+   Result := 0;
+
+   i_NTMP1 := 0;
+
+   wADOQuery := TADOQuery.Create(Application);
+   wADOQuery.Connection := GBDMS.ADOConnection1;
+   with wADOQuery do
+   begin
+      try
+         Sql.Clear;
+         sSql := 'SELECT /*+ rule */                                       ' +
+                 '       COUNT(*)                                          ' +
+                 '  FROM GBMOSALT                                          ' +
+                 ' WHERE PY_DT       = :PAY_DT                             ' +
+                 '   and PY_CD       = :PAY_CD                             ' +
+                 '   and HOSPI_CLS   = ''1''                               ' +
+                 '   and JOBTYPE1_CD = :JOBTYPE1_CD                        ' +
+                 '   and ID          = ISNULL( LTRIM(RTRIM(:ID_CALC)), ID )';
+
+         Sql.Add(sSql);
+         Parameters.ParamByName('PAY_DT').Value := PAY_DT;
+         Parameters.ParamByName('PAY_CD').Value := PAY_CD;
+         Parameters.ParamByName('JOBTYPE1_CD').Value := JOBTYPE1_CD;
+         Parameters.ParamByName('ID_CALC').Value := ID_CALC;
+
+         Open;
+         i_NTMP1 := Fields[0].AsInteger;
+         wADOQuery.Destroy;
+      except
+         on E: Exception do
+         begin
+            wADOQuery.Destroy;
+            ShowMessage('월별급여 실적 읽기 오류' + #13#10 + '[' + E.Message + ']');
+            Exit;
+         end;
+      end;
+   end;
+   Result := i_NTMP1;
+end;
+
+{*----------------------------------------------------------------------------*
+ *    세금계산                                                                *
+ *----------------------------------------------------------------------------*}
+
+function calc_month_tax_ja(): LongInt;
+var
+  i_sum, fail_cnt: Integer;
+  wADOQuery: TADOQuery;
+  sSql: String;
+  wRc:  Integer;
+begin
+   Result := 0;
+   i_sum  := 0;
+   fail_cnt := 0;
+
+   i_sum := fn_get_taxid_ja();
+
+   if (i_sum = 0) then //*  세금계산 대상자가 없다면  */
+   begin
+       Result := FAILURE;
+       Exit;
+   end;
+
+   wADOQuery := TADOQuery.Create(Application);
+   wADOQuery.Connection := GBDMS.ADOConnection1;
+   with wADOQuery do
+   begin
+      try
+          Sql.Clear;
+          Sql.BeginUpdate;
+       {*-----------------------------------------------------------------------
+           월별급여 TABLE을 읽는다.
+       -------------------------------------------------------------------------*}
+          Sql.ADD('select  /*+ rule */                                     ');
+          Sql.ADD('       A.ID                                          ,  '); //*개인번호             */
+          Sql.ADD('       A.JOBTYPE_CD                                  ,  '); //*직종코드             */
+          Sql.ADD('       A.JOBTYPE1_CD                                 ,  '); //*대분직종-파트        */
+          Sql.ADD('       A.SPSE                                        ,  '); //*배우자               */
+          Sql.ADD('       A.DTAX_SPRT                                   ,  '); //*세공제 부양가족      */
+          Sql.ADD('       A.UNFEE_DEDCD                                 ,  ');
+          Sql.ADD('       SUM(  B.PYMT_HUND    ) as PYMT_HUND           ,  '); //*본봉100%             */
+          Sql.ADD('       SUM(  B.PYMT_BON     ) as PYMT_BON            ,  '); //*본봉                 */
+          Sql.ADD('       SUM(  B.DUTY_ALW     ) as DUTY_ALW            ,  '); //*직책수당             */
+          Sql.ADD('       SUM(  B.JOB_ALW      ) as JOB_ALW             ,  '); //*직무수당             */
+          Sql.ADD('       SUM(  B.TRT_ALW      ) as TRT_ALW             ,  '); //*진료수당             */
+          Sql.ADD('       SUM(  B.PRTRT_ALW    ) as PRTRT_ALW           ,  '); //*지정진료수당         */
+          Sql.ADD('       SUM(  B.TECH_ALW     ) as TECH_ALW            ,  '); //*기술수당             */
+          Sql.ADD('       SUM(  B.JD_ALW       ) as JD_ALW              ,  '); //*기술수당             */
+          Sql.ADD('       SUM(  B.MNTR_ALW     ) as MNTR_ALW            ,  '); //*출납수당             */
+          Sql.ADD('       SUM(  B.SPEC_ALW     ) as SPEC_ALW            ,  '); //*별정수당             */
+          Sql.ADD('       SUM(  B.AUDT_ALW     ) as AUDT_ALW            ,  '); //*감사수당             */
+          Sql.ADD('       SUM(  B.SEC_ALW      ) as SEC_ALW             ,  '); //*비서수당             */
+          Sql.ADD('       SUM(  B.LDR_ALW      ) as LDR_ALW             ,  '); //*반장수당             */
+          Sql.ADD('       SUM(  B.FXMN_ALW     ) as FXMN_ALW            ,  '); //*정액수당             */
+          Sql.ADD('       SUM(  B.LTERM_ALW    ) as LTERM_ALW           ,  '); //*장기근속수당         */
+          Sql.ADD('       SUM(  B.LVSPRT_ALW   ) as LVSPRT_ALW          ,  '); //*가계보조수당         */
+          Sql.ADD('       SUM(  B.MEAL_SPRT_M  ) as MEAL_SPRT_M         ,  '); //*급식보조비           */
+          Sql.ADD('       SUM(  B.TRAF_SPRT_M  ) as TRAF_SPRT_M         ,  '); //*교통보조비           */
+          Sql.ADD('       SUM(  B.FAMLY_ALW    ) as FAMLY_ALW           ,  '); //*가족수당             */
+          Sql.ADD('       SUM(  B.DNGR_ALW     ) as DNGR_ALW            ,  '); //*위험수당             */
+          Sql.ADD('       SUM(  B.DWOO_ALW     ) as DWOO_ALW            ,  '); //*대우수당             */
+          Sql.ADD('       SUM(  B.OTH1_ALW     ) as OTH1_ALW            ,  '); //*기타수당1            */
+          Sql.ADD('       SUM(  B.OTH2_ALW     ) as OTH2_ALW            ,  '); //*기타수당2            */
+          Sql.ADD('       SUM(  B.OTH3_ALW     ) as OTH3_ALW            ,  '); //*기타수당3            */
+          Sql.ADD('       SUM(  B.OTH4_ALW     ) as OTH4_ALW            ,  '); //*기타수당4            */
+          Sql.ADD('       SUM(  B.OTH5_ALW     ) as OTH5_ALW            ,  '); //*기타수당5            */
+          Sql.ADD('       SUM(  B.BNS_ALW      ) as BNS_ALW             ,  '); //*기타수당5            */
+          Sql.ADD('       SUM(  B.OTHER_PY1    ) as OTHER_PY1           ,  '); //*기타지급1            */
+          Sql.ADD('       SUM(  B.OTHER_PY2    ) as OTHER_PY2           ,  '); //*기타지급2            */
+          Sql.ADD('       SUM(  B.TEEN_FEE     ) as TEEN_FEE            ,  '); //*중고학자금           */
+          Sql.ADD('       SUM(  B.UNIV_SPRT    ) as UNIV_SPRT           ,  '); //*대학학비보조         */
+          Sql.ADD('       SUM(  B.PRMT_ALW     ) as PRMT_ALW            ,  '); //*업무보조비           */
+          Sql.ADD('       SUM(  B.HOLI_ALW     ) as HOLI_ALW            ,  '); //*휴일근무수당         */
+          Sql.ADD('       SUM(  B.OT_ALW       ) as OT_ALW              ,  '); //*시간외수당           */
+          Sql.ADD('       SUM(  B.NGT_ALW      ) as NGT_ALW             ,  '); //*야간근무수당         */
+          Sql.ADD('       SUM(  B.NNGT_ALW     ) as NNGT_ALW            ,  '); //*통상야근수당         */
+          Sql.ADD('       SUM(  B.PTM_PTMPY    ) as PTM_PTMPY           ,  '); //*시간제시간급         */
+          Sql.ADD('       SUM(  B.PTM_OTPY     ) as PTM_OTPY            ,  '); //*시간제ＯＴ수당       */
+          Sql.ADD('       SUM(  B.BNS          ) as BNS                 ,  '); //*상여금               */
+          Sql.ADD('       SUM(  B.SPC_BNS      ) as SPC_BNS             ,  '); //*특별상여금           */
+          Sql.ADD('       SUM(  B.PTRAIN_MN    ) as PTRAIN_MN           ,  '); //*체력단련비           */
+          Sql.ADD('       SUM(  B.ATT_ALW      ) as ATT_ALW             ,  '); //*정근수당             */
+          Sql.ADD('       SUM(  B.INCNTIV      ) as INCNTIV             ,  '); //*성과급               */
+          Sql.ADD('       SUM(  B.NOREST_ALW   ) as NOREST_ALW          ,  '); //*연월차수당           */
+          Sql.ADD('       SUM(  B.PY_GATAX     ) as PY_GATAX            ,  '); //*급여갑근세           */
+          Sql.ADD('       SUM(  B.PY_TAX_D     ) as PY_TAX_D            ,  '); //*급여세액공제         */
+          Sql.ADD('       SUM(  B.PY_FUND_MN   ) as PY_FUND_MN          ,  '); //*급여기금출연금       */
+          Sql.ADD('       SUM(  B.PY_GATAX_C   ) as PY_GATAX_C          ,  '); //*갑근세징수액         */
+          Sql.ADD('       SUM(  B.PY_RES_TAX   ) as PY_RES_TAX          ,  '); //*급여주민세           */
+          Sql.ADD('       SUM(  B.BNS_GATAX    ) as BNS_GATAX           ,  '); //*상여갑근세           */
+          Sql.ADD('       SUM(  B.BNS_TAX_D    ) as BNS_TAX_D           ,  '); //*상여세액공제         */
+          Sql.ADD('       SUM(  B.BNS_FUND_MN  ) as BNS_FUND_MN         ,  '); //*상여기금출연         */
+          Sql.ADD('       SUM(  B.BNS_GATAX_C  ) as BNS_GATAX_C         ,  '); //*상여갑근세징수       */
+          Sql.ADD('       SUM(  B.BNS_RES_TAX  ) as BNS_RES_TAX         ,  '); //*상여주민세           */
+          Sql.ADD('       SUM(  B.JAEH_SVG     ) as JAEH_SVG            ,  '); //*재형저축             */
+          Sql.ADD('       SUM(  B.WKER_SVG     ) as WKER_SVG            ,  '); //*근로자장기저축       */
+          Sql.ADD('       SUM(  B.RURAL_TAX    ) as RURAL_TAX           ,  '); //*농어촌특별세         */
+          Sql.ADD('       SUM(  B.EXEMPT       ) as EXEMPT              ,  '); //*비과세               */
+          Sql.ADD('       SUM(  B.TEACH_MN     ) as TEACH_MN            ,  '); //*교원공제금           */
+          Sql.ADD('       SUM(  B.TEACH_LND    ) as TEACH_LND           ,  '); //*교원공제대출         */
+          Sql.ADD('       SUM(  B.NPEN_MONY    ) as NPEN_MONY           ,  '); //*국민연금             */
+          Sql.ADD('       SUM(  B.CAREINS_MN   ) as CAREINS_MN          ,  '); //*의료보험료           */
+
+          Sql.ADD('       SUM(  B.SPARE_1      ) as SPARE_1             ,  '); //*장기요양보험         */
+          Sql.ADD('       SUM(  B.SPARE_2      ) as SPARE_2             ,  '); //*의료보험             */
+
+
+          Sql.ADD('       SUM(  B.VILBNK_RPY   ) as VILBNK_RPY          ,  '); //*마을금고상환         */
+          Sql.ADD('       SUM(  B.UNFEE_DED    ) as UNFEE_DED           ,  '); //*노조회비             */
+          Sql.ADD('       SUM(  B.DON_DED      ) as DON_DED             ,  '); //*기숙사비             */
+          Sql.ADD('       SUM(  B.LFUND_DED    ) as LFUND_DED           ,  '); //*장기발전기금         */
+          Sql.ADD('       SUM(  B.ASCN_DED     ) as ASCN_DED            ,  '); //*간호협회비           */
+          Sql.ADD('       SUM(  B.HAMSU_DED    ) as HAMSU_DED           ,  '); //*함수회비             */
+          Sql.ADD('       SUM(  B.PARKI_DED    ) as PARKI_DED           ,  '); //*주차요금             */
+          Sql.ADD('       SUM(  B.BNKLN_DED    ) as BNKLN_DED           ,  '); //*은행대출상환         */
+          Sql.ADD('       SUM(  B.DONAT_MONY   ) as DONAT_MONY          ,  '); //*기부금               */
+          Sql.ADD('       SUM(  B.OTH_TENNIS   ) as OTH_TENNIS          ,  '); //*기타테니스           */
+          Sql.ADD('       SUM(  B.OTH_DR       ) as OTH_DR              ,  '); //*기타의국             */
+          Sql.ADD('       SUM(  B.OTH_INLAB    ) as OTH_INLAB           ,  '); //*기타내과임상         */
+          Sql.ADD('       SUM(  B.OTH_D_MN1    ) as OTH_D_MN1           ,  '); //*기타공제금액1        */
+          Sql.ADD('       SUM(  B.OTH_D_MN2    ) as OTH_D_MN2           ,  '); //*기타공제금액2        */
+          Sql.ADD('       SUM(  B.DEPOSIT      ) as DEPOSIT             ,  '); //*정산예치금           */
+          Sql.ADD('       SUM(  B.BOOK_MAGA    ) as BOOK_MAGA           ,  '); //*도서잡지대           */
+          Sql.ADD('       SUM(  B.EMP_INS      ) as EMP_INS             ,  '); //*고용보험             */
+          Sql.ADD('       SUM(  B.INDI_INS     ) as INDI_INS            ,  '); //*산재보험             */
+          Sql.ADD('       SUM(  B.D_MONY_SUM   ) as D_MONY_SUM          ,  '); //*공제액계             */
+          Sql.ADD('       SUM(  B.PY_T_SUM     ) as PY_T_SUM            ,  '); //*급여총액             */
+          Sql.ADD('       SUM(  B.NETINCOM     ) as NETINCOM            ,  '); //*실수령액             */
+          Sql.ADD('       SUM(  B.CREDIT_FS    ) as CREDIT_FS           ,  '); //*채권가압류           */
+          Sql.ADD('       SUM(  B.ONWTCH_MN    ) as ONWTCH_MN           ,  '); //*당직비               */
+          Sql.ADD('       SUM(  B.TVAC_BON     ) as TVAC_BON            ,  '); //*명절휴가비           */
+          Sql.ADD('       SUM(  B.STVAC_BON    ) as STVAC_BON           ,  '); //*여름휴가비           */
+          Sql.ADD('       SUM(  B.RSRCH_ALW    ) as RSRCH_ALW           ,  '); //*연구보조비           */
+          Sql.ADD('       SUM(  B.NT_TEACH_S   ) as NT_TEACH_S          ,  '); //*국고교원보조         */
+          Sql.ADD('       SUM(  B.FX_EDU_S     ) as FX_EDU_S            ,  '); //*정액교육지원비       */
+          Sql.ADD('       SUM(  B.TEXT_RSRCH   ) as TEXT_RSRCH          ,  '); //*교재연구비           */
+          Sql.ADD('       SUM(  B.PROF_RSRCH   ) as PROF_RSRCH          ,  '); //*교수직연구비         */
+          Sql.ADD('       SUM(  B.PROF_DENBN   ) as PROF_DENBN          ,  '); //*교수직치과성과급     */
+          Sql.ADD('       SUM(  B.TVAC_WKALW   ) as TVAC_WKALW          ,  '); //*명절근무수당         */
+          Sql.ADD('       SUM(  B.SP_C_ALW     ) as SP_C_ALW            ,  '); //*별정직책수당         */
+          Sql.ADD('       SUM(  B.SP_P_ALW     ) as SP_P_ALW            ,  '); //*별정업무보조수당     */
+          Sql.ADD('       SUM(  B.SP_E_ALW     ) as SP_E_ALW            ,  '); //*별정전문직수당       */
+          Sql.ADD('       SUM(  B.COO_TRT_ALW  ) as COO_TRT_ALW         ,  '); //*별정전문직수당       */
+          Sql.ADD('       SUM(  B.NORMAL_SAL   ) as NORMAL_SAL,            '); //*통상임금             */
+          Sql.ADD('       SUM(  B.UNFEE_MN     ) as UNFEE_MN,              '); //*통상임금             */
+          Sql.ADD('       SUM(  B.IM_DANG_ALW  ) as IM_DANG_ALW,           '); //*통상임금             */
+          Sql.ADD('       SUM(  B.NPEN_DCSN    ) as NPEN_DCSN,             '); //*통상임금             */
+          Sql.ADD('       SUM(  B.CON_TRT_ALW  ) as CON_TRT_ALW,           ');
+          Sql.ADD('       SUM(  B.HEALTH_ALW   ) as HEALTH_ALW,            '); //*보육수당             */
+          Sql.ADD('       SUM(  B.EM_DANG_ALW  ) as EM_DANG_ALW            '); //*통상임금             */
+          Sql.ADD(' from  GBSALBCT A, GBMOSALT B               ');
+          Sql.ADD('where  B.PY_DT    LIKE ''' + Trim(PAY_DT) + '''   ');
+          Sql.ADD('  and  B.PY_CD       = ''' + PAY_CD + '''   ');
+          Sql.ADD('  and  B.HOSPI_CLS   = ''1''                ');
+          Sql.ADD('  and  B.JOBTYPE1_CD = ''' + JOBTYPE1_CD + '''  ');
+          if Trim(ID_CALC) <> '' then
+          begin
+              Sql.ADD('  and  B.ID = ISNULL( LTRIM(RTRIM(''' + ID_CALC + ''')), B.ID )       ');
+          end;
+          Sql.ADD('  and  ISNULL( LTRIM(RTRIM(B.END_CLS)), ''N'' ) != ''Y''       ');
+       //* 마감처리되지 않은 DATA들만 계산 */
+          Sql.ADD('  and  A.ID = B.ID                        ');
+          Sql.ADD('group by A.ID, A.JOBTYPE_CD, A.JOBTYPE1_CD ,A.SPSE ,A.DTAX_SPRT ');
+       //SQLWriter(wADOQuery);
+          Sql.EndUpdate;
+          Open;
+      except
+          on E: Exception do
+          begin
+              wADOQuery.Destroy;
+              ShowMessage('cursor taxmas error' + #13#10 + '[' + E.Message + ']');
+              Exit;
+          end;
+      end;
+      First;
+      while not Eof do
+      begin
+
+       //* 급여계산에 사용되는 변수를 모두지운다. */
+          clear_all_variables();
+
+          tsa_ID          := FieldByName('ID').AsString;           //*P     개인번호       */
+          tsa_JOBTYPE_CD  := FieldByName('JOBTYPE_CD').AsString;   //*직종코드             */
+          tsa_JOBTYPE1_CD := FieldByName('JOBTYPE1_CD').AsString;  //*대분직종-파트        */
+          tsa_SPSE        := FieldByName('SPSE').AsString;         //*배우자               */
+          tsa_UNFEE_DEDCD := FieldByName('UNFEE_DEDCD').AsString;  //*배우자               */
+          tsa_DTAX_SPRT   := FieldByName('DTAX_SPRT').AsInteger;   //*세공제 부양가족      */
+          tmo_PYMT_HUND   := FieldByName('PYMT_HUND').AsInteger;   //*본봉100%             */
+          tmo_PYMT_BON    := FieldByName('PYMT_BON').AsInteger;    //*본봉                 */
+          tmo_DUTY_ALW    := FieldByName('DUTY_ALW').AsInteger;    //*직책수당             */
+          tmo_JOB_ALW     := FieldByName('JOB_ALW').AsInteger;     //*직무수당             */
+          tmo_TRT_ALW     := FieldByName('TRT_ALW').AsInteger;     //*진료수당             */
+          tmo_PRTRT_ALW   := FieldByName('PRTRT_ALW').AsInteger;   //*지정진료수당         */
+          tmo_TECH_ALW    := FieldByName('TECH_ALW').AsInteger;    //*기술수당             */
+          tmo_JD_ALW      := FieldByName('JD_ALW').AsInteger;      //*기술수당             */
+          tmo_MNTR_ALW    := FieldByName('MNTR_ALW').AsInteger;    //*출납수당             */
+          tmo_SPEC_ALW    := FieldByName('SPEC_ALW').AsInteger;    //*별정수당             */
+          tmo_AUDT_ALW    := FieldByName('AUDT_ALW').AsInteger;    //*감사수당             */
+          tmo_SEC_ALW     := FieldByName('SEC_ALW').AsInteger;     //*비서수당             */
+          tmo_LDR_ALW     := FieldByName('LDR_ALW').AsInteger;     //*반장수당             */
+          tmo_FXMN_ALW    := FieldByName('FXMN_ALW').AsInteger;    //*정액수당             */
+          tmo_LTERM_ALW   := FieldByName('LTERM_ALW').AsInteger;   //*장기근속수당         */
+          tmo_LVSPRT_ALW  := FieldByName('LVSPRT_ALW').AsInteger;  //*가계보조수당         */
+          tmo_MEAL_SPRT_M := FieldByName('MEAL_SPRT_M').AsInteger; //*급식보조비           */
+          tmo_TRAF_SPRT_M := FieldByName('TRAF_SPRT_M').AsInteger; //*교통보조비           */
+          tmo_FAMLY_ALW   := FieldByName('FAMLY_ALW').AsInteger;   //*가족수당             */
+          tmo_DNGR_ALW    := FieldByName('DNGR_ALW').AsInteger;    //*위험수당             */
+          tmo_DWOO_ALW    := FieldByName('DWOO_ALW').AsInteger;    //*대우수당             */
+          tmo_OTH1_ALW    := FieldByName('OTH1_ALW').AsInteger;    //*기타수당1            */
+          tmo_OTH2_ALW    := FieldByName('OTH2_ALW').AsInteger;    //*기타수당2            */
+          tmo_OTH3_ALW    := FieldByName('OTH3_ALW').AsInteger;    //*기타수당3            */
+          tmo_OTH4_ALW    := FieldByName('OTH4_ALW').AsInteger;    //*기타수당4            */
+          tmo_OTH5_ALW    := FieldByName('OTH5_ALW').AsInteger;    //*장애인근로수당       */
+          tmo_BNS_ALW     := FieldByName('BNS_ALW').AsInteger;     //*상여수당             */
+
+          tmo_OTHER_PY1   := FieldByName('OTHER_PY1').AsInteger;   //*기타지급1            */
+          tmo_OTHER_PY2   := FieldByName('OTHER_PY2').AsInteger;   //*기타지급2            */
+          tmo_TEEN_FEE    := FieldByName('TEEN_FEE').AsInteger;    //*중고학자금           */
+          tmo_UNIV_SPRT   := FieldByName('UNIV_SPRT').AsInteger;   //*대학학비보조         */
+          tmo_PRMT_ALW    := FieldByName('PRMT_ALW').AsInteger;    //*업무보조비           */
+          tmo_HOLI_ALW    := FieldByName('HOLI_ALW').AsInteger;    //*휴일근무수당         */
+          tmo_OT_ALW      := FieldByName('OT_ALW').AsInteger;      //*시간외수당           */
+          tmo_NGT_ALW     := FieldByName('NGT_ALW').AsInteger;     //*야간근무수당         */
+          tmo_NNGT_ALW    := FieldByName('NNGT_ALW').AsInteger;    //*통상야근수당         */
+          tmo_PTM_PTMPY   := FieldByName('PTM_PTMPY').AsInteger;   //*시간제시간급         */
+          tmo_PTM_OTPY    := FieldByName('PTM_OTPY').AsInteger;    //*시간제ＯＴ수당       */
+          tmo_BNS         := FieldByName('BNS').AsInteger;         //*상여금               */
+          tmo_SPC_BNS     := FieldByName('SPC_BNS').AsInteger;     //*특별상여금           */
+          tmo_PTRAIN_MN   := FieldByName('PTRAIN_MN').AsInteger;   //*체력단련비           */
+          tmo_ATT_ALW     := FieldByName('ATT_ALW').AsInteger;     //*정근수당             */
+          tmo_INCNTIV     := FieldByName('INCNTIV').AsInteger;     //*성과급               */
+          tmo_NOREST_ALW  := FieldByName('NOREST_ALW').AsInteger;  //*연월차수당           */
+          tmo_PY_GATAX    := FieldByName('PY_GATAX').AsInteger;    //*급여갑근세           */
+          tmo_PY_TAX_D    := FieldByName('PY_TAX_D').AsInteger;    //*급여세액공제         */
+          tmo_PY_FUND_MN  := FieldByName('PY_FUND_MN').AsInteger;  //*급여기금출연금       */
+          tmo_PY_GATAX_C  := FieldByName('PY_GATAX_C').AsInteger;  //*갑근세징수액         */
+          tmo_PY_RES_TAX  := FieldByName('PY_RES_TAX').AsInteger;  //*급여주민세           */
+          tmo_BNS_GATAX   := FieldByName('BNS_GATAX').AsInteger;   //*상여갑근세           */
+          tmo_BNS_TAX_D   := FieldByName('BNS_TAX_D').AsInteger;   //*상여세액공제         */
+          tmo_BNS_FUND_MN := FieldByName('BNS_FUND_MN').AsInteger; //*상여기금출연         */
+          tmo_BNS_GATAX_C := FieldByName('BNS_GATAX_C').AsInteger; //*상여갑근세징수       */
+          tmo_BNS_RES_TAX := FieldByName('BNS_RES_TAX').AsInteger; //*상여주민세           */
+          tmo_JAEH_SVG    := FieldByName('JAEH_SVG').AsInteger;    //*재형저축             */
+          tmo_WKER_SVG    := FieldByName('WKER_SVG').AsInteger;    //*근로자장기저축       */
+          tmo_RURAL_TAX   := FieldByName('RURAL_TAX').AsInteger;   //*농어촌특별세         */
+          tmo_EXEMPT      := FieldByName('EXEMPT').AsInteger;      //*비과세               */
+          tmo_TEACH_MN    := FieldByName('TEACH_MN').AsInteger;    //*교원공제금           */
+          tmo_TEACH_LND   := FieldByName('TEACH_LND').AsInteger;   //*교원공제대출         */
+          tmo_NPEN_MONY   := FieldByName('NPEN_MONY').AsInteger;   //*국민연금             */
+          tmo_CAREINS_MN  := FieldByName('CAREINS_MN').AsInteger;  //*의료보험료           */
+
+          tmo_SPARE_1     := FieldByName('SPARE_1').AsInteger;  //*장기요양보험         */
+          tmo_SPARE_2     := FieldByName('SPARE_2').AsInteger;  //*의료보험료           */
+
+
+          tmo_VILBNK_RPY  := FieldByName('VILBNK_RPY').AsInteger;  //*마을금고상환         */
+          tmo_UNFEE_DED   := FieldByName('UNFEE_DED').AsInteger;   //*노조회비             */
+          tmo_DON_DED     := FieldByName('DON_DED').AsInteger;     //*기숙사비             */
+          tmo_LFUND_DED   := FieldByName('LFUND_DED').AsInteger;   //*장기발전기금         */
+          tmo_ASCN_DED    := FieldByName('ASCN_DED').AsInteger;    //*간호협회비           */
+          tmo_HAMSU_DED   := FieldByName('HAMSU_DED').AsInteger;   //*함수회비             */
+          tmo_PARKI_DED   := FieldByName('PARKI_DED').AsInteger;   //*주차요금             */
+          tmo_BNKLN_DED   := FieldByName('BNKLN_DED').AsInteger;   //*은행대출상환         */
+          tmo_DONAT_MONY  := FieldByName('DONAT_MONY').AsInteger;  //*기부금               */
+          tmo_OTH_TENNIS  := FieldByName('OTH_TENNIS').AsInteger;  //*기타테니스           */
+          tmo_OTH_DR      := FieldByName('OTH_DR').AsInteger;      //*기타의국             */
+          tmo_OTH_INLAB   := FieldByName('OTH_INLAB').AsInteger;   //*기타내과임상         */
+          tmo_OTH_D_MN1   := FieldByName('OTH_D_MN1').AsInteger;   //*기타공제금액1        */
+          tmo_OTH_D_MN2   := FieldByName('OTH_D_MN2').AsInteger;   //*기타공제금액2        */
+          tmo_DEPOSIT     := FieldByName('DEPOSIT').AsInteger;     //*정산예치금           */
+          tmo_BOOK_MAGA   := FieldByName('BOOK_MAGA').AsInteger;   //*도서잡지대           */
+          tmo_EMP_INS     := FieldByName('EMP_INS').AsInteger;     //*고용보험             */
+          tmo_INDI_INS    := FieldByName('INDI_INS').AsInteger;    //*산재보험             */
+          tmo_D_MONY_SUM  := FieldByName('D_MONY_SUM').AsInteger;  //*공제액계             */
+          tmo_PY_T_SUM    := FieldByName('PY_T_SUM').AsInteger;    //*급여총액             */
+          tmo_NETINCOM    := FieldByName('NETINCOM').AsInteger;    //*실수령액             */
+          tmo_CREDIT_FS   := FieldByName('CREDIT_FS').AsInteger;   //*채권가압류           */
+          tmo_ONWTCH_MN   := FieldByName('ONWTCH_MN').AsInteger;   //*당직비               */
+          tmo_TVAC_BON    := FieldByName('TVAC_BON').AsInteger;    //*명절휴가비           */
+          tmo_STVAC_BON   := FieldByName('STVAC_BON').AsInteger;   //*여름휴가비           */
+          tmo_RSRCH_ALW   := FieldByName('RSRCH_ALW').AsInteger;   //*연구보조비           */
+          tmo_NT_TEACH_S  := FieldByName('NT_TEACH_S').AsInteger;  //*국고교원보조         */
+          tmo_FX_EDU_S    := FieldByName('FX_EDU_S').AsInteger;    //*정액교육지원비       */
+          tmo_TEXT_RSRCH  := FieldByName('TEXT_RSRCH').AsInteger;  //*교재연구비           */
+          tmo_PROF_RSRCH  := FieldByName('PROF_RSRCH').AsInteger;  //*교수직연구비         */
+          tmo_PROF_DENBN  := FieldByName('PROF_DENBN').AsInteger;  //*교수직치과성과급     */
+          tmo_TVAC_WKALW  := FieldByName('TVAC_WKALW').AsInteger;  //*명절근무수당         */
+          tmo_SP_C_ALW    := FieldByName('SP_C_ALW').AsInteger;    //*별정직책수당         */
+          tmo_SP_P_ALW    := FieldByName('SP_P_ALW').AsInteger;    //*별정업무보조수당     */
+          tmo_SP_E_ALW    := FieldByName('SP_E_ALW').AsInteger;    //*별정전문직수당       */
+          tmo_NORMAL_SAL  := FieldByName('NORMAL_SAL').AsInteger;  //*통상임금             */
+          tmo_UNFEE_MN    := FieldByName('UNFEE_MN').AsInteger;    //*통상임금             */
+          tmo_COO_TRT_ALW := FieldByName('COO_TRT_ALW').AsInteger; //*통상임금             */
+          tmo_IM_DANG_ALW := FieldByName('IM_DANG_ALW').AsInteger; //*통상임금             */
+          tmo_NPEN_DCSN   := FieldByName('NPEN_DCSN').AsInteger;   //*통상임금             */
+          tmo_EM_DANG_ALW := FieldByName('EM_DANG_ALW').AsInteger; //*통상임금             */
+          tmo_CON_TRT_ALW := FieldByName('CON_TRT_ALW').AsInteger; //*통상임금             */
+          tmo_HEALTH_ALW  := FieldByName('HEALTH_ALW').AsInteger;  //*보육수당             */
+
+       //* 마감처리가 되었는지 여부판단 */
+          if (find_end_cls(tsa_ID) = TRUE) then
+          begin
+             Next;
+             continue;
+          end;
+
+       {/*급여기본정보사항을 읽어온다.
+       fn_get_gbsalbct();         만약 세금관련 부양가족 외에 더 필요하다면 풀어준다.****}
+
+          fn_calc_tax_ja(); //* 세금 계산                        */
+
+          if (fn_update_tax() <> SUCCESS) then //*계산내역 저장. 실패값은 + 시킨다.*/
+              Inc(fail_cnt);
+
+          Next;
+      end; //* end of while- 모든 해당직원의 급여를 계산한다. */
+   end;
+   wADOQuery.Destroy;
+   Result := fail_cnt;
+end;
+
+{*----------------------------------------------------------------------------*
+ *  누진세계산                                                                *
+ *----------------------------------------------------------------------------*}
+function CalcNuJin(aExp: String; xVal: Integer): Integer;
+var
+  ExpressionEval : TEval;
+  newval         : single;
+begin
+   Result := 0;
+   try
+      ExpressionEval := TEval.create;
+
+      with ExpressionEval do
+      begin
+         clearvariables;
+         addvariable('x', xVal);
+
+          if evaluate(aExp, newval) then
+             newval := trunc(newval * 0.1) * 10    // 계산과정 verboselist.text
+          else
+             ShowMessage(getlasterror);
+      end;
+   finally
+      ExpressionEval.Free;
+   end;
+   Result := trunc(newval);
+end;
+
+{*----------------------------------------------------------------------------*
+ *  과세표준금액 으로 세율 및 세액 계산                                       *
+ *     과세표준 금액이 인수로 오고                                            *
+ *     retrun 값은  과세표준금액으로 계산된 세액 이다.                        *
+ *----------------------------------------------------------------------------*}
+function fn_get_taxrate_ja(amt: Integer): Integer;
+var
+  wADOQuery   : TADOQuery;
+  MAX_SAL_AMT : Integer;
+  TAX_NUJIN   : Integer;
+  TAX         : Integer;
+  formula     : String;
+  NTYPE       : String;
+  DFamCNT     : Integer;
+begin
+   Result := 0;
+   i_NTMP1  := 0;
+
+   // 과세 표준이 - 금액일 경우 처리 확인... 현재는 0로 하는데...- 계산도 한다고 하는데...
+   // 확인 작업이 필요하다..20041027
+
+   MAX_SAL_AMT := 0;  // 최대 기준금액
+   TAX_NUJIN   := 0;
+   TAX         := 0;
+
+   i_NTMP1  := amt;
+
+   //* 급여세율금액 table에서 세율과 누진공제액을 찾는다. */
+
+   wADOQuery := TADOQuery.Create(Application);
+   wADOQuery.Connection := GBDMS.ADOConnection1;
+   with wADOQuery do
+   begin
+      try
+         Sql.Clear;
+
+         Sql.Text := ' SELECT A.FR_MONY,                     '
+                   + '        A.REMARK                       '
+                   + '   FROM GBGAPTAX A,                    '
+                   + '        ( SELECT MAX(FR_MONY) FR_MONY, '
+                   + '                 MAX(TO_MONY) TO_MONY, '
+                   + '                 MAX(YR)      YR       '
+                   + '            FROM GBGAPTAX ) B          '
+                   + '  WHERE A.FR_MONY = B.FR_MONY          '
+                   + '    AND A.TO_MONY = B.TO_MONY          '
+                   + '    AND A.YR      = B.YR               '
+                   + '    AND A.NDENF   = 0                  '
+                   + '    AND A.NTYPE   = ''T''              ';
+         Open;
+
+         if RecordCount > 0 then
+            MAX_SAL_AMT := FieldByName('FR_MONY').AsInteger;
+
+         if (MAX_SAL_AMT <>0) and (MAX_SAL_AMT < amt) then
+         begin
+            i_NTMP1   := MAX_SAL_AMT;
+            TAX_NUJIN := CalcNuJin(Trim(FieldByName('FR_MONY').AsString), amt);
+         end
+         else
+            i_NTMP1   := amt;
+
+         DFamCNT := fn_get_buyang_n_tax(tsa_ID, NTYPE);
+
+         Sql.Text := ' SELECT A.*                             '
+                   + '   FROM GBGAPTAX A,                     '
+                   + '        (                               '
+                   + '           SELECT MIN(FR_MONY) FR_MONY, '
+                   + '                  MIN(TO_MONY) TO_MONY, '
+                   + '                  MAX(YR)      YR       '
+                   + '             FROM GBGAPTAX              '
+//                   + '            WHERE TO_MONY >= :FR_MONY   '
+                   + '            WHERE TO_MONY > :FR_MONY   '
+                   + '                 ) B                    '
+                   + '  WHERE A.YR      = B.YR                '
+                   + '    AND A.FR_MONY = B.FR_MONY           '
+                   + '    AND A.TO_MONY = B.TO_MONY           '
+                   + '    AND NDENF = :FNO                    '
+                   + '    AND NTYPE = :NTYPE                  ';
+
+         Parameters.ParamByName('FR_MONY').Value := i_NTMP1;
+         Parameters.ParamByName('FNO').Value     := DFamCNT;
+         Parameters.ParamByName('NTYPE').Value   := NTYPE;
+         Open;
+
+         TAX := FieldByName('GAP_MONY').AsInteger;
+
+         if RecordCount > 0 then
+         begin
+            wADOQuery.Destroy;
+         end;
+      except
+         on E: Exception do
+         begin
+            wADOQuery.Destroy;
+         end;
+      end;
+   end;
+
+
+   Result := TAX_NUJIN + TAX;
+
+   MsgListBox.Items.Add('( ' + tsa_ID + ' ) 산출세액 : ' + FormatFloat('#,###', Result));
+   MsgListBox.Repaint;
+end;
+
+{*----------------------------------------------------------------------------*
+ *    세금계산을 한다.                                                        *
+ *----------------------------------------------------------------------------*}
+
+procedure fn_calc_tax_ja();
+var
+  i_yp,
+  i_gn,
+  i_gwapyo,
+  i_gigum,
+  i_bulamt: Integer;
+begin
+   i_yp     := 0;     // 연봉
+   i_gn     := 0;
+   i_gwapyo := 0;
+   i_gigum  := 0;
+   i_bulamt := 0;
+
+   i_NTMP_TOTBONG := 0;
+   i_NTMP1        := 0;
+   i_NTMP2        := 0;
+
+   i_NTMP_TOTBONG := (tmo_PY_T_SUM) - // 급여총액
+                     (tmo_BNS       + // 상여금
+                      tmo_SPC_BNS   + // 특별상여
+                      tmo_TVAC_BON  + // 명절휴가비
+                      tmo_STVAC_BON + // 여름휴가비
+                      tmo_INCNTIV   + // 성과금
+                      tmo_PTRAIN_MN); // 체력단련비
+
+   i_NTMP_TOTBONG := (tmo_PY_T_SUM);
+
+   MsgListBox.Items.Add('( ' + tsa_ID + ' ) 급여총액(상여제외) : ' + FormatFloat('#,###', i_NTMP_TOTBONG));
+   MsgListBox.Repaint;
+
+   {**************************************************************************
+    ------  급여세금부분 계산  -----------------------------------------------
+    **************************************************************************}
+   //*------- 급여갑근세징수액 ------*/
+   // tmo_PY_GATAX := fn_get_taxrate_ja(i_NTMP_TOTBONG);    //월산출세액
+     IF PAY_DT  < '20130701' THEN
+       BEGIN
+       tmo_PY_GATAX   := fn_get_taxrate_ja(i_NTMP_TOTBONG);    //월산출세액
+       END
+     ELSE
+       BEGIN
+       tmo_PY_GATAX   := fn_calc_tax_201309();
+       END ;
+
+
+
+
+
+    tmo_PY_GATAX_C := cut_10(tmo_PY_GATAX);
+
+    MsgListBox.Items.Add('( ' + tsa_ID + ' ) 급여 갑근세 징수 : ' + FormatFloat('#,###', tmo_PY_GATAX_C));
+    MsgListBox.Repaint;
+
+   //*------- 급여주민세 ----------*/
+    tmo_PY_RES_TAX := cut_10(Trunc(tmo_PY_GATAX_C * 0.1)); //버림으로 20050108 신정선
+
+    MsgListBox.Items.Add('( ' + tsa_ID + ' ) 급여 주민세 징수 : ' + FormatFloat('#,###',
+        tmo_PY_RES_TAX));
+    MsgListBox.Repaint;
+
+   {*--------------------------------------------------------------------*
+    * 상여세금 계산 여부 체크                                            *
+    *--------------------------------------------------------------------*}
+    tmo_BNS_GATAX_C := 0;
+    tmo_BNS_RES_TAX := 0;
+    tmo_BNS_TAX_D := 0;
+
+   ///갑근세와 주민세가 마이너스인경우 0으로 처리
+    if (tmo_PY_GATAX_C + tmo_BNS_GATAX_C) < 0 then
+    begin
+        tmo_PY_GATAX_C := 0;
+        tmo_BNS_GATAX_C := 0;
+    end;
+    if (tmo_PY_RES_TAX + tmo_BNS_RES_TAX) < 0 then
+    begin
+        tmo_PY_RES_TAX := 0;
+        tmo_BNS_RES_TAX := 0;
+    end;
+
+   ///연말정산의 결정세액을 갑근세에 포함하는 로직을 반영하여야함...
+    if akita1 = '5' then
+    begin
+        i_NTMP1 := 0;
+        tmo_RETCOM_ALW  := Return_YearPay(tsa_ID, IntToStr(StrToInt(Copy(apay_dt, 1, 4)) - 1), 'G');
+        tmo_RETCOM_D_MN := Return_YearPay(tsa_ID, IntToStr(StrToInt(Copy(apay_dt, 1, 4)) - 1), 'J');
+    end;
+
+
+
+   //*------- 실수령액＝급여총액－공제액계 ----------*/
+    tmo_D_MONY_SUM := (tmo_PY_FUND_MN +      //*급여기금출연금*/
+                     //tmo_PY_GATAX_C +      //*갑근세징수액  */
+                     //tmo_PY_RES_TAX +      //*급여주민세    */
+                       tmo_BNS_FUND_MN +     //*상여기금출연*/
+                     //tmo_BNS_GATAX_C+      //*상여갑근세징수*/
+                     //tmo_BNS_RES_TAX+      //*상여주민세*/
+                       tmo_NPEN_MONY +       //*국민연금*/
+
+                       tmo_SPARE_1 +         //장기요양보험
+                       tmo_SPARE_2 +         //의료보험
+
+//                       tmo_CAREINS_MN +      //*의료보험료*/
+                       tmo_OTH_D_MN1 +       //*기타공제금액1*/
+                       tmo_EMP_INS +         //*고용보험*/
+                       tmo_INDI_INS +        //*산재보험*/
+                       tmo_RETCOM_ALW +
+                       tmo_CON_TRT_ALW +     // 일괄공제  2006-09-22 추가
+                       tmo_RETCOM_D_MN);     //연말정산결정세액
+
+    if (is_debt_yn() = TRUE) then //** 채권압류금 공제 대상자이면 */
+    begin
+        if tmo_CREDIT_FS = 0 then
+        begin
+            tmo_CREDIT_FS := (tmo_PY_T_SUM -           //*급여총액            */
+//                             (tmo_CAREINS_MN +         //*의료보험료    */
+                             (tmo_SPARE_1 +            //*의료보험료    */
+                              tmo_SPARE_2 +
+
+                              tmo_NPEN_MONY +          //*국민연금      */
+                              tmo_EMP_INS +            //*고용보험      */
+                              tmo_INDI_INS +           //*산재보험      */
+                            //tmo_PY_GATAX_C    +      //*갑근세징수액  */
+                            //tmo_PY_RES_TAX    +      //*급여주민세    */
+                            //tmo_BNS_GATAX_C   +      //*상여갑근세징수*/
+                            //tmo_BNS_RES_TAX   +      //*상여주민세    */
+                              tmo_PY_FUND_MN +         //*급여기금출연금*/
+                              tmo_BNS_FUND_MN));       //*상여기금출연  */
+         ///갑근세와 주민세가 마이너스인경우 0으로 처리
+         //CDSet1.PY_GATAX_C + CDSet1.BNS_GATAX_C
+         //CDSet1.PY_RES_TAX + CDSet1.BNS_RES_TAX
+            if (tmo_PY_GATAX_C + tmo_BNS_GATAX_C) > 0 then
+            begin
+                tmo_CREDIT_FS := tmo_CREDIT_FS - (tmo_PY_GATAX_C + tmo_BNS_GATAX_C);
+            end;
+            if (tmo_PY_RES_TAX + tmo_BNS_RES_TAX) > 0 then
+            begin
+                tmo_CREDIT_FS := tmo_CREDIT_FS - (tmo_PY_RES_TAX + tmo_BNS_RES_TAX);
+            end;
+            tmo_CREDIT_FS := (Trunc(tmo_CREDIT_FS / 2));
+        end;
+      //tmo_CREDIT_FS := cut_10( Trunc( tmo_CREDIT_FS  / 2 )) ;
+        tmo_D_MONY_SUM := tmo_D_MONY_SUM + tmo_CREDIT_FS;
+    end
+    else
+    begin
+        tmo_CREDIT_FS := 0; //** 채권압류금 공제 대상자가 아니면, 채권압류금을 0 으로 셋팅**/
+    end;
+
+    if (tmo_PY_GATAX_C + tmo_BNS_GATAX_C) > 0 then
+    begin
+        tmo_D_MONY_SUM := tmo_D_MONY_SUM + tmo_PY_GATAX_C + tmo_BNS_GATAX_C;
+    end;
+    if (tmo_PY_RES_TAX + tmo_BNS_RES_TAX) > 0 then
+    begin
+        tmo_D_MONY_SUM := tmo_D_MONY_SUM + tmo_PY_RES_TAX + tmo_BNS_RES_TAX;
+    end;
+
+   //*실수령액 구하기*/
+    tmo_NETINCOM := (tmo_PY_T_SUM - tmo_D_MONY_SUM);
+end;
+
+
+
+{*----------------------------------------------------------------------------*
+ *                급여계산 실적 저장                                          *
+ *----------------------------------------------------------------------------*}
+
+function fn_update_tax(): Integer;
+begin
+    Result := update_tax_gbmosalt(); //*     월별급여/상여 table              */
+end;
+
+{*----------------------------------------------------------------------------*
+ *     세금계산 실적 저장                                                     *
+ *----------------------------------------------------------------------------*}
+
+function update_tax_gbmosalt(): Integer;
+var
+    i_return: Integer;
+    wADOQuery: TADOQuery;
+    sSql: string;
+    wRc: Integer;
+begin
+    Result := 0;
+
+    i_return := 0;
+    sSql := 'UPDATE   GBMOSALT                                        ' +
+        'SET                                                          ' +
+        '    JOBTYPE_CD      =  ''' + tsa_JOBTYPE_CD + '''         ,  ' + //*      직종코드                */
+        '    JOBTYPE1_CD     =  ''' + tsa_JOBTYPE1_CD + '''        ,  ' + //*      대분직종-파트구분       */
+        '    SPSE            =  ''' + tsa_SPSE + '''               ,  ' + //*      배우자                  */
+        '    DTAX_SPRT       =  ' + IntToStr(tsa_DTAX_SPRT) + '    ,  ' + //*      세공제부양가족          */
+        '    PYMT_HUND       =  ' + IntToStr(tmo_PYMT_HUND) + '    ,  ' + //*      본봉100%              */
+        '    PYMT_BON        =  ' + IntToStr(tmo_PYMT_BON) + '     ,  ' + //*      본봉                  */
+        '    DUTY_ALW        =  ' + IntToStr(tmo_DUTY_ALW) + '     ,  ' + //*      직책수당              */
+        '    JOB_ALW         =  ' + IntToStr(tmo_JOB_ALW) + '      ,  ' + //*      직무수당              */
+        '    TRT_ALW         =  ' + IntToStr(tmo_TRT_ALW) + '      ,  ' + //*      진료수당              */
+        '    PRTRT_ALW       =  ' + IntToStr(tmo_PRTRT_ALW) + '    ,  ' + //*      지정진료수당          */
+        '    TECH_ALW        =  ' + IntToStr(tmo_TECH_ALW) + '     ,  ' + //*      기술수당              */
+        '    JD_ALW        =  ' + IntToStr(tmo_JD_ALW) + '     ,  ' + //*      기술수당              */
+        '    MNTR_ALW        =  ' + IntToStr(tmo_MNTR_ALW) + '     ,  ' + //*      출납수당              */
+        '    SPEC_ALW        =  ' + IntToStr(tmo_SPEC_ALW) + '     ,  ' + //*      별정수당              */
+        '    AUDT_ALW        =  ' + IntToStr(tmo_AUDT_ALW) + '     ,  ' + //*      감사수당              */
+        '    SEC_ALW         =  ' + IntToStr(tmo_SEC_ALW) + '      ,  ' + //*      비서수당              */
+        '    LDR_ALW         =  ' + IntToStr(tmo_LDR_ALW) + '      ,  ' + //*      반장수당              */
+        '    FXMN_ALW        =  ' + IntToStr(tmo_FXMN_ALW) + '     ,  ' + //*      정액수당              */
+        '    LTERM_ALW       =  ' + IntToStr(tmo_LTERM_ALW) + '    ,  ' + //*      장기근속수당          */
+        '    LVSPRT_ALW      =  ' + IntToStr(tmo_LVSPRT_ALW) + '   ,  ' + //*      가계보조수당          */
+        '    MEAL_SPRT_M     =  ' + IntToStr(tmo_MEAL_SPRT_M) + '  ,  ' + //*      급식보조비            */
+        '    TRAF_SPRT_M     =  ' + IntToStr(tmo_TRAF_SPRT_M) + '  ,  ' + //*      교통보조비            */
+        '    FAMLY_ALW       =  ' + IntToStr(tmo_FAMLY_ALW) + '    ,  ' + //*      가족수당              */
+        '    DNGR_ALW        =  ' + IntToStr(tmo_DNGR_ALW) + '     ,  ' + //*      위험수당              */
+        '    DWOO_ALW        =  ' + IntToStr(tmo_DWOO_ALW) + '     ,  ' + //*      대우수당              */
+        '    OTH1_ALW        =  ' + IntToStr(tmo_OTH1_ALW) + '     ,  ' + //*      기타수당1             */
+        '    OTH2_ALW        =  ' + IntToStr(tmo_OTH2_ALW) + '     ,  ' + //*      기타수당2             */
+        '    OTH3_ALW        =  ' + IntToStr(tmo_OTH3_ALW) + '     ,  ' + //*      기타수당3             */
+        '    OTHER_PY1       =  ' + IntToStr(tmo_OTHER_PY1) + '    ,  ' + //*      기타지급1             */
+        '    OTHER_PY2       =  ' + IntToStr(tmo_OTHER_PY2) + '    ,  ' + //*      기타지급2             */
+        '    TEEN_FEE        =  ' + IntToStr(tmo_TEEN_FEE) + '     ,  ' + //*      중고학자금            */
+        '    UNIV_SPRT       =  ' + IntToStr(tmo_UNIV_SPRT) + '    ,  ' + //*      대학학비보조          */
+        '    PRMT_ALW        =  ' + IntToStr(tmo_PRMT_ALW) + '     ,  ' + //*      업무보조비            */
+        '    HOLI_ALW        =  ' + IntToStr(tmo_HOLI_ALW) + '     ,  ' + //*      휴일근무수당          */
+        '    OT_ALW          =  ' + IntToStr(tmo_OT_ALW) + '       ,  ' + //*      시간외수당            */
+        '    NGT_ALW         =  ' + IntToStr(tmo_NGT_ALW) + '      ,  ' + //*      야간근무수당          */
+        '    NNGT_ALW        =  ' + IntToStr(tmo_NNGT_ALW) + '     ,  ' + //*      통상야근수당          */
+        '    PTM_PTMPY       =  ' + IntToStr(tmo_PTM_PTMPY) + '    ,  ' + //*      시간제시간급          */
+        '    PTM_OTPY        =  ' + IntToStr(tmo_PTM_OTPY) + '     ,  ' + //*      시간제ＯＴ수당        */
+        '    BNS             =  ' + IntToStr(tmo_BNS) + '          ,  ' + //*      상여금                */
+        '    SPC_BNS         =  ' + IntToStr(tmo_SPC_BNS) + '      ,  ' + //*      특별상여금            */
+        '    PTRAIN_MN       =  ' + IntToStr(tmo_PTRAIN_MN) + '    ,  ' + //*      체력단련비            */
+        '    ATT_ALW         =  ' + IntToStr(tmo_ATT_ALW) + '      ,  ' + //*      정근수당              */
+        '    INCNTIV         =  ' + IntToStr(tmo_INCNTIV) + '      ,  ' + //*      성과급                */
+        '    NOREST_ALW      =  ' + IntToStr(tmo_NOREST_ALW) + '   ,  ' + //*      연월차수당            */
+        '    PY_GATAX        =  ' + IntToStr(tmo_PY_GATAX) + '     ,  ' + //*      급여갑근세            */
+        '    PY_TAX_D        =  ' + IntToStr(tmo_PY_TAX_D) + '     ,  ' + //*      급여세액공제          */
+        '    PY_FUND_MN      =  ' + IntToStr(tmo_PY_FUND_MN) + '   ,  ' + //*      급여기금출연금        */
+        '    PY_GATAX_C      =  ' + IntToStr(tmo_PY_GATAX_C) + '   ,  ' + //*      갑근세징수액          */
+        '    PY_RES_TAX      =  ' + IntToStr(tmo_PY_RES_TAX) + '   ,  ' + //*      급여주민세            */
+        '    BNS_GATAX       =  ' + IntToStr(tmo_BNS_GATAX) + '    ,  ' + //*      상여갑근세            */
+        '    BNS_TAX_D       =  ' + IntToStr(tmo_BNS_TAX_D) + '    ,  ' + //*      상여세액공제          */
+        '    BNS_FUND_MN     =  ' + IntToStr(tmo_BNS_FUND_MN) + '  ,  ' + //*      상여기금출연          */
+        '    BNS_GATAX_C     =  ' + IntToStr(tmo_BNS_GATAX_C) + '  ,  ' + //*      상여갑근세징수        */
+        '    BNS_RES_TAX     =  ' + IntToStr(tmo_BNS_RES_TAX) + '  ,  ' + //*      상여주민세            */
+        '    JAEH_SVG        =  ' + IntToStr(tmo_JAEH_SVG) + '     ,  ' + //*      재형저축              */
+        '    WKER_SVG        =  ' + IntToStr(tmo_WKER_SVG) + '     ,  ' + //*      근로자장기저축        */
+        '    RURAL_TAX       =  ' + IntToStr(tmo_RURAL_TAX) + '    ,  ' + //*      농어촌특별세          */
+        '    EXEMPT          =  ' + IntToStr(tmo_EXEMPT) + '       ,  ' + //*      비과세                */
+        '    TEACH_MN        =  ' + IntToStr(tmo_TEACH_MN) + '     ,  ' + //*      교원공제금            */
+        '    TEACH_LND       =  ' + IntToStr(tmo_TEACH_LND) + '    ,  ' + //*      교원공제대출          */
+        '    NPEN_MONY       =  ' + IntToStr(tmo_NPEN_MONY) + '    ,  ' + //*      국민연금              */
+        '    CAREINS_MN      =  ' + IntToStr(tmo_CAREINS_MN) + '   ,  ' + //*      의료보험료            */
+
+        '    SPARE_1         =  ' + IntToStr(tmo_SPARE_1) + '   ,  ' + //*      장기요양보험            */
+        '    SPARE_2         =  ' + IntToStr(tmo_SPARE_2) + '   ,  ' + //*      의료보험료            */
+
+        '    VILBNK_RPY      =  ' + IntToStr(tmo_VILBNK_RPY) + '   ,  ' + //*      마을금고상환          */
+        '    UNFEE_DED       =  ' + IntToStr(tmo_UNFEE_DED) + '    ,  ' + //*      노조회비              */
+        '    DON_DED         =  ' + IntToStr(tmo_DON_DED) + '      ,  ' + //*      기숙사비              */
+        '    LFUND_DED       =  ' + IntToStr(tmo_LFUND_DED) + '    ,  ' + //*      장기발전기금          */
+        '    ASCN_DED        =  ' + IntToStr(tmo_ASCN_DED) + '     ,  ' + //*      간호협회비            */
+        '    HAMSU_DED       =  ' + IntToStr(tmo_HAMSU_DED) + '    ,  ' + //*      함수회비              */
+        '    PARKI_DED       =  ' + IntToStr(tmo_PARKI_DED) + '    ,  ' + //*      주차요금              */
+        '    BNKLN_DED       =  ' + IntToStr(tmo_BNKLN_DED) + '    ,  ' + //*      은행대출상환          */
+        '    DONAT_MONY      =  ' + IntToStr(tmo_DONAT_MONY) + '   ,  ' + //*      기부금                */
+        '    OTH_TENNIS      =  ' + IntToStr(tmo_OTH_TENNIS) + '   ,  ' + //*      기타테니스            */
+        '    OTH_DR          =  ' + IntToStr(tmo_OTH_DR) + '       ,  ' + //*      기타의국              */
+        '    OTH_INLAB       =  ' + IntToStr(tmo_OTH_INLAB) + '    ,  ' + //*      기타내과임상          */
+        '    OTH_D_MN1       =  ' + IntToStr(tmo_OTH_D_MN1) + '    ,  ' + //*      기타공제금액1         */
+        '    OTH_D_MN2       =  ' + IntToStr(tmo_OTH_D_MN2) + '    ,  ' + //*      기타공제금액2         */
+        '    DEPOSIT         =  ' + IntToStr(tmo_DEPOSIT) + '      ,  ' + //*      정산예치금            */
+        '    BOOK_MAGA       =  ' + IntToStr(tmo_BOOK_MAGA) + '    ,  ' + //*      도서잡지대            */
+        '    EMP_INS         =  ' + IntToStr(tmo_EMP_INS) + '      ,  ' + //*      고용보험              */
+        '    INDI_INS        =  ' + IntToStr(tmo_INDI_INS) + '     ,  ' + //*      산재보험              */
+        '    D_MONY_SUM      =  ' + IntToStr(tmo_D_MONY_SUM) + '   ,  ' + //*      공제액계              */
+        '    PY_T_SUM        =  ' + IntToStr(tmo_PY_T_SUM) + '     ,  ' + //*      급여총액              */
+        '    NETINCOM        =  ' + IntToStr(tmo_NETINCOM) + '     ,  ' + //*      실수령액              */
+        '    CREDIT_FS       =  ' + IntToStr(tmo_CREDIT_FS) + '    ,  ' + //*      채권가압류            */
+        '    ONWTCH_MN       =  ' + IntToStr(tmo_ONWTCH_MN) + '    ,  ' + //*      당직비                */
+        '    TVAC_BON        =  ' + IntToStr(tmo_TVAC_BON) + '     ,  ' + //*      명절휴가비            */
+        '    RSRCH_ALW       =  ' + IntToStr(tmo_RSRCH_ALW) + '    ,  ' + //*      연구보조비            */
+        '    NT_TEACH_S      =  ' + IntToStr(tmo_NT_TEACH_S) + '   ,  ' + //*      국고교원보조          */
+        '    FX_EDU_S        =  ' + IntToStr(tmo_FX_EDU_S) + '     ,  ' + //*      정액교육지원비        */
+        '    TEXT_RSRCH      =  ' + IntToStr(tmo_TEXT_RSRCH) + '   ,  ' + //*      교재연구비            */
+        '    PROF_RSRCH      =  ' + IntToStr(tmo_PROF_RSRCH) + '   ,  ' + //*      교수직연구비          */
+        '    PROF_DENBN      =  ' + IntToStr(tmo_PROF_DENBN) + '   ,  ' + //*      교수직치과성과급      */
+        '    TVAC_WKALW      =  ' + IntToStr(tmo_TVAC_WKALW) + '   ,  ' + //*      명절근무수당          */
+        '    SP_C_ALW        =  ' + IntToStr(tmo_SP_C_ALW) + '     ,  ' + //*      별정직책수당          */
+        '    SP_P_ALW        =  ' + IntToStr(tmo_SP_P_ALW) + '     ,  ' + //*      별정업무보조수당      */
+        '    SP_E_ALW        =  ' + IntToStr(tmo_SP_E_ALW) + '     ,  ' + //*      별정전문직수당        */
+        '    NORMAL_SAL      =  ' + IntToStr(tmo_NORMAL_SAL) + '   ,  ' + //*      통상임금              */
+        '    RETCOM_D_MN     =  ' + IntToStr(tmo_RETCOM_D_MN) + '  ,  ' + //*      연말정산결정세액      */
+        '    RETCOM_ALW      =  ' + IntToStr(tmo_RETCOM_ALW) + '   ,  ' + //*      연말정산결정세액      */
+        '    CON_TRT_ALW     =  ' + IntToStr(tmo_CON_TRT_ALW) + '  ,  ' + //*      연말정산결정세액      */
+        '    EM_DANG_ALW     =  ' + IntToStr(tmo_EM_DANG_ALW) + '  ,  ' + //*      연말정산결정세액      */
+        '    IM_DANG_ALW     =  ' + IntToStr(tmo_IM_DANG_ALW) + '  ,  ' + //*      연말정산결정세액      */
+        '    HEALTH_ALW      =  ' + IntToStr(tmo_HEALTH_ALW) + '  ,  ' + //*      보육수당      */
+        '    EDIT_DT         =  CONVERT(CHAR(8),getdate() ,112)  , ' + //*      수정일                  */
+        '    EDIT_ID         =  ''' + ID_WK + '''    ' + //*      수정자                  */
+        'where PY_DT         =  ''' + PAY_DT + '''    ' +
+        '  and PY_CD         =  ''' + PAY_CD + '''    ' +
+        '  and HOSPI_CLS     =  ''1''                 ' +
+        '  and JOBTYPE1_CD   =  ''' + JOBTYPE1_CD + ''' ' +
+        '  and ID            =  ''' + tsa_ID + '''  ';
+
+    wADOQuery := TADOQuery.Create(Application);
+    wADOQuery.Connection := GBDMS.ADOConnection1;
+
+    with wADOQuery do
+    begin
+        try
+            Close;
+            wRc := begin_work(wADOQuery);
+            Sql.Clear;
+            Sql.Add(sSql);
+            ExecSql;
+        except
+            on E: Exception do
+            begin
+                wRc := rollback_work(wADOQuery);
+                g_error := TRUE;
+                wADOQuery.Destroy;
+                Result := FAILURE;
+                ShowMessage('세금차액테이블 수정 실패' + #13#10 + '[' + E.Message + ']');
+                Exit;
+            end;
+        end;
+    end;
+    wRc := commit_work(wADOQuery);
+    wADOQuery.Destroy;
+    Result := SUCCESS;
+end;
+
+end.
+{*============================================================================*/
+/*-------      세  금  계  산  프  로  그  램    E  N  D  !          ---------*/
+/*============================================================================*}
+
+ 

@@ -1,0 +1,57 @@
+#------------------------------------------------------------------------------
+VERSION = BWS.01
+#------------------------------------------------------------------------------
+!ifndef ROOT
+ROOT = $(MAKEDIR)\..
+!endif
+#------------------------------------------------------------------------------
+MAKE = $(ROOT)\bin\make.exe -$(MAKEFLAGS) -f$**
+DCC = $(ROOT)\bin\dcc32.exe $**
+BRCC = $(ROOT)\bin\brcc32.exe $**
+#------------------------------------------------------------------------------
+PROJECTS = GE0.exe GE1.exe GE2.exe GE3.exe GE5.exe sdh.bpl GC1.exe GC2.exe \
+  GC4.exe GB.exe GA1.exe GC7.exe GC8.exe
+#------------------------------------------------------------------------------
+default: $(PROJECTS)
+#------------------------------------------------------------------------------
+
+GE5.exe: GE5\GE5.dpr
+  $(DCC)
+
+GE0.exe: GE0\GE0.dpr
+  $(DCC)
+
+GE1.exe: GE1\GE1.dpr
+  $(DCC)
+
+GE3.exe: GE3\GE3.dpr
+  $(DCC)
+
+sdh.bpl: ..\..\pkg\sdh.dpk
+  $(DCC)
+
+GC1.exe: ..\예산회계\GC1\GC1.dpr
+  $(DCC)
+
+GB.exe: ..\급여관리\GB\GB.dpr
+  $(DCC)
+
+GA1.exe: ..\인사관리\GA1\GA1.dpr
+  $(DCC)
+
+GC4.exe: ..\예산회계\GC5\GC4.dpr
+  $(DCC)
+
+GC2.exe: ..\예산회계\GC2\GC2.dpr
+  $(DCC)
+
+GC7.exe: ..\예산회계\GC7\GC7.dpr
+  $(DCC)
+
+GC8.exe: ..\예산회계\GC7\GC8.dpr
+  $(DCC)
+
+GE2.exe: GE2\GE2.dpr
+  $(DCC)
+
+

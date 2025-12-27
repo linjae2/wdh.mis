@@ -1,0 +1,35 @@
+#------------------------------------------------------------------------------
+VERSION = BWS.01
+#------------------------------------------------------------------------------
+!ifndef ROOT
+ROOT = $(MAKEDIR)\..
+!endif
+#------------------------------------------------------------------------------
+MAKE = $(ROOT)\bin\make.exe -$(MAKEFLAGS) -f$**
+DCC = $(ROOT)\bin\dcc32.exe $**
+BRCC = $(ROOT)\bin\brcc32.exe $**
+#------------------------------------------------------------------------------
+PROJECTS = wvr.exe logon.dll GA0.exe GA1.exe GB.exe GBYPRC.exe
+#------------------------------------------------------------------------------
+default: $(PROJECTS)
+#------------------------------------------------------------------------------
+
+wvr.exe: 공통\main_logon\wvr\wvr.dpr
+  $(DCC)
+
+logon.dll: 공통\main_logon\Logondll\logon.dpr
+  $(DCC)
+
+GA0.exe: 인사관리\GA0\GA0.dpr
+  $(DCC)
+
+GA1.exe: 인사관리\GA1\GA1.dpr
+  $(DCC)
+
+GB.exe: 급여관리\GB\GB.dpr
+  $(DCC)
+
+GBYPRC.exe: ..\sdh.연말정산\.reps\GBY\GBYPRC.dpr
+  $(DCC)
+
+

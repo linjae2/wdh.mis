@@ -1,0 +1,10 @@
+[FTP]
+Server=172.16.90.232
+Port=21
+username=root
+password=123456
+Path=/dat5/OCS Update
+
+[Mail]
+Monitoring=1
+Interval=5

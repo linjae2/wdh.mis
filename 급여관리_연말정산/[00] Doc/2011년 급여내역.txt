@@ -1,0 +1,51 @@
+   SELECT    A.ID '사번', A.NM '이름',
+Convert(varchar(10), convert(datetime, B.IN_DTE), 102) '입사'
+            , Convert(varchar(10), convert(datetime, B.RET_DTE), 102) '퇴사',
+ sum(IsNull(A.PYMT_BON, 0) + IsNull(A.PTM_PTMPY, 0))    '기본급여',
+ sum(A.BNS                  )      '성과급',
+ sum(A.SPC_BNS              )      '특병상여',
+ sum(A.TVAC_BON             )      '명절효도비',
+      sum(A.STVAC_BON        )     '여름휴가비',
+ sum(A.DUTY_ALW             )      '직제수당',
+ sum(A.OTH5_ALW             )      '장애인진료(지원)수당',
+ sum(A.SDAY_ALW             )      '행사지원수당',
+ sum(A.FAMLY_ALW            )      '가족수당',
+ sum(A.OT_ALW               )      '시간외수당',
+ sum(A.HOLI_ALW             )      '휴일수당',
+ sum(A.NPEN_DCSN            )      NPEN_DCSN,
+ sum(A.OTH2_ALW             )      OTH2_ALW,
+ sum(A.LTERM_ALW            )      '장기근속수당',
+ sum(A.OTHER_PY2             )      '기타지급',
+ sum(A.MEAL_SPRT_M)                '급식보조',
+ sum(A.HEALTH_ALW)                  '보육수당',
+
+ sum(-A.OTH_D_MN2           )      '생휴공제',
+ sum(IsNull(A.OTH_D_MN1, 0) + IsNull(A.WFARE_ALW, 0)  )   '기타공제',
+ sum(A.TEACH_MN)                   '교원공제',
+ sum(A.NOREST_ALW           )      '연월차수당' ,
+ sum(A.WFARE_ALW            )      '선택적복지',
+ sum(A.OTHER_PY3            )      '기본급여소급액',
+ sum((IsNull(A.PY_GATAX_C, 0) + IsNull(A.BNS_GATAX_C, 0)) )   '소득세'  ,
+ sum(IsNull(A.PY_RES_TAX, 0) + IsNull(A.BNS_RES_TAX, 0) )  '주민세'    ,
+ sum(A.SPARE_1              )   '장기요양보험',
+ sum(A.SPARE_2              )   '건강보험',
+ sum(A.NPEN_MONY            )   '국민연금',
+ sum(A.EMP_INS              )   '고용보험',
+ sum(IsNull(A.D_MONY_SUM, 0)   )           '공제액계',
+ sum(A.NETINCOM        )      '실수령액',
+ sum(A.RETCOM_ALW  ) '연말정산소득세',
+ sum(A.RETCOM_D_MN ) '연말정산주민세'
+ FROM GBMOSALT A, GAINSAMT B
+ WHERE 1    =    1
+   AND A.ID  = B.ID
+   AND A.PY_DT >= '20110101' AND    A.PY_DT < '20120101'
+      AND (ISNULL(A.PY_T_SUM,0) + ISNULL(A.ONWTCH_MN,0) + ISNULL(A.RETCOM_D_MN,0) + ISNULL(A.RETCOM_ALW,0)) <> 0
+group by  B.IN_DTE, B.RET_DTE, A.ID, A.NM
+    ORDER BY A.ID
+
+
+
+
+--select PYMT_BON, PTM_PTMPY, MEAL_SPRT_M, * from GBMOSALT where ID in ('2010086', '2005009')
+--select PYMT_BON, PTM_PTMPY, * from GBMOSALT where ID = '2009075'
+--select PYMT_BON, OTH5_ALW, * from GBMOSALT where ID = '2011090'

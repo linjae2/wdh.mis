@@ -1,0 +1,792 @@
+
+------------------------------------------------------------------------------
+CREATE PROCEDURE PRC_GBMOSALT
+                             @Calc_ID           VarChar(05),                  /* 사용자아디        */
+                             @Calc_PYDT         VarChar(08),                  /* 급여일자        */
+AS
+------------------------------------------------------------------------------
+ Declare 
+    @WOK_KUN           Float,        /*  근속개월 산정용 변수  (계산용)   */
+    @WOK_KUNYY         Float,        /*  근속개월 산정용 변수  (년수용)   */
+    @WOK_KUNYY_1       Float,        
+    @WOK_KUNMM         Float,        /*  근속개월 산정용 변수  (개월용)   */
+    @KUN_DD            Float,        /*  근속개월 산정용 변수  (일자용)   */
+    @WOK_ENDIL         Float,
+    @i_NTMP_TOTBONG    Float,
+    @i_NORMAL_SAL1     Float,
+    @i_TOTAL_SANG      Float,
+    @i_yp_sang         Float,        /* 상여 세금계산용 */
+    @i_gn_sang         Float,        /* 상여 세금계산용 */
+    @i_gwapyo_sang     Float,        /* 상여 세금계산용 */
+    @WK_COMP1          Float,
+    @WK_COMP2          Float,
+    @tem_IN_HOSPI_YY   varchar(10) , /*     입사년            */
+    @tem_IN_HOSPI_YM   varchar(10) , /*     입사년월          */
+    @tem_IN_HOSPI_MM   varchar(10) , /*     입사월            */
+    @tem_IN_HOSPI_DD   varchar(10) , /*     입사일자          */
+    @tsa_ID            varchar(10) , /*    개인번호                  */
+    @tss_ID            varchar(10) , /*     개인번호            */
+    @tsa_JOBTYPE_CD    varchar(10) , /*      직종코드            */
+    @tsa_NM            varchar(10) , /*      성명                */
+    @tsa_SSN           varchar(10) , /*      주민등록번호        */
+    @tsa_JOBTYPE1_CD   varchar(10) , /*      직종구분            */
+    @tsa_POSRK_CD      varchar(10) , /*      직급코드            */
+    @tsa_NEW_PYSTEP    varchar(10) , /*      최신호봉            */
+    @tsa_OLD_PYSTEP    varchar(10) , /*      구호봉              */
+    @tsa_CU_DUTY_CD    varchar(10) , /*      현재직책코드        */
+    @tsa_COST_UNT_CD   varchar(10) , /*      책임회계단위코드    */
+    @tsa_PYSTEP_DT     varchar(10) , /*      현호봉승급기준일자  */
+    @tsa_IN_HOSPI_DT   varchar(10) , /*      입사일자            */
+    @tsa_ENTR_CLS_CD   varchar(10) , /*      발령구분코드        */
+    @tsa_OLD_ID        varchar(10) , /*      이전개인번호        */
+    @tsa_RINSU_CP      varchar(10) , /*      단체퇴직보험가입회사*/
+    @tsa_RINSU_NO      varchar(10) , /*      단체퇴직보험가입번호*/
+    @tsa_RET_PEN_CP    varchar(10) , /*      퇴직연금가입회사    */
+    @tsa_RET_PEN_NO    varchar(10) , /*      퇴직연금가입번호    */
+    @tsa_PYBON_CLS     varchar(10) , /*      급상여처리구분      */
+    @tsa_OTH_CLS       varchar(10) , /*      기타처리구분        */
+    @tsa_SPSE          varchar(10) , /*      배우자              */
+    @tsa_DTAX_SPRT     Float,        /*      세공제부양가족      */
+    @tsa_SPRT          Float,        /*      부양가족            */
+    @tsa_ROLD_SPRT     Float,        /*      경로부양            */
+    @tsa_CRIPPLE       Float,        /*      장애자              */
+    @tsa_F_HUSEH       varchar(10) , /*      여자세대주          */
+    @tsa_NO_HOUSE      varchar(10) , /*      무주택              */
+    @tsa_DINCME_D      varchar(10) , /*      맞벌이공제구분      */
+    @tsa_SPARE_1       Float,        /*      예비1               */
+    @tsa_SPARE_2       Float,        /*      의료보험결정              */
+    @tsa_DUTY_ALWCD    varchar(10) , /*      직책수당코드        */
+    @tsa_TECH_ALWCD    varchar(10) , /*      기술수당코드        */
+    @tsa_MNTR_ALWCD    varchar(10) , /*      출납수당코드        */
+    @tsa_SPEC_ALWCD    varchar(10) , /*      별정수당코드        */
+    @tsa_SP_C_ALWCD    varchar(10) , /*      별정직책수당코드    */
+    @tsa_SP_P_ALWCD    varchar(10) , /*      별정업무보조수당코드*/
+    @tsa_SP_E_ALWCD    varchar(10) , /*      별정전문직수당코드  */
+    @tsa_AUDT_ALWCD    varchar(10) , /*      감사수당코드        */
+    @tsa_SEC_ALWCD     varchar(10) , /*      비서수당코드        */
+    @tsa_LDR_ALWCD     varchar(10) , /*      반장수당코드        */
+    @tsa_FXMN_ALWCD    varchar(10) , /*      정액수당코드        */
+    @tsa_DNGR_ALWCD    varchar(10) , /*      위험수당코드        */
+    @tsa_DWOO_ALWCD    varchar(10) , /*      대우수당코드        */
+    @tsa_PRMT_ALWCD    varchar(10) , /*      업무보조비코드      */
+    @tsa_OTH1_ALWCD    varchar(10) , /*      기타수당코드1       */
+    @tsa_OTH2_ALWCD    varchar(10) , /*      기타수당코드2       */
+    @tsa_OTH3_ALWCD    varchar(10) , /*      기타수당코드3       */
+    @tsa_OTH4_ALWCD    varchar(10) , /*      기타수당코드4       */
+    @tsa_OTH5_ALWCD    varchar(10) , /*      기타수당코드5       */
+    @tsa_UNFEE_DEDCD   varchar(10) , /*      노조회비코드        */
+    @tsa_DON_DEDCD     varchar(10) , /*      기숙사비코드        */
+    @tsa_LFUND_DEDCD   varchar(10) , /*      장기발전기금코드    */
+    @tsa_ASCN_DEDCD    varchar(10) , /*      협회비코드          */
+    @tsa_HAMSU_DEDCD   varchar(10) , /*      함수회비코드        */
+    @tsa_HAMSU_DED     Float,        /*      함수회비            */
+    @tsa_PARKI_DEDCD   varchar(10) , /*      주차요금코드        */
+    @tsa_BNKLN_DEDCD   varchar(10) , /*      은행대출금코드      */
+    @tsa_TENI_DEDCD    varchar(10) , /*      테니스회비코드      */
+    @tsa_DOCT_DEDCD    varchar(10) , /*      의국회비코드        */
+    @tsa_IMMI_DEDCD    varchar(10) , /*      내과임상공제코드    */
+    @tsa_OTH1_DEDCD    varchar(10) , /*      기타공제코드1       */
+    @tsa_OTH2_DEDCD    varchar(10) , /*      기타공제코드2       */
+    @tsa_OTH3_DEDCD    varchar(10) , /*      기타공제코드3       */
+    @tsa_OTH4_DEDCD    varchar(10) , /*      기타공제코드4       */
+    @tsa_OTH5_DEDCD    varchar(10) , /*      기타공제코드5       */
+    @tsa_MIDDLE_CLS    varchar(10) , /*      중학학자금구분      */
+    @tsa_HIGH_CLS      varchar(10) , /*      고교학자금구분      */
+    @tsa_UNIV_FEE      Float,        /*      대학학자금          */
+    @tsa_WK_ABS_CLS    varchar(10) , /*      근태예비            */
+    @tsa_WK_CUT_CLS    varchar(10) , /*      근태감봉구분        */
+    @tsa_WK_CUT_FDT    varchar(10) , /*      근태감봉시작일자    */
+    @tsa_WK_CUT_TDT    varchar(10) , /*      근태감봉종료일자    */
+    @tsa_WK_SIC_CLS    varchar(10) , /*      근태병가구분        */
+    @tsa_WK_SIC_FDT    varchar(10) , /*      근태병가시작일자    */
+    @tsa_WK_SIC_TDT    varchar(10) , /*      근태병가종료일자    */
+    @tsa_WK_SUS_CLS    varchar(10) , /*      근태휴직구분        */
+    @tsa_WK_SUS_FDT    varchar(10) , /*      근태휴직시작일자    */
+    @tsa_WK_SUS_TDT    varchar(10) , /*      근태휴직종료일자    */
+    @tsa_WK_EDU_CLS    varchar(10) , /*      근태연수구분        */
+    @tsa_WK_EDU_FDT    varchar(10) , /*      근태연수시작일자    */
+    @tsa_WK_EDU_TDT    varchar(10) , /*      근태연수종료일자    */
+    @tsa_WK_PA_CLS     varchar(10) , /*      근태파견구분        */
+    @tsa_WK_PA_FDT     varchar(10) , /*      근태파견시작일자    */
+    @tsa_WK_PA_TDT     varchar(10) , /*      근태파견종료일자    */
+    @tsa_PA_PL_CLS     varchar(10) , /*      파견지구분          */
+    @tsa_WK_SSP_CLS    varchar(10) , /*      근태정직구분        */
+    @tsa_WK_SSP_FDT    varchar(10) , /*      근태정직시작일자    */
+    @tsa_WK_SSP_TDT    varchar(10) , /*      근태정직종료일자    */
+    @tsa_WK_OTH1       varchar(10) , /*      산전후휴가 0214   */
+    @tsa_WK_OTH1_FDT   varchar(10) , /*      근태시작일자   */
+    @tsa_WK_OTH1_MDT   varchar(10) , /*      근태일자(60일)   */
+    @tsa_WK_OTH1_TDT   varchar(10) , /*      근태종료일자   */
+    @tsa_WK_OTH2       varchar(10) , /*      근태기타근태코드2   */
+    @tsa_WK_OTH3       varchar(10) , /*      근태기타근태코드3   */
+    @tsa_OT_HOL_WK     Float,        /*      특근휴근일수        */
+    @tsa_OT_OVR_TM     Float,        /*      특근시간외근무시간  */
+    @tsa_OT_NGT_TM     Float,        /*      특근야간근무시간    */
+    @tsa_OT_NORMAL     Float,        /*      특근통상야근        */
+    @tsa_OT_PTM_WTM    Float,        /*      특근시간제근무시간  */
+    @tsa_OT_PTM_OTM    Float,        /*      특근시간제시간외시간*/
+    @tsa_OT_TM1        Float,        /*      특근명절근무시간    */
+    @tsa_OT_TM2        Float,        /*      특근시간제주휴일시간*/
+    @tsa_OT_TM3        Float,        /*      특근기타시간3       */
+    @tsa_OT_TM4        Float,        /*      특근기타시간4       */
+    @tsa_ABS_DAYS      Float,        /*      결근일수            */
+    @tsa_OTH_PY1       Float,        /*      기타지급1           */
+    @tsa_OTH_PY2       Float,        /*      기타지급2           */
+    @tsa_TEEN_FEE      Float,        /*      중고학자금          */
+    @tsa_TEACH_NO      varchar(10) , /*      교원공제번호        */
+    @tsa_TEACH_NUM     Float,        /*      교원공제구좌수      */
+    @tsa_TEACH_MN      Float,        /*      교원공제금          */
+    @tsa_TEACH_LND     Float,        /*      교원공제대출금      */
+    @tsa_NPEN_MONY     Float,        /*      국민연금            */
+    @tsa_NPEN_GRCD     varchar(10) , /*      국민연금등급코드    */
+    @tsa_NPEN_DCSN     Float,        /*      국민연금결정액      */
+    @tsa_OTH_D_MN1     Float,        /*      기타공제금액1       */
+    @tsa_OTH_D_MN2     Float,        /*      기타공제금액2       */
+    @tsa_DEPOSIT       Float,        /*      정산예치금          */
+    @tsa_CAREINS_NO    varchar(10) , /*      의료보험증번호      */
+    @tsa_PY_BNK_CD1    varchar(10) , /*      지급은행코드1       */
+    @tsa_PY_BOOK_1     varchar(10) , /*      급여이체통장번호1   */
+    @tsa_PY_BNK_CD2    varchar(10) , /*      지급은행코드2       */
+    @tsa_PY_BOOK_2     varchar(10) , /*      급여이체통장번호2   */
+    @tsa_B_RATE        Float,        /*      상여지급율          */
+    @tsa_RET_M_NY      varchar(10) , /*      퇴직금중간정산일자  */
+    @tsa_RET_DT        varchar(10) , /*      퇴직일자            */
+    @tmo_JOBTYPE_CD    varchar(10) , /*      직종코드            */
+    @tmo_POSRK_CD      varchar(10) , /*      직급코드            */
+    @tmo_PYMT_HUND     Float,        /*      본봉100%        */
+    @tmo_PYMT_BON      Float,        /*      본봉            */
+    @tmo_DUTY_ALW      Float,        /*      직책수당        */
+    @tmo_JOB_ALW       Float,        /*      직무수당        */
+    @tmo_TRT_ALW       Float,        /*      진료수당        */
+    @tmo_PRTRT_ALW     Float,        /*      지정진료수당    */
+    @tmo_TECH_ALW      Float,        /*      기술수당        */
+    @tmo_MNTR_ALW      Float,        /*      출납수당        */
+    @tmo_SPEC_ALW      Float,        /*      별정수당        */
+    @tmo_AUDT_ALW      Float,        /*      감사수당        */
+    @tmo_SEC_ALW       Float,        /*      비서수당        */
+    @tmo_LDR_ALW       Float,        /*      반장수당        */
+    @tmo_FXMN_ALW      Float,        /*      정액수당        */
+    @tmo_LTERM_ALW     Float,        /*      장기근속수당    */
+    @tmo_LVSPRT_ALW    Float,        /*      가계보조수당    */
+    @tmo_MEAL_SPRT_M   Float,        /*      급식보조비      */
+    @tmo_TRAF_SPRT_M   Float,        /*      교통보조비      */
+    @tmo_FAMLY_ALW     Float,        /*      가족수당        */
+    @tmo_DNGR_ALW      Float,        /*      위험수당        */
+    @tmo_DWOO_ALW      Float,        /*      대우수당        */
+    @tmo_OTH1_ALW      Float,        /*      기타수당1       */
+    @tmo_OTH2_ALW      Float,        /*      기타수당2       */
+    @tmo_OTH3_ALW      Float,        /*      기타수당3       */
+    @tmo_OTHER_PY1     Float,        /*      기타지급1       */
+    @tmo_OTHER_PY2     Float,        /*      기타지급2       */
+    @tmo_TEEN_FEE      Float,        /*      중고학자금      */
+    @tmo_UNIV_SPRT     Float,        /*      대학학비보조    */
+    @tmo_PRMT_ALW      Float,        /*      업무보조비      */
+    @tmo_HOLI_ALW      Float,        /*      휴일근무수당    */
+    @tmo_OT_ALW        Float,        /*      시간외수당      */
+    @tmo_NGT_ALW       Float,        /*      야간근무수당    */
+    @tmo_NNGT_ALW      Float,        /*      통상야근수당    */
+    @tmo_PTM_PTMPY     Float,        /*      시간제시간급    */
+    @tmo_PTM_OTPY      Float,        /*      시간제ＯＴ수당  */
+    @tmo_BNS           Float,        /*      상여금          */
+    @tmo_SPC_BNS       Float,        /*      특별상여금      */
+    @tmo_PTRAIN_MN     Float,        /*      체력단련비      */
+    @tmo_ATT_ALW       Float,        /*      정근수당        */
+    @tmo_INCNTIV       Float,        /*      성과급          */
+    @tmo_NOREST_ALW    Float,        /*      연월차수당      */
+    @tmo_PY_GATAX      Float,        /*      급여갑근세      */
+    @tmo_PY_TAX_D      Float,        /*      급여세액공제    */
+    @tmo_PY_FUND_MN    Float,        /*      급여기금출연금  */
+    @tmo_PY_GATAX_C    Float,        /*      갑근세징수액    */
+    @tmo_PY_RES_TAX    Float,        /*      급여주민세      */
+    @tmo_BNS_GATAX     Float,        /*      상여갑근세      */
+    @tmo_BNS_TAX_D     Float,        /*      상여세액공제    */
+    @tmo_BNS_FUND_MN   Float,        /*      상여기금출연    */
+    @tmo_BNS_GATAX_C   Float,        /*      상여갑근세징수  */
+    @tmo_BNS_RES_TAX   Float,        /*      상여주민세      */
+    @tmo_JAEH_SVG      Float,        /*      재형저축        */
+    @tmo_WKER_SVG      Float,        /*      근로자장기저축  */
+    @tmo_RURAL_TAX     Float,        /*      농어촌특별세    */
+    @tmo_EXEMPT        Float,        /*      비과세          */
+    @tmo_TEACH_MN      Float,        /*      교원공제금      */
+    @tmo_TEACH_LND     Float,        /*      교원공제대출    */
+    @tmo_NPEN_MONY     Float,        /*      국민연금        */
+    @tmo_CAREINS_MN    Float,        /*      의료보험료      */
+    @tmo_VILBNK_RPY    Float,        /*      마을금고상환    */
+    @tmo_UNFEE_DED     Float,        /*      노조회비        */
+    @tmo_DON_DED       Float,        /*      기숙사비        */
+    @tmo_LFUND_DED     Float,        /*      장기발전기금    */
+    @tmo_ASCN_DED      Float,        /*      간호협회비      */
+    @tmo_HAMSU_DED     Float,        /*      함수회비        */
+    @tmo_PARKI_DED     Float,        /*      주차요금        */
+    @tmo_BNKLN_DED     Float,        /*      은행대출상환    */
+    @tmo_DONAT_MONY    Float,        /*      기부금          */
+    @tmo_OTH_TENNIS    Float,        /*      기타테니스      */
+    @tmo_OTH_DR        Float,        /*      기타의국        */
+    @tmo_OTH_INLAB     Float,        /*      기타내과임상    */
+    @tmo_OTH_D_MN1     Float,        /*      기타공제금액1   */
+    @tmo_OTH_D_MN2     Float,        /*      기타공제금액2   */
+    @tmo_DEPOSIT       Float,        /*      정산예치금      */
+    @tmo_BOOK_MAGA     Float,        /*      도서잡지대      */
+    @tmo_EMP_INS       Float,        /*      고용보험        */
+    @tmo_INDI_INS      Float,        /*      산재보험        */
+    @tmo_D_MONY_SUM    Float,        /*      공제액계        */
+    @tmo_PY_T_SUM      Float,        /*      급여총액        */
+    @tmo_NETINCOM      Float,        /*      실수령액        */
+    @tmo_CREDIT_FS     Float,        /*      채권가압류      */
+    @tmo_ONWTCH_MN     Float,        /*      당직비          */
+    @tmo_TVAC_BON      Float,        /*      명절휴가비      */
+    @tmo_RSRCH_ALW     Float,        /*      연구보조비      */
+    @tmo_NT_TEACH_S    Float,        /*      국고교원보조    */
+    @tmo_FX_EDU_S      Float,        /*      정액교육지원비  */
+    @tmo_TEXT_RSRCH    Float,        /*      교재연구비      */
+    @tmo_PROF_RSRCH    Float,        /*      교수직연구비    */
+    @tmo_PROF_DENBN    Float,        /*      교수직치과성과급*/
+    @tmo_TVAC_WKALW    Float,        /*      명절근무수당    */
+    @tmo_SP_C_ALW      Float,        /*      별정직책수당    */
+    @tmo_SP_P_ALW      Float,        /*      별정업무보조수당*/
+    @tmo_SP_E_ALW      Float,        /*      별정전문직수당  */
+    @tmo_NORMAL_SAL    Float,        /*      통상임금        */
+    @tmo_TRA_SPRT_ALW  Float,        /*      교통보조금      */
+    @tmo_COO_TRT_ALW   Float,        
+    @tmo_RETCOM_D_MN   Float,        /*      연말정산 결정세액 */
+    @tmo_RETCOM_ALW    Float,
+    @tmo_UNFEE_MN      Float,
+    @tmo_EM_DANG_ALW   Float,
+    @tmo_IM_DANG_ALW   Float
+   
+Begin
+    Set nocount on
+
+    SELECT @WOK_KUN           = 0,        /*  근속개월 산정용 변수  (계산용)   */
+           @WOK_KUNYY         = 0,        /*  근속개월 산정용 변수  (년수용)   */
+           @WOK_KUNYY_1       = 0,        
+           @WOK_KUNMM         = 0,        /*  근속개월 산정용 변수  (개월용)   */
+           @KUN_DD            = 0,        /*  근속개월 산정용 변수  (일자용)   */
+           @WOK_ENDIL         = 0,
+           @i_NTMP_TOTBONG    = 0,
+           @i_NORMAL_SAL1     = 0,
+           @i_TOTAL_SANG      = 0,
+           @i_yp_sang         = 0,        /* 상여 세금계산용 */
+           @i_gn_sang         = 0,        /* 상여 세금계산용 */
+           @i_gwapyo_sang     = 0,        /* 상여 세금계산용 */
+           @WK_COMP1          = 0,
+           @WK_COMP2          = 0,
+           @tem_IN_HOSPI_YY   varchar(10) , /*     입사년            */
+           @tem_IN_HOSPI_YM   varchar(10) , /*     입사년월          */
+           @tem_IN_HOSPI_MM   varchar(10) , /*     입사월            */
+           @tem_IN_HOSPI_DD   varchar(10) , /*     입사일자          */
+           @tsa_ID            varchar(10) , /*    개인번호                  */
+           @tss_ID            varchar(10) , /*     개인번호            */
+           @tsa_JOBTYPE_CD    varchar(10) , /*      직종코드            */
+           @tsa_NM            varchar(10) , /*      성명                */
+           @tsa_SSN           varchar(10) , /*      주민등록번호        */
+           @tsa_JOBTYPE1_CD   varchar(10) , /*      직종구분            */
+           @tsa_POSRK_CD      varchar(10) , /*      직급코드            */
+           @tsa_NEW_PYSTEP    varchar(10) , /*      최신호봉            */
+           @tsa_OLD_PYSTEP    varchar(10) , /*      구호봉              */
+           @tsa_CU_DUTY_CD    varchar(10) , /*      현재직책코드        */
+           @tsa_COST_UNT_CD   varchar(10) , /*      책임회계단위코드    */
+           @tsa_PYSTEP_DT     varchar(10) , /*      현호봉승급기준일자  */
+           @tsa_IN_HOSPI_DT   varchar(10) , /*      입사일자            */
+           @tsa_ENTR_CLS_CD   varchar(10) , /*      발령구분코드        */
+           @tsa_OLD_ID        varchar(10) , /*      이전개인번호        */
+           @tsa_RINSU_CP      varchar(10) , /*      단체퇴직보험가입회사*/
+           @tsa_RINSU_NO      varchar(10) , /*      단체퇴직보험가입번호*/
+           @tsa_RET_PEN_CP    varchar(10) , /*      퇴직연금가입회사    */
+           @tsa_RET_PEN_NO    varchar(10) , /*      퇴직연금가입번호    */
+           @tsa_PYBON_CLS     varchar(10) , /*      급상여처리구분      */
+           @tsa_OTH_CLS       varchar(10) , /*      기타처리구분        */
+           @tsa_SPSE          varchar(10) , /*      배우자              */
+           @tsa_DTAX_SPRT     = 0,        /*      세공제부양가족      */
+           @tsa_SPRT          = 0,        /*      부양가족            */
+           @tsa_ROLD_SPRT     = 0,        /*      경로부양            */
+           @tsa_CRIPPLE       = 0,        /*      장애자              */
+           @tsa_F_HUSEH       varchar(10) , /*      여자세대주          */
+           @tsa_NO_HOUSE      varchar(10) , /*      무주택              */
+           @tsa_DINCME_D      varchar(10) , /*      맞벌이공제구분      */
+           @tsa_SPARE_1       = 0,        /*      예비1               */
+           @tsa_SPARE_2       = 0,        /*      의료보험결정              */
+           @tsa_DUTY_ALWCD    varchar(10) , /*      직책수당코드        */
+           @tsa_TECH_ALWCD    varchar(10) , /*      기술수당코드        */
+           @tsa_MNTR_ALWCD    varchar(10) , /*      출납수당코드        */
+           @tsa_SPEC_ALWCD    varchar(10) , /*      별정수당코드        */
+           @tsa_SP_C_ALWCD    varchar(10) , /*      별정직책수당코드    */
+           @tsa_SP_P_ALWCD    varchar(10) , /*      별정업무보조수당코드*/
+           @tsa_SP_E_ALWCD    varchar(10) , /*      별정전문직수당코드  */
+           @tsa_AUDT_ALWCD    varchar(10) , /*      감사수당코드        */
+           @tsa_SEC_ALWCD     varchar(10) , /*      비서수당코드        */
+           @tsa_LDR_ALWCD     varchar(10) , /*      반장수당코드        */
+           @tsa_FXMN_ALWCD    varchar(10) , /*      정액수당코드        */
+           @tsa_DNGR_ALWCD    varchar(10) , /*      위험수당코드        */
+           @tsa_DWOO_ALWCD    varchar(10) , /*      대우수당코드        */
+           @tsa_PRMT_ALWCD    varchar(10) , /*      업무보조비코드      */
+           @tsa_OTH1_ALWCD    varchar(10) , /*      기타수당코드1       */
+           @tsa_OTH2_ALWCD    varchar(10) , /*      기타수당코드2       */
+           @tsa_OTH3_ALWCD    varchar(10) , /*      기타수당코드3       */
+           @tsa_OTH4_ALWCD    varchar(10) , /*      기타수당코드4       */
+           @tsa_OTH5_ALWCD    varchar(10) , /*      기타수당코드5       */
+           @tsa_UNFEE_DEDCD   varchar(10) , /*      노조회비코드        */
+           @tsa_DON_DEDCD     varchar(10) , /*      기숙사비코드        */
+           @tsa_LFUND_DEDCD   varchar(10) , /*      장기발전기금코드    */
+           @tsa_ASCN_DEDCD    varchar(10) , /*      협회비코드          */
+           @tsa_HAMSU_DEDCD   varchar(10) , /*      함수회비코드        */
+           @tsa_HAMSU_DED     = 0,        /*      함수회비            */
+           @tsa_PARKI_DEDCD   varchar(10) , /*      주차요금코드        */
+           @tsa_BNKLN_DEDCD   varchar(10) , /*      은행대출금코드      */
+           @tsa_TENI_DEDCD    varchar(10) , /*      테니스회비코드      */
+           @tsa_DOCT_DEDCD    varchar(10) , /*      의국회비코드        */
+           @tsa_IMMI_DEDCD    varchar(10) , /*      내과임상공제코드    */
+           @tsa_OTH1_DEDCD    varchar(10) , /*      기타공제코드1       */
+           @tsa_OTH2_DEDCD    varchar(10) , /*      기타공제코드2       */
+           @tsa_OTH3_DEDCD    varchar(10) , /*      기타공제코드3       */
+           @tsa_OTH4_DEDCD    varchar(10) , /*      기타공제코드4       */
+           @tsa_OTH5_DEDCD    varchar(10) , /*      기타공제코드5       */
+           @tsa_MIDDLE_CLS    varchar(10) , /*      중학학자금구분      */
+           @tsa_HIGH_CLS      varchar(10) , /*      고교학자금구분      */
+           @tsa_UNIV_FEE      = 0,        /*      대학학자금          */
+           @tsa_WK_ABS_CLS    varchar(10) , /*      근태예비            */
+           @tsa_WK_CUT_CLS    varchar(10) , /*      근태감봉구분        */
+           @tsa_WK_CUT_FDT    varchar(10) , /*      근태감봉시작일자    */
+           @tsa_WK_CUT_TDT    varchar(10) , /*      근태감봉종료일자    */
+           @tsa_WK_SIC_CLS    varchar(10) , /*      근태병가구분        */
+           @tsa_WK_SIC_FDT    varchar(10) , /*      근태병가시작일자    */
+           @tsa_WK_SIC_TDT    varchar(10) , /*      근태병가종료일자    */
+           @tsa_WK_SUS_CLS    varchar(10) , /*      근태휴직구분        */
+           @tsa_WK_SUS_FDT    varchar(10) , /*      근태휴직시작일자    */
+           @tsa_WK_SUS_TDT    varchar(10) , /*      근태휴직종료일자    */
+           @tsa_WK_EDU_CLS    varchar(10) , /*      근태연수구분        */
+           @tsa_WK_EDU_FDT    varchar(10) , /*      근태연수시작일자    */
+           @tsa_WK_EDU_TDT    varchar(10) , /*      근태연수종료일자    */
+           @tsa_WK_PA_CLS     varchar(10) , /*      근태파견구분        */
+           @tsa_WK_PA_FDT     varchar(10) , /*      근태파견시작일자    */
+           @tsa_WK_PA_TDT     varchar(10) , /*      근태파견종료일자    */
+           @tsa_PA_PL_CLS     varchar(10) , /*      파견지구분          */
+           @tsa_WK_SSP_CLS    varchar(10) , /*      근태정직구분        */
+           @tsa_WK_SSP_FDT    varchar(10) , /*      근태정직시작일자    */
+           @tsa_WK_SSP_TDT    varchar(10) , /*      근태정직종료일자    */
+           @tsa_WK_OTH1       varchar(10) , /*      산전후휴가 0214   */
+           @tsa_WK_OTH1_FDT   varchar(10) , /*      근태시작일자   */
+           @tsa_WK_OTH1_MDT   varchar(10) , /*      근태일자(60일)   */
+           @tsa_WK_OTH1_TDT   varchar(10) , /*      근태종료일자   */
+           @tsa_WK_OTH2       varchar(10) , /*      근태기타근태코드2   */
+           @tsa_WK_OTH3       varchar(10) , /*      근태기타근태코드3   */
+           @tsa_OT_HOL_WK     = 0,        /*      특근휴근일수        */
+           @tsa_OT_OVR_TM     = 0,        /*      특근시간외근무시간  */
+           @tsa_OT_NGT_TM     = 0,        /*      특근야간근무시간    */
+           @tsa_OT_NORMAL     = 0,        /*      특근통상야근        */
+           @tsa_OT_PTM_WTM    = 0,        /*      특근시간제근무시간  */
+           @tsa_OT_PTM_OTM    = 0,        /*      특근시간제시간외시간*/
+           @tsa_OT_TM1        = 0,        /*      특근명절근무시간    */
+           @tsa_OT_TM2        = 0,        /*      특근시간제주휴일시간*/
+           @tsa_OT_TM3        = 0,        /*      특근기타시간3       */
+           @tsa_OT_TM4        = 0,        /*      특근기타시간4       */
+           @tsa_ABS_DAYS      = 0,        /*      결근일수            */
+           @tsa_OTH_PY1       = 0,        /*      기타지급1           */
+           @tsa_OTH_PY2       = 0,        /*      기타지급2           */
+           @tsa_TEEN_FEE      = 0,        /*      중고학자금          */
+           @tsa_TEACH_NO      varchar(10) , /*      교원공제번호        */
+           @tsa_TEACH_NUM     = 0,        /*      교원공제구좌수      */
+           @tsa_TEACH_MN      = 0,        /*      교원공제금          */
+           @tsa_TEACH_LND     = 0,        /*      교원공제대출금      */
+           @tsa_NPEN_MONY     = 0,        /*      국민연금            */
+           @tsa_NPEN_GRCD     varchar(10) , /*      국민연금등급코드    */
+           @tsa_NPEN_DCSN     = 0,        /*      국민연금결정액      */
+           @tsa_OTH_D_MN1     = 0,        /*      기타공제금액1       */
+           @tsa_OTH_D_MN2     = 0,        /*      기타공제금액2       */
+           @tsa_DEPOSIT       = 0,        /*      정산예치금          */
+           @tsa_CAREINS_NO    varchar(10) , /*      의료보험증번호      */
+           @tsa_PY_BNK_CD1    varchar(10) , /*      지급은행코드1       */
+           @tsa_PY_BOOK_1     varchar(10) , /*      급여이체통장번호1   */
+           @tsa_PY_BNK_CD2    varchar(10) , /*      지급은행코드2       */
+           @tsa_PY_BOOK_2     varchar(10) , /*      급여이체통장번호2   */
+           @tsa_B_RATE        = 0,        /*      상여지급율          */
+           @tsa_RET_M_NY      varchar(10) , /*      퇴직금중간정산일자  */
+           @tsa_RET_DT        varchar(10) , /*      퇴직일자            */
+           @tmo_JOBTYPE_CD    varchar(10) , /*      직종코드            */
+           @tmo_POSRK_CD      varchar(10) , /*      직급코드            */
+           @tmo_PYMT_HUND     = 0,        /*      본봉100%        */
+           @tmo_PYMT_BON      = 0,        /*      본봉            */
+           @tmo_DUTY_ALW      = 0,        /*      직책수당        */
+           @tmo_JOB_ALW       = 0,        /*      직무수당        */
+           @tmo_TRT_ALW       = 0,        /*      진료수당        */
+           @tmo_PRTRT_ALW     = 0,        /*      지정진료수당    */
+           @tmo_TECH_ALW      = 0,        /*      기술수당        */
+           @tmo_MNTR_ALW      = 0,        /*      출납수당        */
+           @tmo_SPEC_ALW      = 0,        /*      별정수당        */
+           @tmo_AUDT_ALW      = 0,        /*      감사수당        */
+           @tmo_SEC_ALW       = 0,        /*      비서수당        */
+           @tmo_LDR_ALW       = 0,        /*      반장수당        */
+           @tmo_FXMN_ALW      = 0,        /*      정액수당        */
+           @tmo_LTERM_ALW     = 0,        /*      장기근속수당    */
+           @tmo_LVSPRT_ALW    = 0,        /*      가계보조수당    */
+           @tmo_MEAL_SPRT_M   = 0,        /*      급식보조비      */
+           @tmo_TRAF_SPRT_M   = 0,        /*      교통보조비      */
+           @tmo_FAMLY_ALW     = 0,        /*      가족수당        */
+           @tmo_DNGR_ALW      = 0,        /*      위험수당        */
+           @tmo_DWOO_ALW      = 0,        /*      대우수당        */
+           @tmo_OTH1_ALW      = 0,        /*      기타수당1       */
+           @tmo_OTH2_ALW      = 0,        /*      기타수당2       */
+           @tmo_OTH3_ALW      = 0,        /*      기타수당3       */
+           @tmo_OTHER_PY1     = 0,        /*      기타지급1       */
+           @tmo_OTHER_PY2     = 0,        /*      기타지급2       */
+           @tmo_TEEN_FEE      = 0,        /*      중고학자금      */
+           @tmo_UNIV_SPRT     = 0,        /*      대학학비보조    */
+           @tmo_PRMT_ALW      = 0,        /*      업무보조비      */
+           @tmo_HOLI_ALW      = 0,        /*      휴일근무수당    */
+           @tmo_OT_ALW        = 0,        /*      시간외수당      */
+           @tmo_NGT_ALW       = 0,        /*      야간근무수당    */
+           @tmo_NNGT_ALW      = 0,        /*      통상야근수당    */
+           @tmo_PTM_PTMPY     = 0,        /*      시간제시간급    */
+           @tmo_PTM_OTPY      = 0,        /*      시간제ＯＴ수당  */
+           @tmo_BNS           = 0,        /*      상여금          */
+           @tmo_SPC_BNS       = 0,        /*      특별상여금      */
+           @tmo_PTRAIN_MN     = 0,        /*      체력단련비      */
+           @tmo_ATT_ALW       = 0,        /*      정근수당        */
+           @tmo_INCNTIV       = 0,        /*      성과급          */
+           @tmo_NOREST_ALW    = 0,        /*      연월차수당      */
+           @tmo_PY_GATAX      = 0,        /*      급여갑근세      */
+           @tmo_PY_TAX_D      = 0,        /*      급여세액공제    */
+           @tmo_PY_FUND_MN    = 0,        /*      급여기금출연금  */
+           @tmo_PY_GATAX_C    = 0,        /*      갑근세징수액    */
+           @tmo_PY_RES_TAX    = 0,        /*      급여주민세      */
+           @tmo_BNS_GATAX     = 0,        /*      상여갑근세      */
+           @tmo_BNS_TAX_D     = 0,        /*      상여세액공제    */
+           @tmo_BNS_FUND_MN   = 0,        /*      상여기금출연    */
+           @tmo_BNS_GATAX_C   = 0,        /*      상여갑근세징수  */
+           @tmo_BNS_RES_TAX   = 0,        /*      상여주민세      */
+           @tmo_JAEH_SVG      = 0,        /*      재형저축        */
+           @tmo_WKER_SVG      = 0,        /*      근로자장기저축  */
+           @tmo_RURAL_TAX     = 0,        /*      농어촌특별세    */
+           @tmo_EXEMPT        = 0,        /*      비과세          */
+           @tmo_TEACH_MN      = 0,        /*      교원공제금      */
+           @tmo_TEACH_LND     = 0,        /*      교원공제대출    */
+           @tmo_NPEN_MONY     = 0,        /*      국민연금        */
+           @tmo_CAREINS_MN    = 0,        /*      의료보험료      */
+           @tmo_VILBNK_RPY    = 0,        /*      마을금고상환    */
+           @tmo_UNFEE_DED     = 0,        /*      노조회비        */
+           @tmo_DON_DED       = 0,        /*      기숙사비        */
+           @tmo_LFUND_DED     = 0,        /*      장기발전기금    */
+           @tmo_ASCN_DED      = 0,        /*      간호협회비      */
+           @tmo_HAMSU_DED     = 0,        /*      함수회비        */
+           @tmo_PARKI_DED     = 0,        /*      주차요금        */
+           @tmo_BNKLN_DED     = 0,        /*      은행대출상환    */
+           @tmo_DONAT_MONY    = 0,        /*      기부금          */
+           @tmo_OTH_TENNIS    = 0,        /*      기타테니스      */
+           @tmo_OTH_DR        = 0,        /*      기타의국        */
+           @tmo_OTH_INLAB     = 0,        /*      기타내과임상    */
+           @tmo_OTH_D_MN1     = 0,        /*      기타공제금액1   */
+           @tmo_OTH_D_MN2     = 0,        /*      기타공제금액2   */
+           @tmo_DEPOSIT       = 0,        /*      정산예치금      */
+           @tmo_BOOK_MAGA     = 0,        /*      도서잡지대      */
+           @tmo_EMP_INS       = 0,        /*      고용보험        */
+           @tmo_INDI_INS      = 0,        /*      산재보험        */
+           @tmo_D_MONY_SUM    = 0,        /*      공제액계        */
+           @tmo_PY_T_SUM      = 0,        /*      급여총액        */
+           @tmo_NETINCOM      = 0,        /*      실수령액        */
+           @tmo_CREDIT_FS     = 0,        /*      채권가압류      */
+           @tmo_ONWTCH_MN     = 0,        /*      당직비          */
+           @tmo_TVAC_BON      = 0,        /*      명절휴가비      */
+           @tmo_RSRCH_ALW     = 0,        /*      연구보조비      */
+           @tmo_NT_TEACH_S    = 0,        /*      국고교원보조    */
+           @tmo_FX_EDU_S      = 0,        /*      정액교육지원비  */
+           @tmo_TEXT_RSRCH    = 0,        /*      교재연구비      */
+           @tmo_PROF_RSRCH    = 0,        /*      교수직연구비    */
+           @tmo_PROF_DENBN    = 0,        /*      교수직치과성과급*/
+           @tmo_TVAC_WKALW    = 0,        /*      명절근무수당    */
+           @tmo_SP_C_ALW      = 0,        /*      별정직책수당    */
+           @tmo_SP_P_ALW      = 0,        /*      별정업무보조수당*/
+           @tmo_SP_E_ALW      = 0,        /*      별정전문직수당  */
+           @tmo_NORMAL_SAL    = 0,        /*      통상임금        */
+           @tmo_TRA_SPRT_ALW  = 0,        /*      교통보조금      */
+           @tmo_COO_TRT_ALW   = 0,        
+           @tmo_RETCOM_D_MN   = 0,        /*      연말정산 결정세액 */
+           @tmo_RETCOM_ALW    = 0,
+           @tmo_UNFEE_MN      = 0,
+           @tmo_EM_DANG_ALW   = 0,
+           @tmo_IM_DANG_ALW   = 0
+
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*
+    If @DelYN = 'Y' Set @onePM = -1
+    Select @newB_M_STCK_QTY = (isnull(@Putin_Sum_Qty     ,0) -
+                               isnull(@Tout_Sum_Qty      ,0) +
+                               isnull(@Back_Putin_Sum_Qty,0) -
+                               isnull(@Back_Pout_Sum_Qty ,0) -
+                               isnull(@Adj_Sum_Qty       ,0)
+                              )
+                              * @onePM
+
+    if rtrim(@Ip_Date) is null
+    begin
+       select @OutMsg = 'SETGEMTSTDT프로시져)일통계일자 오류입니다.'
+       return -1
+    end
+
+
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*
+    -- 해당일자 이전 일통계의 현재고량 조회
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*
+    Select @prevB_M_STCK_QTY  = IsNull(A.B_M_STCK_QTY,0)
+      From GEMTSTDT A
+     Where A.ASSET_CLS    = @Asset_Cls
+       And A.MTR_CD       = @Mtr_Cd
+       And A.MTR_SUBCD    = @Mtr_Subcd
+       And A.DTE          = (Select Max(B.DTE)
+                               From GEMTSTDT B
+                              Where B.ASSET_CLS     =  A.ASSET_CLS
+                                And B.MTR_CD        =  A.MTR_CD
+                                And B.MTR_SUBCD     =  A.MTR_SUBCD
+                                And B.DTE          <  @Ip_Date   )
+    If @@ERROR <> 0
+    Begin
+        --Print 'Update GEMTSTDT Error 발생.'
+        select @OutMsg = 'SETGEMTSTDT프로시져) 해당일자 이전 일통계의 현재고량 조회 오류  발생.[' ||convert(varchar, @@ERROR)||']'
+        return @@ERROR
+    End
+
+
+
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*-
+    -- 해당일자 일통계정보가 존재여부
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*-
+    If exists (select 1
+                 from GEMTSTDT
+                where ASSET_CLS     = @Asset_Cls
+                  And MTR_CD        = @Mtr_Cd
+                  And MTR_SUBCD     = @Mtr_Subcd
+                  And DTE           = @Ip_Date)
+    Begin
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       -- 자체누적수량필드 변경
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+
+       Update GEMTSTDT
+          Set PUTIN_SUM_QTY       = IsNull(PUTIN_SUM_QTY,0)     + IsNull(@Putin_Sum_Qty      * @onePM,  0),
+              TOUT_SUM_QTY        = IsNull(TOUT_SUM_QTY,0)      + IsNull(@Tout_Sum_Qty       * @onePM,  0),
+              BACK_PUTIN_SUM_QTY  = IsNull(BACK_PUTIN_SUM_QTY,0)+ IsNull(@Back_Putin_Sum_Qty * @onePM,  0),
+              BACK_POUT_SUM_QTY   = IsNull(BACK_POUT_SUM_QTY,0) + IsNull(@Back_Pout_Sum_Qty  * @onePM,  0),
+              ADJ_SUM_QTY         = IsNull(ADJ_SUM_QTY,0)       + IsNull(@Adj_Sum_Qty        * @onePM,  0),
+              PUTIN_SUM_MONY      = IsNull(PUTIN_SUM_MONY,0)    + IsNull(@Putin_Sum_Mony     * @onePM,  0)
+        Where ASSET_CLS   = @Asset_Cls
+          And MTR_CD      = @Mtr_Cd
+          And MTR_SUBCD   = @Mtr_Subcd
+          And DTE         = @Ip_Date
+       If @@ERROR <> 0
+       Begin
+          --Print 'Update GEMTSTDT Error 발생.'
+          select @OutMsg = 'SETGEMTSTDT프로시져) Update GEMTSTDT Error 발생.'
+          return @@ERROR
+       End
+    end
+    else
+    Begin
+
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       /*일통계 정보 생성
+       -- 일단 신규등록시는 이전재고로 등록후 아래에서 재수정할것이다.
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+
+       Insert into GEMTSTDT(ASSET_CLS
+                           ,MTR_CD
+                           ,MTR_SUBCD
+                           ,DTE
+                           ,B_M_STCK_QTY
+                           ,PUTIN_SUM_QTY
+                           ,TOUT_SUM_QTY
+                           ,BACK_PUTIN_SUM_QTY
+                           ,BACK_POUT_SUM_QTY
+                           ,ADJ_SUM_QTY
+                           ,PUTIN_SUM_MONY)
+                   values( @Asset_Cls
+                          ,@Mtr_Cd
+                          ,@Mtr_Subcd
+                          ,@Ip_Date
+                          ,(case when isnull(@Adj_Sum_Qty,0) = 0 then @prevB_M_STCK_QTY
+                                 else @prevB_M_STCK_QTY + @newB_M_STCK_QTY
+                            end)
+                          ,case when (IsNull(@Putin_Sum_Qty      * @onePM,0)) < 0 then 0 else IsNull(@Putin_Sum_Qty      * @onePM,0) end
+                          ,case when (IsNull(@Tout_Sum_Qty       * @onePM,0)) < 0 then 0 else IsNull(@Tout_Sum_Qty       * @onePM,0) end
+                          ,case when (IsNull(@Back_Putin_Sum_Qty * @onePM,0)) < 0 then 0 else IsNull(@Back_Putin_Sum_Qty * @onePM,0) end
+                          ,case when (IsNull(@Back_Pout_Sum_Qty  * @onePM,0)) < 0 then 0 else IsNull(@Back_Pout_Sum_Qty  * @onePM,0) end
+                          ,case when (IsNull(@Adj_Sum_Qty        * @onePM,0)) < 0 then 0 else IsNull(@Adj_Sum_Qty        * @onePM,0) end
+                          ,case when (IsNull(@Putin_Sum_Mony     * @onePM,0)) < 0 then 0 else IsNull(@Putin_Sum_Mony     * @onePM,0) end
+                          )
+       If @@ERROR <> 0
+       Begin
+         -- Print 'Insert GEMTSTDT Error 발생.'
+          select @OutMsg = 'SETGEMTSTDT프로시져) insert GEMTSTDT Error 발생.'
+          return @@ERROR
+       End
+    End
+
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+    -- 해당일자 재고조정 불출정보 존재여부
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+    if exists (select 1
+                 from GEMDPODT  A, GEMDPOCT B
+                Where B.TOUT_CLS     = 'D'
+                  And B.TOUT_DTE     = @Ip_Date
+                  And A.TOUT_CLS     = B.TOUT_CLS
+                  And A.DEPT_CD      = B.DEPT_CD
+                  And A.YR           = B.YR
+                  And A.SEQ          = B.SEQ
+                  And A.ASSET_CLS    = @Asset_Cls
+                  And A.MTR_CD       = @Mtr_Cd
+                  And A.MTR_SUBCD    = @Mtr_Subcd
+                )  or ( IsNull(@Adj_Sum_Qty ,0) <> 0)
+    begin
+
+
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       -- 재고조정누계수량을 재계산하여 재고조정누계수량을 변경한다.
+       -- 재고조정불출정보를 변경한다.
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       Exec @RET_STATUS = SETGEMTSTDT_ADJ   @Asset_Cls             /* 자산구분        */
+                                           ,@Mtr_Cd                /* 물품코드        */
+                                           ,@Mtr_Subcd             /* 물품부코드      */
+                                           ,@Ip_Date               /* 일자            */
+                                           ,@OutMsg output         /* MSG처리         */
+
+       If @RET_STATUS <> 0
+       Begin
+          return @RET_STATUS
+       End
+
+
+       --당일재고조정등록일경우는 이후재고량에 영향을 끼쳐야 한다.
+       if IsNull(@Adj_Sum_Qty ,0) = 0  return 0
+    end
+    else
+    begin
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       -- 당일 현재고량 변경
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       Update GEMTSTDT
+          Set B_M_STCK_QTY   = IsNull(B_M_STCK_QTY,0)      + IsNull(@newB_M_STCK_QTY,0)
+        Where ASSET_CLS      = @Asset_Cls
+          And MTR_CD         = @Mtr_Cd
+          And MTR_SUBCD      = @Mtr_Subcd
+          And DTE            = @Ip_Date
+       If @@ERROR <> 0
+       Begin
+          --Print 'Update GEMTSTDT Error 발생.'
+          select @OutMsg = 'SETGEMTSTDT프로시져) Update GEMTSTDT Error 발생.'
+          return @@ERROR
+       End
+    end
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*-
+    --해당일자 이후 최초 재고조정 불출일조회
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*-
+    select @NextADJ_DTE =  min(B.TOUT_DTE)
+      from GEMDPODT  A, GEMDPOCT B
+     Where B.TOUT_CLS     = 'D'
+       And B.TOUT_DTE     > @Ip_Date
+       And A.TOUT_CLS     = B.TOUT_CLS
+       And A.DEPT_CD      = B.DEPT_CD
+       And A.YR           = B.YR
+       And A.SEQ          = B.SEQ
+       And A.ASSET_CLS    = @Asset_Cls
+       And A.MTR_CD       = @Mtr_Cd
+       And A.MTR_SUBCD    = @Mtr_Subcd
+
+    If @@ERROR <> 0
+    Begin
+        --Print 'Update GEMTSTDT Error 발생.'
+        select @OutMsg = 'SETGEMTSTDT프로시져) 해당일자 이후 최초 재고조정 불출일조회 오류  발생.[' ||convert(varchar, @@ERROR)||']'
+        return @@ERROR
+    End
+
+
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*-
+    /* 일자이후 최근 조정일 전일까지 현재고량을 수정한다.
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*-
+    Update GEMTSTDT set
+           B_M_STCK_QTY = IsNull(B_M_STCK_QTY,0) +  @newB_M_STCK_QTY
+     Where ASSET_CLS    = @Asset_Cls
+       And MTR_CD       = @Mtr_Cd
+       And MTR_SUBCD    = @Mtr_Subcd
+       And DTE          > @Ip_Date
+       And DTE          < isnull(@NextADJ_DTE ,'9999-99-99')
+
+    if @@ERROR <> 0
+    Begin
+      select @OutMsg = 'SETGEMTSTDT프로시져) 일자이후 최근 조정일 전일까지 현재고량을 수정 오류 발생.'
+      return @@ERROR
+    End
+
+    if @NextADJ_DTE is not null
+    begin
+
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       -- 이후재고조정 등록일에 일통계와 조정정보 수정
+       -- 재고조정누계수량을 재계산하여 재고조정누계수량을 변경한다.
+       -- 재고조정불출정보를 변경한다.
+       /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+       Exec @RET_STATUS = SETGEMTSTDT_ADJ   @Asset_Cls             /* 자산구분        */
+                                           ,@Mtr_Cd                /* 물품코드        */
+                                           ,@Mtr_Subcd             /* 물품부코드      */
+                                           ,@NextADJ_DTE           /* 일자            */
+                                           ,@OutMsg output         /* MSG처리         */
+
+       If @RET_STATUS <> 0
+       Begin
+          return @RET_STATUS
+       End
+    end
+
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+    -- 이동평균단가와 일통계금액 수정
+    /*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*/*--
+    Exec @RET_STATUS = SETGEMTSTDT_AVEPRC @Asset_Cls             /* 자산구분        */
+                                         ,@Mtr_Cd                /* 물품코드        */
+                                         ,@Mtr_Subcd             /* 물품부코드      */
+                                         ,@Ip_Date               /* 일자            */
+                                         ,@OutMsg output         /* MSG처리         */
+
+    If @RET_STATUS <> 0
+    Begin
+       return @RET_STATUS
+    End
+
+
+   /*재고원장의 현재고, 단가, 재고금액 수정*/
+    update GEMDPSRT
+       set CURR_STCK_QTY   = (select B_M_STCK_QTY
+                                from GEMTSTDT
+                               where GEMTSTDT.ASSET_CLS =  GEMDPSRT.ASSET_CLS
+                                 and GEMTSTDT.MTR_CD    =  GEMDPSRT.MTR_CD
+                                 and GEMTSTDT.MTR_SUBCD =  GEMDPSRT.MTR_SUBCD
+                              group by ASSET_CLS, MTR_CD, MTR_SUBCD
+                                having DTE = max(DTE)     )
+          ,CURR_STCK_MONY  = (select B_M_STCK_MONY
+                                from GEMTSTDT
+                               where GEMTSTDT.ASSET_CLS =  GEMDPSRT.ASSET_CLS
+                                 and GEMTSTDT.MTR_CD    =  GEMDPSRT.MTR_CD
+                                 and GEMTSTDT.MTR_SUBCD =  GEMDPSRT.MTR_SUBCD
+                              group by ASSET_CLS, MTR_CD, MTR_SUBCD
+                                having DTE = max(DTE)     )
+          ,PRC             = (select AVE_PRC
+                                from GEMAVPRT
+                               where GEMAVPRT.ASSET_CLS =  GEMDPSRT.ASSET_CLS
+                                 and GEMAVPRT.MTR_CD    =  GEMDPSRT.MTR_CD
+                                 and GEMAVPRT.MTR_SUBCD =  GEMDPSRT.MTR_SUBCD
+                              group by ASSET_CLS, MTR_CD, MTR_SUBCD
+                                having OCC_DTE = max(OCC_DTE)     )
+  where ASSET_CLS =  @Asset_Cls
+    and MTR_CD    =  @Mtr_Cd
+    and MTR_SUBCD =  @Mtr_Subcd
+    If @@ERROR <> 0
+    Begin
+        --Print 'Update GEMTSTDT Error 발생.'
+        select @OutMsg = 'SETGEMTSTDT프로시져) 재고원장의 현재고, 단가, 재고금액 수정 오류  발생.[' ||convert(varchar, @@ERROR)||']'
+        return @@ERROR
+    End
+
+
+
+End

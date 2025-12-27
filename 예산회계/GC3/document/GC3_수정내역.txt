@@ -1,0 +1,12 @@
+[2008-11-04 17:19]
+1.위치: 
+2.내용: 메인메뉴 Version표시 추가
+3.해당소스
+4.Document(근거) :
+
+[2008-09-17 09:35]
+1.위치: 1)GC8108T(급여계좌조회)
+2.내용: ed_keyword.text property imAlpha->imHanguel
+3.해당소스
+   
+4.Document(근거) : 변영만샘 요청

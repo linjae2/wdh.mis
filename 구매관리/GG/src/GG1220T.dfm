@@ -1,0 +1,450 @@
+object GG1220S0: TGG1220S0
+  Left = 412
+  Top = 166
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'GG1220S0-장비수리내역발행'
+  ClientHeight = 313
+  ClientWidth = 462
+  Color = clBtnFace
+  Font.Charset = HANGEUL_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = '굴림'
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = False
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object gbx_PrintSeq: TGroupBox
+    Left = 8
+    Top = 108
+    Width = 281
+    Height = 100
+    Caption = '자료발행항목선택'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clNavy
+    Font.Height = -15
+    Font.Name = '굴림'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 20
+      Top = 67
+      Width = 241
+      Height = 13
+      Caption = '위 항목에서 선택한 순서대로 발행합니다.'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clRed
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = [fsUnderline]
+      ParentFont = False
+    end
+    object cbx_Dept: TCheckBox
+      Left = 14
+      Top = 31
+      Width = 77
+      Height = 17
+      Hint = 'B_REQ_DEPT;'
+      Caption = '의뢰부서'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = cbx_DeptClick
+    end
+    object cbx_Code: TCheckBox
+      Left = 91
+      Top = 31
+      Width = 77
+      Height = 17
+      Hint = 'A_EQUIP_MGTNO;'
+      Caption = '장비코드'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = cbx_DeptClick
+    end
+    object cbx_Date: TCheckBox
+      Left = 170
+      Top = 31
+      Width = 100
+      Height = 17
+      Hint = 'A_REP_END_DTE;'
+      Caption = '수리완료일자'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = cbx_DeptClick
+    end
+  end
+  object GroupBox2: TGroupBox
+    Left = 9
+    Top = 12
+    Width = 281
+    Height = 78
+    Caption = '자료발행기간선택'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clNavy
+    Font.Height = -15
+    Font.Name = '굴림'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+    object dtp_Fromdate: TDateTimePicker
+      Left = 27
+      Top = 32
+      Width = 97
+      Height = 21
+      CalAlignment = dtaLeft
+      Date = 36087.494990509260000000
+      Time = 36087.494990509260000000
+      DateFormat = dfShort
+      DateMode = dmComboBox
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ImeName = '한국어(한글)'
+      Kind = dtkDate
+      ParseInput = False
+      ParentFont = False
+      TabOrder = 0
+    end
+    object dtp_Todate: TDateTimePicker
+      Left = 164
+      Top = 32
+      Width = 97
+      Height = 21
+      CalAlignment = dtaLeft
+      Date = 36087.494990509260000000
+      Time = 36087.494990509260000000
+      DateFormat = dfShort
+      DateMode = dmComboBox
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ImeName = '한국어(한글)'
+      Kind = dtkDate
+      ParseInput = False
+      ParentFont = False
+      TabOrder = 1
+    end
+    object StaticText1: TStaticText
+      Left = 136
+      Top = 36
+      Width = 14
+      Height = 17
+      Caption = '~'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+    end
+  end
+  object GroupBox3: TGroupBox
+    Left = 8
+    Top = 226
+    Width = 441
+    Height = 81
+    Caption = '자료발행순서'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clNavy
+    Font.Height = -15
+    Font.Name = '굴림'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 2
+    object Label2: TLabel
+      Left = 292
+      Top = 38
+      Width = 141
+      Height = 15
+      Caption = '순으로 발행합니다.'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -15
+      Font.Name = '굴림'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object StaticText2: TStaticText
+      Left = 93
+      Top = 37
+      Width = 11
+      Height = 17
+      Caption = '+'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+    end
+    object StaticText3: TStaticText
+      Left = 188
+      Top = 37
+      Width = 11
+      Height = 17
+      Caption = '+'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+    end
+    object pn_Seq1: TPanel
+      Left = 8
+      Top = 35
+      Width = 85
+      Height = 20
+      Hint = 'B_REQ_DEPT;'
+      BevelOuter = bvLowered
+      Color = clNavy
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clYellow
+      Font.Height = -13
+      Font.Name = '굴림체'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+    end
+    object pn_Seq2: TPanel
+      Left = 102
+      Top = 35
+      Width = 85
+      Height = 20
+      Hint = 'A_EQUIP_MGTNO;'
+      BevelOuter = bvLowered
+      Color = clNavy
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clYellow
+      Font.Height = -13
+      Font.Name = '굴림체'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+    end
+    object pn_Seq3: TPanel
+      Left = 202
+      Top = 35
+      Width = 85
+      Height = 20
+      Hint = 'A_REP_END_DTE;'
+      BevelOuter = bvLowered
+      Color = clNavy
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clYellow
+      Font.Height = -13
+      Font.Name = '굴림체'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+    end
+  end
+  object Panel1: TPanel
+    Left = 304
+    Top = 18
+    Width = 145
+    Height = 191
+    BevelInner = bvLowered
+    TabOrder = 3
+    object bbt_Exit: TBitBtn
+      Left = 18
+      Top = 138
+      Width = 108
+      Height = 37
+      Caption = '종료(&X)'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = bbt_ExitClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+      NumGlyphs = 2
+      Spacing = 7
+    end
+    object bbt_Print: TBitBtn
+      Left = 18
+      Top = 96
+      Width = 108
+      Height = 37
+      Caption = '발행(&P)'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000130B0000130B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00300000000000
+        00033FFFFFFFFFFFFFFF0888888888888880777777777777777F088888888888
+        8880777777777777777F0000000000000000FFFFFFFFFFFFFFFF0F8F8F8F8F8F
+        8F80777777777777777F08F8F8F8F8F8F9F0777777777777777F0F8F8F8F8F8F
+        8F807777777777777F7F0000000000000000777777777777777F3330FFFFFFFF
+        03333337F3FFFF3F7F333330F0000F0F03333337F77773737F333330FFFFFFFF
+        03333337F3FF3FFF7F333330F00F000003333337F773777773333330FFFF0FF0
+        33333337F3FF7F3733333330F08F0F0333333337F7737F7333333330FFFF0033
+        33333337FFFF7733333333300000033333333337777773333333}
+      NumGlyphs = 2
+      Spacing = 7
+    end
+    object bbt_Cancel: TBitBtn
+      Left = 18
+      Top = 12
+      Width = 108
+      Height = 37
+      Caption = '선택취소'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = bbt_CancelClick
+      Glyph.Data = {
+        DE010000424DDE01000000000000760000002800000024000000120000000100
+        0400000000006801000000000000000000001000000000000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333444444
+        33333333333F8888883F33330000324334222222443333388F3833333388F333
+        000032244222222222433338F8833FFFFF338F3300003222222AAAAA22243338
+        F333F88888F338F30000322222A33333A2224338F33F8333338F338F00003222
+        223333333A224338F33833333338F38F00003222222333333A444338FFFF8F33
+        3338888300003AAAAAAA33333333333888888833333333330000333333333333
+        333333333333333333FFFFFF000033333333333344444433FFFF333333888888
+        00003A444333333A22222438888F333338F3333800003A2243333333A2222438
+        F38F333333833338000033A224333334422224338338FFFFF8833338000033A2
+        22444442222224338F3388888333FF380000333A2222222222AA243338FF3333
+        33FF88F800003333AA222222AA33A3333388FFFFFF8833830000333333AAAAAA
+        3333333333338888883333330000333333333333333333333333333333333333
+        0000}
+      NumGlyphs = 2
+      Spacing = 7
+    end
+    object bbt_Preview: TBitBtn
+      Left = 18
+      Top = 56
+      Width = 108
+      Height = 35
+      Caption = '미리보기'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = '굴림'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 3
+      OnClick = bbt_PreviewClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000C40E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00000000
+        7F7F000000BFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000007F7F7F7F00BFBF
+        BFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBF000000007F7F7F7F00BFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBF000000007F7F7F7F00BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00
+        0000BFBFBFBFBFBFBFBFBFBFBFBF0000000000000000000000007F7F7FBFBFBF
+        000000FFFFFF7F7F00BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBF
+        BFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBF0000000000007F7F0000
+        0000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBF
+        000000BFBFBFFFFF00FFFFFFFFFFFFFFFFFFFFFF00000000000000BFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000BFBFBFFF
+        FF00FFFF00BFBFBF7F7F007F7F00FFFFFFFFFF000000007F7F7FBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00BFBFBF7F7F00FFFFFFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFFFFFFFF00FFFF00
+        FFFF00FFFF007F7F00FFFFFFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFFFFFFFF00FFFF00FFFFFFFF
+        FF00BFBFBFFFFFFFBFBFBF000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBFFFFF00FFFFFFFFFF00FFFF00FFFF00FFFF
+        00FFFF00000000000000BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF00
+        0000BFBFBF000000000000BFBFBFFFFF00FFFFFFFFFFFFFFFFFFFFFF00BFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBF
+        BFBFBFBF000000000000BFBFBFFFFF00FFFF00BFBFBFBFBFBF000000BFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBF
+        BFBFBF000000BFBFBF000000000000000000000000BFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+      NumGlyphs = 2
+      Spacing = 7
+    end
+  end
+end

@@ -1,0 +1,247 @@
+unit GB8250B;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  Db, DBClient, QuickRpt, Qrctrls, ExtCtrls, ADODB;
+
+type
+  TGB8250R = class(TForm)
+    CDSet1: TADOQuery;
+    CDSet1Ca_Serial: TStringField;
+    CDSet1ID: TStringField;
+    CDSet1NM: TStringField;
+    CDSet1SSN: TStringField;
+    CDSet1IN_HOSPI_DT: TStringField;
+    CDSet1RET_DT: TStringField;
+    CDSet1JIK_HO: TStringField;
+    CDSet1JOBTYPE_CD: TStringField;
+    CDSet1COST_UNT_CD: TStringField;
+    CDSet1CAREINS_MN: TBCDField;
+    CDSet1EMP_INS: TBCDField;
+    CDSet1NO_TAX01: TBCDField;
+    CDSet1BONUS01: TBCDField;
+    CDSet1PAY01: TBCDField;
+    CDSet1SO_TAX01: TBCDField;
+    CDSet1RES_TAX01: TBCDField;
+    CDSet1NO_TAX02: TBCDField;
+    CDSet1BONUS02: TBCDField;
+    CDSet1PAY02: TBCDField;
+    CDSet1SO_TAX02: TBCDField;
+    CDSet1RES_TAX02: TBCDField;
+    CDSet1NO_TAX03: TBCDField;
+    CDSet1BONUS03: TBCDField;
+    CDSet1PAY03: TBCDField;
+    CDSet1SO_TAX03: TBCDField;
+    CDSet1RES_TAX03: TBCDField;
+    CDSet1NO_TAX04: TBCDField;
+    CDSet1BONUS04: TBCDField;
+    CDSet1PAY04: TBCDField;
+    CDSet1SO_TAX04: TBCDField;
+    CDSet1RES_TAX04: TBCDField;
+    CDSet1NO_TAX05: TBCDField;
+    CDSet1BONUS05: TBCDField;
+    CDSet1PAY05: TBCDField;
+    CDSet1SO_TAX05: TBCDField;
+    CDSet1RES_TAX05: TBCDField;
+    CDSet1NO_TAX06: TBCDField;
+    CDSet1BONUS06: TBCDField;
+    CDSet1PAY06: TBCDField;
+    CDSet1SO_TAX06: TBCDField;
+    CDSet1RES_TAX06: TBCDField;
+    CDSet1NO_TAX07: TBCDField;
+    CDSet1BONUS07: TBCDField;
+    CDSet1PAY07: TBCDField;
+    CDSet1SO_TAX07: TBCDField;
+    CDSet1RES_TAX07: TBCDField;
+    CDSet1NO_TAX08: TBCDField;
+    CDSet1BONUS08: TBCDField;
+    CDSet1PAY08: TBCDField;
+    CDSet1SO_TAX08: TBCDField;
+    CDSet1RES_TAX08: TBCDField;
+    CDSet1NO_TAX09: TBCDField;
+    CDSet1BONUS09: TBCDField;
+    CDSet1PAY09: TBCDField;
+    CDSet1SO_TAX09: TBCDField;
+    CDSet1RES_TAX09: TBCDField;
+    CDSet1NO_TAX10: TBCDField;
+    CDSet1BONUS10: TBCDField;
+    CDSet1PAY10: TBCDField;
+    CDSet1SO_TAX10: TBCDField;
+    CDSet1RES_TAX10: TBCDField;
+    CDSet1NO_TAX11: TBCDField;
+    CDSet1BONUS11: TBCDField;
+    CDSet1PAY11: TBCDField;
+    CDSet1SO_TAX11: TBCDField;
+    CDSet1RES_TAX11: TBCDField;
+    CDSet1NO_TAX12: TBCDField;
+    CDSet1BONUS12: TBCDField;
+    CDSet1PAY12: TBCDField;
+    CDSet1SO_TAX12: TBCDField;
+    CDSet1RES_TAX12: TBCDField;
+    CDSet1ADDR: TStringField;
+    CDSet1SPSE: TStringField;
+    CDSet1SPRT: TIntegerField;
+    CDSet1ROLD_SPRT: TIntegerField;
+    CDSet1CRIPPLE: TIntegerField;
+    CDSet1F_HUSEH: TStringField;
+    CDSet1BRNGUP: TStringField;
+    CDSet1WOMAN_D_CLS: TStringField;
+    CDSet1NOW_PY_SUM: TBCDField;
+    CDSet1NOW_B_SUM: TBCDField;
+    CDSet1PRE_PY_SUM: TBCDField;
+    CDSet1PRE_B_SUM: TBCDField;
+    CDSet1PRE_PY_SUM1: TBCDField;
+    CDSet1PRE_B_SUM2: TBCDField;
+    CDSet1YMVAC_ALW: TBCDField;
+    CDSet1ATT_ALW: TBCDField;
+    CDSet1OTH_NTAX: TBCDField;
+    CDSet1WKINCM: TBCDField;
+    CDSet1INSMONY_D: TBCDField;
+    CDSet1MEDMONY_D: TBCDField;
+    CDSet1EDUMONY_D: TBCDField;
+    CDSet1HOUSE_FUND: TBCDField;
+    CDSet1WKINCM_D: TBCDField;
+    CDSet1OUTGO_D: TBCDField;
+    CDSet1SPARE2_D: TBCDField;
+    CDSet1WKINCM_MN: TBCDField;
+    CDSet1SUM_ST_D: TBCDField;
+    CDSet1BASE_D: TBCDField;
+    CDSet1SPSE_D: TBCDField;
+    CDSet1FAMILY_D: TBCDField;
+    CDSet1HDC_D: TBCDField;
+    CDSet1SPACE2: TBCDField;
+    CDSet1SPACE3: TBCDField;
+    CDSet1ROLD_D: TBCDField;
+    CDSet1WOMAN_D: TBCDField;
+    CDSet1BRNGUP_D: TBCDField;
+    CDSet1RARE_D: TBCDField;
+    CDSet1PEN_SVG_D: TBCDField;
+    CDSet1GAP_IC_MN: TBCDField;
+    CDSet1TAXST_MN: TBCDField;
+    CDSet1COMPUT_TAX: TBCDField;
+    CDSet1FR_PY_TAX: TBCDField;
+    CDSet1WK_TAX_D: TBCDField;
+    CDSet1SVG_TAX_DM: TBCDField;
+    CDSet1HOUSE_LOAN: TBCDField;
+    CDSet1FR_WK_D: TBCDField;
+    CDSet1STOSVG_D: TBCDField;
+    CDSet1TAX_DCNT: TBCDField;
+    CDSet1TAX_S1: TBCDField;
+    CDSet1TAX_S2: TBCDField;
+    CDSet1OTH_TAX_D: TBCDField;
+    CDSet1TAX_D_SUM: TBCDField;
+    CDSet1INCM_DCSN: TBCDField;
+    CDSet1DC_SPC_TAX: TBCDField;
+    CDSet1DC_R_TAX: TBCDField;
+    CDSet1NOW_JITAX: TBCDField;
+    CDSet1NOW_JSTAX: TBCDField;
+    CDSet1NOW_JRTAX: TBCDField;
+    CDSet1PRE_JITAX: TBCDField;
+    CDSet1PRE_JSTAX: TBCDField;
+    CDSet1PRE_JRTAX: TBCDField;
+    CDSet1GAP_JITAX: TBCDField;
+    CDSet1GAP_JSTAX: TBCDField;
+    CDSet1GAP_JRTAX: TBCDField;
+    CDSet1LST_SAL: TBCDField;
+    QuickRep1: TQuickRep;
+    QRBand1: TQRBand;
+    QRShape1: TQRShape;
+    QRShape2: TQRShape;
+    QRLabel1: TQRLabel;
+    QRLabel2: TQRLabel;
+    QRShape3: TQRShape;
+    QRShape4: TQRShape;
+    QRShape5: TQRShape;
+    QRShape6: TQRShape;
+    QRShape7: TQRShape;
+    QRShape8: TQRShape;
+    QRShape9: TQRShape;
+    QRShape10: TQRShape;
+    QRShape11: TQRShape;
+    QRShape12: TQRShape;
+    QRShape13: TQRShape;
+    QRShape14: TQRShape;
+    QRShape15: TQRShape;
+    QRShape16: TQRShape;
+    QRLabel3: TQRLabel;
+    QRLabel4: TQRLabel;
+    QRLabel5: TQRLabel;
+    QRLabel6: TQRLabel;
+    QRLabel7: TQRLabel;
+    QRShape17: TQRShape;
+    QRShape18: TQRShape;
+    QRShape19: TQRShape;
+    QRShape20: TQRShape;
+    QRShape21: TQRShape;
+    QRShape22: TQRShape;
+    QRShape23: TQRShape;
+    QRShape24: TQRShape;
+    QRLabel8: TQRLabel;
+    QRLabel9: TQRLabel;
+    QRShape25: TQRShape;
+    QRLabel10: TQRLabel;
+    QRLabel11: TQRLabel;
+    QRLabel12: TQRLabel;
+    QRLabel13: TQRLabel;
+    QRLabel14: TQRLabel;
+    QRLabel15: TQRLabel;
+    QRLabel16: TQRLabel;
+    QRLabel17: TQRLabel;
+    QRLabel18: TQRLabel;
+    QRLabel19: TQRLabel;
+    QRLabel20: TQRLabel;
+    QRLabel21: TQRLabel;
+    QRLabel22: TQRLabel;
+    QRLabel23: TQRLabel;
+    QRLabel24: TQRLabel;
+    QRLabel25: TQRLabel;
+    QRLabel26: TQRLabel;
+    QRLabel27: TQRLabel;
+    QRLabel28: TQRLabel;
+    QRLabel29: TQRLabel;
+    QRLabel30: TQRLabel;
+    QRLabel31: TQRLabel;
+    QRLabel32: TQRLabel;
+    QRLabel33: TQRLabel;
+    QRShape26: TQRShape;
+    QRShape27: TQRShape;
+    QRShape28: TQRShape;
+    QRShape29: TQRShape;
+    QRShape30: TQRShape;
+    QRShape31: TQRShape;
+    QRShape32: TQRShape;
+    QRShape33: TQRShape;
+    QRShape34: TQRShape;
+    QRLabel34: TQRLabel;
+    QRShape35: TQRShape;
+    QRShape36: TQRShape;
+    QRShape37: TQRShape;
+    QRShape38: TQRShape;
+    QRShape39: TQRShape;
+    QRShape40: TQRShape;
+    QRShape41: TQRShape;
+    QRShape42: TQRShape;
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  GB8250R: TGB8250R;
+
+implementation
+
+uses GBDMT;
+
+{$R *.DFM}
+
+procedure TGB8250R.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  Action := caFree;
+end;
+
+end.

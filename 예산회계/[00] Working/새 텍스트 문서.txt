@@ -1,0 +1,9 @@
+-- 미지급비용 일반비품으로 처리
+select * from GCPSLPFT
+-- update GCPSLPFT set ACCT_CD = '12410'
+        where REGDTE BETWEEN '0' AND '9' 
+          and SLP_CD LIKE RTRIM('2') + '%'                                    and SEQNO BETWEEN '001' AND '999'      
+          and FIS_DTE BETWEEN '20130104' AND '20130104'        
+          and SLP_ACT_CD   < '7'           and HOSPI LIKE RTRIM('1') + '%'                            
+          and ((COST_UNT IS NULL) OR (COST_UNT LIKE RTRIM('') + '%'))   
+          and ((DEPT_CD IS NULL)  OR (DEPT_CD LIKE RTRIM('') + '%'))     and ACCT_CD = '21300'

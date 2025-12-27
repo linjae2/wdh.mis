@@ -1,0 +1,64 @@
+[DSP upload]
+File Name=fileexpl.zip
+Replace File=fileexpl.zip
+File Status=Freeware
+Full Source Included=Y
+Delphi 1.0x=N
+Delphi 2.0x=N
+Delphi 3.0x=Y
+Delphi 4.0x=Y
+Delphi 5.0x=Y
+Delphi 6.0x=N
+C++ Builder 1.0x=N
+C++ Builder 3.0x=N
+C++ Builder 4.0x=N
+C++ Builder 5.0x=N
+Kylix=N
+Version=2.86
+count=16
+1=LsFileExplorer28.pas (ver 2.86) contains three components, viz.:
+2=(1) TLsDirTree21 - is a simple but fully functional Directory TreeView,
+3=that displays directory structure as treeview and files of the selected
+4=directory in a popup FileListDlg (a basic File Listview).  It supports
+5=creating, deleting,  renaming, copying and moving operations on
+6=directories; and also connecting or disconnecting network drives.
+7=(2) TLsDirTreeCombo28 - is a specialized ComboBox with a dropdown
+8=TreeView, that displays a hierarchical tree of  drives and directories of
+9=the File System.
+10=(3) TLsFileListView28 - is a File ListView component with a popup
+11=context menu.  In addition to its normal functions, it also encapsulates
+12=various file management tasks, such as Copy, Cut, Paste, Delete,
+13=Rename, Open, View or SendTo operation on files.  It also provides
+14=statistics on disks and directories.
+15=Executable  Demos are included,  Please refer to LsFileExplorer28.txt
+16=for detailed information.
+Note=
+Additional info=Text file ( extension txt )
+Category=Components Collection
+Platform=
+Group=Component/Code
+
+[Versions available]
+Delphi 1.0x=
+Delphi 2.0x=
+Delphi 3.0x=
+Delphi 4.0x=
+Delphi 5.0x=
+Delphi 6.0x=
+C++ Builder 1.0x=
+C++ Builder 3.0x=
+C++ Builder 4.0x=
+C++ Builder 5.0x=
+Kylix=
+
+[DSP Support]
+DSP Support=Y
+
+[Uploader_1]
+Author name=Leo D. Shih
+Contact=
+Author E-mail=ldshih@ecn.ab.ca
+Author URL=
+count=0
+Author Section=
+UpdateDSP=Y

@@ -1,0 +1,90 @@
+SELECT AA.ACCT_CD,
+       (CASE WHEN (AA.LEVL >= 4) AND (AA.IN_ACCT_YN = 'Y') THEN CC.COST_UNT ELSE '' END) AS COST_UNT,
+       '1' AS SORT,
+       0 AS SEQNO,
+       RIGHT('　　　　　', (AA.LEVL-1) * 2) + AA.ACCT_NM AS ACCT_NM,
+       AA.LEVL,
+       CASE WHEN AA.LEVL < 2 THEN AA.ACCT_CD ELSE '' END AS ACCT_CD0,
+       CASE WHEN AA.LEVL = 2 THEN AA.ACCT_CD ELSE '' END AS ACCT_CD1,
+       CASE WHEN AA.LEVL = 3 THEN AA.ACCT_CD ELSE '' END AS ACCT_CD2,
+       CASE WHEN AA.LEVL = 4 THEN AA.ACCT_CD ELSE '' END AS ACCT_CD3,
+       CASE WHEN AA.LEVL > 4 THEN AA.ACCT_CD ELSE '' END AS ACCT_CD4,
+       '' AS PRE_COMMENTS,
+       '' AS COMMENTS,
+       SUM(ISNULL(CC.PRE_ALLO_MONY,0)     ) AS PRE_ALLO_MONY,
+       SUM(ISNULL(CC.PRE_USED_MONY,0)      ) AS PRE_USED_MONY,
+       SUM(ISNULL(CC.REQ_MONY,0)   ) AS REQ_MONY,
+       SUM(ISNULL(CC.REMD_MONY,0)   ) AS REMD_MONY
+  FROM GCCACCTT AA, GCCACCTT_CON BB,(
+        SELECT
+        MM.COST_UNT,
+        MM.ACCT_CD,
+        '1' AS SORT,
+        0 AS SEQNO,
+        '' AS PRE_COMMENTS,
+        '' AS COMMENTS,
+        SUM(ROUND(MM.PRE_ALLO_MONY, 0)) AS PRE_ALLO_MONY,
+        SUM(ROUND(MM.PRE_USED_MONY, 0)) AS PRE_USED_MONY,
+        SUM(ROUND(MM.REQ_MONY, 0)) AS REQ_MONY,
+        SUM(ROUND(MM.REQ_MONY, 0) - ROUND(PRE_ALLO_MONY, 0)) AS REMD_MONY
+        FROM (
+                SELECT
+                        M.COST_UNT,
+                        M.ACCT_CD,
+                        SUM(CASE WHEN M.FIS_YR = '2005' THEN ISNULL(M.ALLO_MONY,0) ELSE 0 END) / 1000 AS PRE_ALLO_MONY,
+                        0 AS PRE_USED_MONY,
+                        SUM(CASE WHEN M.FIS_YR = '2006' THEN ISNULL(M.REQ_MONY,0) ELSE 0 END) / 1000 AS REQ_MONY
+                FROM GCBGBGTT M
+                WHERE M.FIS_YR IN ('2005','2006')
+                AND M.COST_UNT = '22BA'
+                AND M.ACCT_CD LIKE '%'
+                GROUP BY  M.COST_UNT, M.ACCT_CD
+                UNION ALL
+                SELECT
+                        E.COST_UNT,
+                        E.ACCT_CD,
+                        0 AS PRE_ALLO_MONY,
+                        SUM(CASE WHEN E.BUD_DTE LIKE '2005%' THEN ISNULL(E.USED_MONY,0) ELSE 0 END) / 1000 AS PRE_USED_MONY,
+                        0 AS REQ_MONY
+                FROM GCBGAGRT E
+                WHERE E.FIS_YR IN ('2005','2006')
+                AND E.BUD_DTE LIKE '2005%'
+                AND E.BUD_DTE <= '20050699'
+                AND E.COST_UNT = '22BA'
+                AND E.ACCT_CD LIKE '%'
+                GROUP BY  E.COST_UNT, E.ACCT_CD
+        )MM
+        GROUP BY MM.COST_UNT, MM.ACCT_CD  ) CC
+WHERE AA.ACCT_CD in (BB.ACCT0, BB.ACCT1,BB.ACCT2, BB.ACCT3,BB.ACCT4, BB.ACCT5)
+  AND AA.LEVL <= 5
+  AND AA.BUD_CD = '2'
+  AND BB.ACCT_CD = CC.ACCT_CD
+GROUP BY AA.ACCT_CD,AA.ACCT_NM,AA.LEVL
+       ,(CASE WHEN (AA.LEVL >= 4) AND (AA.IN_ACCT_YN = 'Y') THEN CC.COST_UNT ELSE '' END)
+UNION ALL
+SELECT
+        C.ACCT_CD,
+        D.COST_UNT,
+        '2' AS SORT,
+        D.SEQNO,
+        '' AS ACCT_NM,
+        9 LEVL,
+        '' AS ACCT_CD0,
+        '' AS ACCT_CD1,
+        '' AS ACCT_CD2,
+        '' AS ACCT_CD3,
+        '' AS ACCT_CD4,
+        MAX(CASE WHEN D.FIS_YR = '2005' THEN D.COMMENTS ELSE '' END) AS PRE_COMMENTS,
+        MAX(CASE WHEN D.FIS_YR = '2006' THEN D.COMMENTS ELSE '' END) AS COMMENTS,
+        SUM(CASE WHEN D.FIS_YR = '2005' THEN ROUND(ISNULL(REQ_MONY_T,0)/1000,0) ELSE 0 END) AS REQ_MONY_T,
+        0,
+        SUM(CASE WHEN D.FIS_YR = '2006' THEN ROUND(ISNULL(REQ_MONY,0)/1000,0) ELSE 0 END) AS REQ_MONY,
+        0
+FROM GCBGBGDT D, GCCACCTT C
+WHERE D.ACCT_CD = C.ACCT_CD
+AND D.ACCT_CD LIKE '%'
+AND C.BUD_CD = '2'
+AND D.FIS_YR IN ('2005','2006')
+AND D.COST_UNT = '22BA'
+GROUP BY D.COST_UNT, C.ACCT_CD, C.LEVL, D.SEQNO
+ORDER BY 1,2,3,4

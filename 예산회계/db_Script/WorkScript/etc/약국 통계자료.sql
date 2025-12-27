@@ -1,0 +1,71 @@
+-- 거래처(공급처)별
+SELECT
+--M.PUTIN_DTE,
+M.VENDOR_CD, C.MTR_NM_KOR, SUM(D.QTY) QTY, SUM(D.PUTIN_MONY) MONY
+FROM GEMDPICT M, GEMDPIDT D, GEMTCDIT C
+WHERE M.PUTIN_CLS = 'A'
+AND M.DEPT_CD = '14AA'
+AND M.YR = '2004'
+AND M.PUTIN_DTE >= '2004-09'
+AND M.PUTIN_CLS = D.PUTIN_CLS
+AND M.DEPT_CD = D.DEPT_CD
+AND M.YR = D.YR
+AND M.SEQ = D.SEQ
+AND D.ASSET_CLS = C.ASSET_CLS
+AND D.MTR_CD = C.MTR_CD
+AND D.MTR_SUBCD = C.MTR_SUBCD
+GROUP BY --M.PUTIN_DTE,
+M.VENDOR_CD, C.MTR_NM_KOR
+ORDER BY 4 DESC
+
+--제조사별
+SELECT
+M.PUTIN_DTE, D.MAKER_CD, D.MTR_CD, SUM(D.QTY) QTY, SUM(D.PUTIN_MONY) MONY
+FROM GEMDPICT M, GEMDPIDT D, GEMTCDIT C
+WHERE M.PUTIN_CLS = 'A'
+AND M.DEPT_CD = '14AA'
+AND M.YR = '2004'
+AND M.PUTIN_DTE >= '2004-09'
+AND M.PUTIN_CLS = D.PUTIN_CLS
+AND M.DEPT_CD = D.DEPT_CD
+AND M.YR = D.YR
+AND M.SEQ = D.SEQ
+AND D.ASSET_CLS = C.ASSET_CLS
+AND D.MTR_CD = C.MTR_CD
+AND D.MTR_SUBCD = C.MTR_SUBCD
+GROUP BY M.PUTIN_DTE, D.MAKER_CD, C.MTR_NM_KOR
+ORDER BY 5 DESC
+
+
+set rowcount 0
+insert into injae_temp
+select '2004' as yy, a.MTR_CD, sum(PUTIN_SUM_MONY) as mony from GEMTSTDT a join GEMTCDIT b on a.ASSET_CLS = b.ASSET_CLS and a.MTR_CD = b.MTR_CD and a.MTR_SUBCD = b.MTR_SUBCD -- where 1  =2
+where   DTE between '2004-09-01' and '2004-99-99'
+and     MGT_DEPT = '14AA'
+group by a.MTR_CD
+order by sum(PUTIN_SUM_MONY) desc
+
+insert into injae_temp
+select '2005', a.MTR_CD, sum(PUTIN_SUM_MONY) from GEMTSTDT a join GEMTCDIT b on a.ASSET_CLS = b.ASSET_CLS and a.MTR_CD = b.MTR_CD and a.MTR_SUBCD = b.MTR_SUBCD --where 1  =2
+where   DTE between '2005-01-01' and '2005-99-99'
+and     MGT_DEPT = '14AA'
+group by a.MTR_CD
+order by sum(PUTIN_SUM_MONY) desc
+
+select *  from injae_temp where yy = '2005'
+
+select * from sysobjects where name like 'GEMT%DT'
+
+
+select yy, DTE, MTR_NM_KOR, PUTIN_SUM_QTY, PUTIN_SUM_MONY, VENDOR_NM  from injae_temp a join GEMTSTDT b on a.MTR_CD = b.MTR_CD join GEMTCDIT c on a.MTR_CD = c.MTR_CD JOIN GEVNDIFT d on c.VENDOR_CD = d.VENDOR_CD
+where   DTE between '2005-01-01' and '2005-99-99'
+and PUTIN_SUM_QTY <> 0
+
+
+
+select MAKER_NM, sum(PUTIN_SUM_MONY) from GEMTSTDT a join GEMTCDIT b on a.ASSET_CLS = b.ASSET_CLS and a.MTR_CD = b.MTR_CD and a.MTR_SUBCD = b.MTR_SUBCD JOIN GEMANCOT c on b.MAKER_CD = c.MAKER_CD
+where MGT_DEPT = '14AA'
+group by MAKER_NM
+order by sum(PUTIN_SUM_MONY) desc
+
+

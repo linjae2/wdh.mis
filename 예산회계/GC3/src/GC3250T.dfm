@@ -1,0 +1,370 @@
+object GC3250S: TGC3250S
+  Left = 310
+  Top = 195
+  BorderStyle = bsNone
+  Caption = 'GC3250S '#48277#51064#49464#50984' '#48320#44221#45236#50669#44288#47532
+  ClientHeight = 270
+  ClientWidth = 493
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = #44404#47548#52404
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = False
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 12
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 493
+    Height = 270
+    Align = alClient
+    BevelOuter = bvNone
+    BorderWidth = 8
+    TabOrder = 0
+    object Bevel1: TBevel
+      Left = 8
+      Top = 27
+      Width = 176
+      Height = 190
+      Align = alLeft
+    end
+    object Label3: TLabel
+      Left = 26
+      Top = 52
+      Width = 36
+      Height = 12
+      Caption = #51201#50857#51068
+    end
+    object Label1: TLabel
+      Left = 14
+      Top = 81
+      Width = 48
+      Height = 12
+      Caption = #48277#51064#49464#50984
+    end
+    object Label2: TLabel
+      Left = 8
+      Top = 8
+      Width = 477
+      Height = 19
+      Align = alTop
+      Alignment = taCenter
+      AutoSize = False
+      Caption = #48277#51064#49464#50984' '#48320#44221#45236#50669
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Label4: TLabel
+      Left = 14
+      Top = 127
+      Width = 48
+      Height = 12
+      Caption = #48277#51064#49464#50984
+    end
+    object Label5: TLabel
+      Left = 14
+      Top = 95
+      Width = 48
+      Height = 12
+      Caption = '('#48320#44221#54980')'
+    end
+    object Label6: TLabel
+      Left = 14
+      Top = 141
+      Width = 48
+      Height = 12
+      Caption = '('#48320#44221#51204')'
+    end
+    object Label10: TLabel
+      Left = 121
+      Top = 132
+      Width = 6
+      Height = 12
+      Caption = '%'
+    end
+    object Label12: TLabel
+      Left = 120
+      Top = 88
+      Width = 6
+      Height = 12
+      Caption = '%'
+    end
+    object dtp_updtdte: TDateTimePicker
+      Left = 76
+      Top = 49
+      Width = 97
+      Height = 20
+      Date = 36440.581380555560000000
+      Time = 36440.581380555560000000
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 0
+      OnChange = dtp_updtdteChange
+    end
+    object dbed_aft_cotax: TDBEdit
+      Left = 76
+      Top = 83
+      Width = 41
+      Height = 20
+      DataField = 'AFT_COTAX'
+      DataSource = DS1
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      MaxLength = 5
+      TabOrder = 1
+    end
+    object DBGrid1: TDBGrid
+      Left = 184
+      Top = 27
+      Width = 301
+      Height = 190
+      Align = alClient
+      Color = 15198183
+      DataSource = DS1
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      Options = [dgTitles, dgIndicator, dgColLines, dgRowLines, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+      ReadOnly = True
+      TabOrder = 2
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -12
+      TitleFont.Name = #44404#47548#52404
+      TitleFont.Style = []
+      Columns = <
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'UPDT_DTE'
+          Title.Alignment = taCenter
+          Title.Caption = #48320#44221#51068
+          Width = 92
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'BEF_COTAX'
+          Title.Alignment = taCenter
+          Title.Caption = #48320#44221#51204
+          Width = 83
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'AFT_COTAX'
+          Title.Alignment = taCenter
+          Title.Caption = #48320#44221#54980
+          Width = 85
+          Visible = True
+        end>
+    end
+    object DBEdit2: TDBEdit
+      Left = 76
+      Top = 127
+      Width = 41
+      Height = 20
+      TabStop = False
+      Color = 15198183
+      DataField = 'BEF_COTAX'
+      DataSource = DS1
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ReadOnly = True
+      TabOrder = 3
+    end
+    object Panel2: TPanel
+      Left = 8
+      Top = 217
+      Width = 477
+      Height = 45
+      Align = alBottom
+      BevelOuter = bvNone
+      TabOrder = 4
+      object bbt_New: TBitBtn
+        Left = 80
+        Top = 9
+        Width = 100
+        Height = 35
+        Cursor = crHandPoint
+        Hint = #49888#44508#46321#47197#51012' '#54633#45768#45796'.'
+        Caption = #52628#44032'(&N)'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        OnClick = bbt_NewClick
+        Glyph.Data = {
+          76010000424D7601000000000000760000002800000020000000100000000100
+          04000000000000010000120B0000120B00001000000000000000000000000000
+          800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00330000000000
+          033333777777777773333330777777703333333773F333773333333330888033
+          33333FFFF7FFF7FFFFFF0000000000000003777777777777777F0FFFFFFFFFF9
+          FF037F3333333337337F0F78888888887F037F33FFFFFFFFF37F0F7000000000
+          8F037F3777777777F37F0F70AAAAAAA08F037F37F3333337F37F0F70ADDDDDA0
+          8F037F37F3333337F37F0F70A99A99A08F037F37F3333337F37F0F70A99A99A0
+          8F037F37F3333337F37F0F70AAAAAAA08F037F37FFFFFFF7F37F0F7000000000
+          8F037F3777777777337F0F77777777777F037F3333333333337F0FFFFFFFFFFF
+          FF037FFFFFFFFFFFFF7F00000000000000037777777777777773}
+        NumGlyphs = 2
+      end
+      object bbt_save: TBitBtn
+        Left = 179
+        Top = 9
+        Width = 100
+        Height = 35
+        Cursor = crHandPoint
+        Hint = #49888#44508'/'#49688#51221#54620' '#45236#50669#51012' '#51200#51109#54633#45768#45796'.'
+        Caption = #51200#51109'(&S)'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+        OnClick = bbt_saveClick
+        Glyph.Data = {
+          76010000424D7601000000000000760000002800000020000000100000000100
+          04000000000000010000120B0000120B00001000000000000000000000000000
+          800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+          333333FFFFFFFFFFFFF33000077777770033377777777777773F000007888888
+          00037F3337F3FF37F37F00000780088800037F3337F77F37F37F000007800888
+          00037F3337F77FF7F37F00000788888800037F3337777777337F000000000000
+          00037F3FFFFFFFFFFF7F00000000000000037F77777777777F7F000FFFFFFFFF
+          00037F7F333333337F7F000FFFFFFFFF00037F7F333333337F7F000FFFFFFFFF
+          00037F7F333333337F7F000FFFFFFFFF00037F7F333333337F7F000FFFFFFFFF
+          00037F7F333333337F7F000FFFFFFFFF07037F7F33333333777F000FFFFFFFFF
+          0003737FFFFFFFFF7F7330099999999900333777777777777733}
+        NumGlyphs = 2
+      end
+      object bbt_Delete: TBitBtn
+        Left = 278
+        Top = 9
+        Width = 100
+        Height = 35
+        Cursor = crHandPoint
+        Hint = #51312#54924#46108' '#45236#50669#51012' '#49325#51228#54633#45768#45796'.'
+        Caption = #49325#51228'(&D)'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 1
+        OnClick = bbt_DeleteClick
+        Glyph.Data = {
+          76010000424D7601000000000000760000002800000020000000100000000100
+          04000000000000010000130B0000130B00001000000000000000000000000000
+          800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+          3333333333333333FF3333333333333003333333333333377F33333333333307
+          733333FFF333337773333C003333307733333777FF333777FFFFC0CC03330770
+          000077777FF377777777C033C03077FFFFF077FF77F777FFFFF7CC00000F7777
+          777077777777777777773CCCCC00000000003777777777777777333330030FFF
+          FFF03333F77F7F3FF3F7333C0C030F00F0F03337777F7F77373733C03C030FFF
+          FFF03377F77F7F3F333733C03C030F0FFFF03377F7737F733FF733C000330FFF
+          0000337777F37F3F7777333CCC330F0F0FF0333777337F737F37333333330FFF
+          0F03333333337FFF7F7333333333000000333333333377777733}
+        NumGlyphs = 2
+      end
+      object bbt_exit: TBitBtn
+        Left = 377
+        Top = 9
+        Width = 100
+        Height = 35
+        Cursor = crHandPoint
+        Caption = #51333#47308'(&X)'
+        TabOrder = 3
+        OnClick = bbt_exitClick
+        Glyph.Data = {
+          6E040000424D6E04000000000000360000002800000013000000120000000100
+          18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+          BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+          BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+          BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+          FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+          FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+          BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+          FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+          FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+          FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+          BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+          BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+          0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+          000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+          BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+          FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+          FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+          7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+          0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+          000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+          BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+          FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+          7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+          BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+          7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+          0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+          7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+          BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+          7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+          00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+          BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+          BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+      end
+    end
+  end
+  object DS1: TDataSource
+    DataSet = CDSet1
+    OnDataChange = DS1DataChange
+    Left = 248
+    Top = 136
+  end
+  object CDSet1: TADOQuery
+    Connection = GCCmnDMS.ADOConnection1
+    CursorType = ctStatic
+    LockType = ltBatchOptimistic
+    AfterOpen = CDSet1AfterOpen
+    AfterEdit = CDSet1AfterEdit
+    BeforePost = CDSet1BeforePost
+    AfterDelete = CDSet1AfterDelete
+    OnNewRecord = CDSet1NewRecord
+    Parameters = <>
+    SQL.Strings = (
+      'SELECT UPDT_DTE,'#9
+      ' '#9'   UPDTPS,'#9
+      ' '#9'   ISNULL(BEF_COTAX,0)  BEF_COTAX,'#9
+      ' '#9'   ISNULL(AFT_COTAX,0)  AFT_COTAX,'
+      '               '#39' '#39' FLAG'#9
+      '  FROM GCCTXCHT    '
+      ' ORDER BY UPDT_DTE    ')
+    Left = 216
+    Top = 136
+    object CDSet1UPDT_DTE: TStringField
+      FieldName = 'UPDT_DTE'
+      EditMask = '9999-99-99;0;_'
+      Size = 10
+    end
+    object CDSet1UPDTPS: TStringField
+      FieldName = 'UPDTPS'
+      Size = 5
+    end
+    object CDSet1BEF_COTAX: TBCDField
+      FieldName = 'BEF_COTAX'
+      Precision = 4
+      Size = 2
+    end
+    object CDSet1AFT_COTAX: TBCDField
+      FieldName = 'AFT_COTAX'
+      Precision = 4
+      Size = 2
+    end
+    object CDSet1FLAG: TStringField
+      FieldName = 'FLAG'
+      Size = 1
+    end
+  end
+end

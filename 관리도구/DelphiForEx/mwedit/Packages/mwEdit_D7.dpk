@@ -1,0 +1,133 @@
+package mwEdit_D7;
+
+{$R *.res}
+{$R '..\wmSybaseSyn.dcr'}
+{$R '..\cbHPSyn.dcr'}
+{$R '..\CIHC11Syn.dcr'}
+{$R '..\cwCACSyn.dcr'}
+{$R '..\DBmwEdit.dcr'}
+{$R '..\DcjCppSyn.dcr'}
+{$R '..\DcjJavaSyn.dcr'}
+{$R '..\DcjPerlSyn.dcr'}
+{$R '..\dmBatSyn.dcr'}
+{$R '..\dmDfmSyn.dcr'}
+{$R '..\dmMLSyn.dcr'}
+{$R '..\hkAWKSyn.dcr'}
+{$R '..\hkHTMLSyn.dcr'}
+{$R '..\izIniSyn.dcr'}
+{$R '..\jsKixSyn.dcr'}
+{$R '..\lbVBSSyn.dcr'}
+{$R '..\mkGalaxySyn.dcr'}
+{$R '..\mwBaanSyn.dcr'}
+{$R '..\mwCacheSyn.dcr'}
+{$R '..\mwCompletionProposal.dcr'}
+{$R '..\mwCSSSyn.dcr'}
+{$R '..\mwCustomEdit.dcr'}
+{$R '..\mwDmlSyn.dcr'}
+{$R '..\mwFortranSyn.dcr'}
+{$R '..\mwFoxproSyn.dcr'}
+{$R '..\mwGeneralSyn.dcr'}
+{$R '..\mwHighlighterManager.dcr'}
+{$R '..\mwHtmlExport.dcr'}
+{$R '..\mwJScriptSyn.dcr'}
+{$R '..\mwPasSyn.dcr'}
+{$R '..\mwRtfExport.dcr'}
+{$R '..\nhAsmSyn.dcr'}
+{$R '..\odPySyn.dcr'}
+{$R '..\odPythonBehaviour.dcr'}
+{$R '..\psVisualBasicSyn.dcr'}
+{$R '..\siTclTksyn.dcr'}
+{$R '..\wbADSP21xxSyn.dcr'}
+{$R '..\wmMultiSyn.dcr'}
+{$R '..\wmPHPSyn.dcr'}
+{$R '..\wmSQLSyn.dcr'}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST ON}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'mwEdit component suite'}
+{$DESIGNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  vcl,
+  vcldb,
+  vclx,
+  designide,
+  rtl,
+  dbrtl,
+  bdertl;
+
+contains
+  wmSybaseSyn in '..\wmSybaseSyn.pas',
+  cbHPSyn in '..\cbHPSyn.pas',
+  cbUtils in '..\cbUtils.pas',
+  CIHC11Syn in '..\CIHC11Syn.pas',
+  cwCACSyn in '..\cwCACSyn.pas',
+  DBmwEdit in '..\DBmwEdit.pas',
+  DcjCppSyn in '..\DcjCppSyn.pas',
+  DcjJavaSyn in '..\DcjJavaSyn.pas',
+  DcjPerlSyn in '..\DcjPerlSyn.pas',
+  dmBatSyn in '..\dmBatSyn.pas',
+  dmDfmSyn in '..\dmDfmSyn.pas',
+  dmMLSyn in '..\dmMLSyn.pas',
+  hkAWKSyn in '..\hkAWKSyn.pas',
+  hkHTMLSyn in '..\hkHTMLSyn.pas',
+  izIniSyn in '..\izIniSyn.pas',
+  jsKixSyn in '..\jsKixSyn.pas',
+  lbVBSSyn in '..\lbVBSSyn.pas',
+  mkGalaxySyn in '..\mkGalaxySyn.pas',
+  mwBaanSyn in '..\mwBaanSyn.pas',
+  mwCacheSyn in '..\mwCacheSyn.pas',
+  mwCompletionProposal in '..\mwCompletionProposal.pas',
+  mwCSSSyn in '..\mwCSSSyn.pas',
+  mwCustomEdit in '..\mwCustomEdit.pas',
+  mwDmlSyn in '..\mwDmlSyn.pas',
+  mwEditSearch in '..\mwEditSearch.pas',
+  mwEditStrings in '..\mwEditStrings.pas',
+  mwExport in '..\mwExport.pas',
+  mwFortranSyn in '..\mwFortranSyn.pas',
+  mwFoxproSyn in '..\mwFoxproSyn.pas',
+  mwGeneralSyn in '..\mwGeneralSyn.pas',
+  mwHighlighter in '..\mwHighlighter.pas',
+  mwHighlighterManager in '..\mwHighlighterManager.pas',
+  mwHtmlExport in '..\mwHtmlExport.pas',
+  mwJScriptSyn in '..\mwJScriptSyn.pas',
+  mwKeyCmdEditor in '..\mwKeyCmdEditor.pas' {mwKeystrokeEditorForm},
+  mwKeyCmds in '..\mwKeyCmds.pas',
+  mwKeyCmdsEditor in '..\mwKeyCmdsEditor.pas' {mwKeystrokesEditorForm},
+  mwLocalStr in '..\mwLocalStr.pas',
+  mwPasSyn in '..\mwPasSyn.pas',
+  mwRtfExport in '..\mwRtfExport.pas',
+  mwSupportClasses in '..\mwSupportClasses.pas',
+  mwSupportProcs in '..\mwSupportProcs.pas',
+  nhAsmSyn in '..\nhAsmSyn.pas',
+  odPySyn in '..\odPySyn.pas',
+  odPythonBehaviour in '..\odPythonBehaviour.pas',
+  psVisualBasicSyn in '..\psVisualBasicSyn.pas',
+  RegExpr in '..\RegExpr.pas',
+  siTCLTKSyn in '..\siTclTksyn.pas',
+  uTextDrawer in '..\uTextDrawer.pas',
+  wbADSP21xxSyn in '..\wbADSP21xxSyn.pas',
+  wmMultiSyn in '..\wmMultiSyn.pas',
+  wmPHPSyn in '..\wmPHPSyn.pas',
+  wmSQLSyn in '..\wmSQLSyn.pas';
+
+end.

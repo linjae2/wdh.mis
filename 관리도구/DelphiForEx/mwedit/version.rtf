@@ -1,0 +1,674 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1033\deflangfe1031{\fonttbl{\f0\fswiss\fprq2\fcharset0 Arial;}{\f1\froman\fprq2\fcharset2 Symbol;}{\f2\fnil\fcharset2 Symbol;}}
+{\colortbl ;\red0\green0\blue0;}
+\viewkind4\uc1\pard\nowidctlpar\lang2057\b\f0\fs22 Version history\par
+\b0\fs16\par
+\b\fs20 Contributors\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0\fs16 Albert Research, Alexander Reiter, Andy Jeffries, ArentJan Banck, Brad Stowers, Carlos Wijders, Cyrille de Brebisson, David Muir, Dragan Grbic, Eden Kirin, Eric S. Berry, Ewart Nijburg, Greg Chapman, Heedong Lim, Hideo Koiso, Igor P. Zenkov, Igor Shitikov, James Jacobson, Jan Jacobs, Jeff Corbets, Jeff D. Smith, John T. Truchon, Kees van Spelde, Lucifer, Luiz C. Vaz de Brito, Martijn Tonies, Martijn van der Kooij, Martin Waldenburg, Max Horv\'e1th, Michael Hieke, Milan Nikolic, Nick Hoddinott, Nils Springob, Nur Ismail, Odilon Nelson, Olivier Deckmyn, Pavel Krehula, Peter Adam, Peter Wolters, Petr Vones, Primoz Gabrijelcic, riceball, Robert Persson, Sebastian J. Gross, Stefan Hoffmeister, Stefan van As, Ted Berg, Theodoros Bebekis, Thomas Kurz, Tohru Hanai, Tony de Buys, Vladimir Kuznetsov, Willo van der Merwe, Winfried Schoettler, Wolfgang Zak, Wynand Breytenbach, xueyu\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\tx360\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\fs20 List of important changes since 0.90\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0\fs16 New directory structure\b\par
+{\pntext\f2\'B7\tab}New demos\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 pas2html, adv_demo.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 New highlighters\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Visual Basic, ADSP21xx assembler, PHP, Sybase SQL, General multi, Cache object scripts, Cascading Stylesheets, Javascript, KIX, Baan, Fortran, Foxpro. 68HC11 assembler\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\b All highlighters\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Support for exporters added to all highlighters.\par
+{\pntext\f2\'B7\tab}Highlighters support \rdblquote default attributes\rdblquote  (comment, keyword, whitespace - all only where applicable) now.  \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b New components\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b0 TmwHighlighterManager simplifies work with highlighter components.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwCustomEdit\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Properties\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 New gutter property AutoSize. If set, gutter adjusts itself to accommodate widest line number.\par
+{\pntext\f2\'B7\tab}New gutter property Visible.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Behaviour\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080 Block indent and unindent commands added.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Support for standard Delphi action handling added.\par
+{\pntext\f2\'B7\tab}OnGutterClick event added.\par
+{\pntext\f2\'B7\tab}Added editor command to find matching bracket.\par
+\pard\nowidctlpar\par
+\b\fs20 0.92a 2000-02-08\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0\fs16 CIHC11Syn updated (version 0.51)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx720\b Erik B. Berry \b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Added typecast to char in KeyHash function to fix run-time range check error.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 odPythonBehaviour updated (version 0.14)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx720\b Stefan van As\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Added Enabled property.\par
+{\pntext\f2\'B7\tab}Uses the TProcessCommandEvent now instead of TKeyPressEvent to trap the ecLineBreak command and not the #13 that is entered in the editor. Component was brokan after a bugfix to TmwCustomEdit in version 0.91.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwHighlighter updated (version 0.74)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx720\b Stefan van As\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Changed the default text and background color of TmwHighLightAttributes from clWindow and clWindowText to clNone. Changing the background color of the space token attribute will affect now all other tokens that have no special background color.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx720\b Erik B. Berry \b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Method GetLanguageName implemented since BCB does not support abstract class functions.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwKeyCmdsEditor updated (version 0.92a)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx720\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Added push button to clear the keystroke list.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwLocalStr updated (version 0.92a)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx720\b Erik B. Berry\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Fixed broken default filter for KIX highlighter.\par
+{\pntext\f2\'B7\tab}Changed entry for vertical scrolling hint.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwCustomEdit updated (version 0.92a)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1080 Fixed bug where mwEdit background was set to clNone when Highlighter.WhitespaceAttribute.Background was set to clNone. \par
+\pard\nowidctlpar\par
+\b\fs20 0.92: 2000-01-29\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0\fs16 mwHighlighterManager new (version 0.1)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Design-only component, designed to simplify work with highlighter components.  When placed on the form, mwHighlighterManager scans the form for highlighter components (descendants of TmwHighlighter). Next it presents the user with small form containing checkboxed list and some buttons. User can select (by checking/unchecking list items) highlighter that should be placed onto the form. After user clicks OK, mwHighlighterManager synchronises highlighter components on the form with required state.\par
+{\pntext\f2\'B7\tab}Doesn\rquote t work in Delphi 2.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 Delphi demo updated (version 0.48)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Implemented handler for new OnGutterClick event.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added new highlighters.\par
+{\pntext\f2\'B7\tab}Added checkboxes for new gutter properties Visible and UseFontStyle.\par
+{\pntext\f2\'B7\tab}Added code to export selected block or everything to a file. Uses the new TmwCustomEdit methods and shows most of the features. Changed code for exporting to clipboard.\par
+{\pntext\f2\'B7\tab}Added code to the OnStatusChange event handler to select the token attribute at the caret when the caret position has changed.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 CIHC11Syn added (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Nils Springob\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 New syntax highlighter for Motorola 68HC11 assembler.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwBaanSyn added (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b riceball\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 New syntax highlighter for Baan 4GL files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwFoxproSyn added (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b riceball\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 New syntax highlighter for Foxpro files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwFortranSyn added (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b riceball\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 New syntax highlighter for Fortran files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 jsKixSyn added (version 0.01)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Jeff D. Smith\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 New syntax highlighter for Kix script files. \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwJScript added (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Tony De Buys\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 New syntax highlighter for Javascript files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwCSSSyn added (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Tony De Buys\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 New syntax highlighter for Cascading Stylesheets. Added also a DCR and MSG file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwCacheSyn added (version 0.50)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Pavel Krehula\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 New syntax highlighter for Cache object script files. Added also a DCR and sample file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 All highlighters (where applicable)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Corrected highlighter capabilities that were not properly updated.\par
+{\pntext\f2\'B7\tab}Added registration of the highlighters to the initialization section.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Changed constructors to add newly created token attribute objects immediately to attribute list.\par
+{\pntext\f2\'B7\tab}Added overridden GetDefaultAttribute method.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b riceball\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added exporter support or added line to process tkNull tokens to ExportNext method.\par
+{\pntext\f2\'B7\tab}Removed published exporters and fExporter fields in descendent classes.\par
+{\pntext\f2\'B7\tab}ExportNext calls Next now.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwHighlighter updated (version 0.73)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Changed the methods GetLanguageName and GetCapability to be class methods (so the information can be read without creating an instance of the highlighter).\par
+{\pntext\f2\'B7\tab}Added code for highlighter registration.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added virtual abstract method GetDefaultAttribute, and the published properties CommentAttribute, KeywordAttribute and WhitespaceAttribute as the token kinds that most of the highlighters support.  Highlighter.WhitespaceAttribute is used now instead of Self.Color for painting the background in TmwCustomEdit.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwSynGen updated (version 0.76)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b riceball\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added line to process tkNull tokens to created ExportNext method.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added an empty file header to the newly created file.\par
+{\pntext\f2\'B7\tab}Updated the created code to include all changes to the highlighters in this version.\par
+{\pntext\f2\'B7\tab}Recreated sample1.pas, sample2.pas and sample3.pas  in the Get Started subdirectory with the new version of mwSynGen.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwRTFExport updated (version 1.04)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Overridden GetSharedExporter method to create and return an instance of TmwRTFExport.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 riceball\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Included mwEdit.inc file.\par
+{\pntext\f2\'B7\tab}Added support for background color and MBCS.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwHTMLExport updated (version 1.08)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Overridden GetSharedExporter method to create and return an instance of TmwHTMLExport.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 riceball\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Included mwEdit.inc file and fixed bug with MBCS support.\par
+{\pntext\f2\'B7\tab}Added support for background color and font backcolor.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Removed dependency on \i IsForClipboard\i0  (see mwExport changelog).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwExport updated (version 1.06)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Changed RunExport to only call RunExportBlock.\b\par
+\b0{\pntext\f2\'B7\tab}Moved (identical) code for the CopyToClipboard and CopyToClipboardFormat methods from the HTML and RTF exporter classes into the base class. Thanks to \b ArentJan Banck\b0  for fixing some bugs with this.\b\par
+\b0{\pntext\f2\'B7\tab}Added code to register and unregister exporter classes and to enumerate these classes.\b\par
+\b0{\pntext\f2\'B7\tab}Added class method GetSharedExporter to create and return an app-wide instance of the exporter class.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 riceball\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Made the fLastAttr field protected.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Removed \i IsForClipboard\i0  because a) it was unnecessary, b) was used only in mwHTMLExport, and c) had a misleading name.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwCompletionProposal updated (version 0.52)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Peter Wolters\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 TCompletionProposalForm uses clWindow and clHighlight as colors now.\par
+{\pntext\f2\'B7\tab}Added code to handle Ctrl+Home and Ctrl+End in TCompletionProposalForm.KeyDown.\par
+{\pntext\f2\'B7\tab}Fixed bug in TCompletionProposalForm.KeyPress.\par
+{\pntext\f2\'B7\tab}Changed TCompletionProposalForm.SetCurrentString to select the first string that starts with the current string.\par
+{\pntext\f2\'B7\tab}Added check against ReadOnly to TmwCompletionProposal.EditorKeyDown and TmwAutoComplete.KeyDown.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwEditReg.dcr updated\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added component icons for new highlighters.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwEditReg updated (version 0.22)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added registration of new highlighter classes.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 DBmwEdit updated (version 0.36)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Peter Wolters\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 GetReadOnly and SetReadOnly are now protected and overridden.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwKeyCmds updated (version 0.92)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Alexander Reiter\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added new ecMatchBracket command, initially mapped to Ctrl+Shift+B.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwLocalStr updated (version 0.92)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added language name and filter strings for new highlighter classes.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwSupportClasses updated (version 0.92)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added properties Visible and UseFontStyle to the TmwGutter class.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwCustomEdit updated (version 0.92)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 IsPointInSelection modified to ignore points in gutter (before that change, you could click in the gutter left of the current selection and drag it around in the editor - stupid behaviour)\par
+{\pntext\f2\'B7\tab}Text selection can now be started and ended in the gutter area - like in the Delphi IDE.\par
+{\pntext\f2\'B7\tab}Added public functions PixelsToRowColumn, RowColumnToPixels. Rewrote ComputeCaret, CaretXPix, CaretYPix to use those functions.\par
+{\pntext\f2\'B7\tab}Added OnGutterClick event.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Fixed rare invalid list index exception in ComputeCaret (now PixelsToRowColumn).\par
+{\pntext\f2\'B7\tab}DblClick in gutter area no longer selects first word in line. MouseCapture is now released after word at cursor is selected.\par
+{\pntext\f2\'B7\tab}Added new editor options mweoNoCaret and mweoNoSelection for use of the class in an option dialog like in the Delphi IDE. ReadOnly should be set to True, and the Keystrokes property should be cleared.\par
+{\pntext\f2\'B7\tab}Added method GetHighlighterAttriAtRowCol to return highlighter information about the token at a given rol / column position. Can be used in such an option dialog or for tooltip watch evaluation.\par
+{\pntext\f2\'B7\tab}Modified PaintTextLines method to use WhitespaceAttribute.Background (with Highlighter assigned) instead of Self.Color for painting the background of the editor.\par
+{\pntext\f2\'B7\tab}Removed the method SaveStreamToClipboardFormat since it was never used and was not accessing any fields of the class anyway (if it\rquote s needed it should be a normal procedure then).\par
+{\pntext\f2\'B7\tab}Removed SaveToFile method since it called only Lines.SaveToFile.\par
+{\pntext\f2\'B7\tab}Fixed bug that the font style was not used when Gutter.ShowLineNumbers was True and no highlighter assigned.\par
+{\pntext\f2\'B7\tab}Fixed bug in ExportToFile (invalid line indices), added parameter to optionally export only selected block. \par
+{\pntext\f2\'B7\tab}Changed exporter support.  The unit does not reference the mwHTMLExport and mwRTFExport units now, instead registered exporter classes are read from the mwExport unit.  See D4Demo app for sample code.\b\par
+\b0{\pntext\f2\'B7\tab}Added destructor to TMarkList class to free marks.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Ewart Nijburg\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Moved units from interface to implementation section: Clipbrd, ShellAPI. ExtCtrls unit altogether removed.\par
+{\pntext\f2\'B7\tab}Fixed marks for ecDeleteLine editor command.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Alexander Reiter\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added method FindMatchingBracket to position caret on matching bracket (works forward, backward on \rdblquote ()\{\}[]\rdblquote ).  The raCheckBrackets component has been removed from the Contribs directory.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Peter Wolters\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added protected virtual GetReadOnly and SetReadOnly methods to correctly implement ReadOnly for the DB-aware editor control.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\tx360\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\b\fs20 0.91b: 2000-01-07\b0\fs16\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwExport updated (version 1.05)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added missing #0 to the end of data that is copied to the clipboard.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwHTMLExport udpated (version 1.07)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b ArentJan Banck\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Removed extra line from the beginning of generated HTML code.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwCustomEdit updated (version 0.91b)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Fixed broken fix implemented in 0.91a. :-(\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\tx360\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\b\fs20 0.91a: 2000-01-07\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0\fs16 mwCustomEdit updated (version 0.91a)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Fixed nasty memory overrun in PaintGutter.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\b\fs20\par
+{\pntext\f2\'B7\tab}0.91: 2000-01-06\lang1024\b0\fs16\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\lang2057 General\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Directory structure modified. All demo apps and data files are now kept in subdirectories under the new Demos directory.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 adv_demo new\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Willo van der Merwe\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Advanced editor demo with multiple files in tabcontrol, editor and highlighter option dialog and Delphi 4+ action handling.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 wmMultiSyn new (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\lang1031\b Willo van der Merwe\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\lang2057\'bbMeta\'ab syntax highlighter. Points to another highlighter that is used to highlight the text in mwEdit, but regular expressions can be defined to switch to other highlighters and back. This way embedded source that should be highlighted with different rules (for instance script code in a HTML document) can use different highlighter.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 wmPHPSyn new (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\lang1031\b Willo van der Merwe\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\lang2057 New syntax highlighter for PHP files. Added also a sample source file and a DCR and MSG file.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 wmSybaseSyn new (version 0.5)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\lang1031\b Willo van der Merwe\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\lang2057 New syntax highlighter for Sybase SQL files. Added also a DCR and MSG file.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 dcjCppSyn updated (version 0.79)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Changed DirectiveProc to correctly handle embedded comments and continuation of the directive with a backslash char at the end of the line. Minor other changes.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 mwHTMLExport updated (version 1.06)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Corrected </code></pre> order.\par
+{\pntext\f2\'B7\tab}Added property CreateHTMLFragment; if set to True, exporter will only generate HTML fragment, without document-related tags like <html>, <head>, <title>.\par
+{\pntext\f2\'B7\tab}Changed <basefont> to <font> as it was screwing other HTML code when generated HTML was pasted into another document.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 pas2html demo new (version 1.0)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Console app that reads Pascal source text from clipboard and puts it back formatted as HTML. Shows a clever and non-obvious use of TmwCustomEdit, TmwPasSyn and TmwHTMLExport.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0 Delphi demo updated (version 0.47)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added checkbox and code for drag and drop editing editor option.\par
+{\pntext\f2\'B7\tab}Added new highlighters: Visual Basic, ADSP21xx, PHP, Sybase SQL and General multi.\par
+{\pntext\f2\'B7\tab}Added statusbar panels to show caret position, Modified property and InsertMode property. Added OnStatusChange event handler to update text of panels. Changed all references to Statusbar.SimpleText to Panels[3].\par
+{\pntext\f2\'B7\tab}Added checkbox and code to highlight (blue background, white font color) the line where the caret is in.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Kees van Spelde\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added checkbox and code for gutter autosize property.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwHighlighter updated (version 0.72)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Moved TmwHighLightAttributes.Create from published to public section.\par
+{\pntext\f2\'B7\tab}Added property default values for Background (clWindow), Foreground (clWindowText) and Style ([]).\par
+{\pntext\f2\'B7\tab}Changed Assign method to call OnChange event when one of the colors or the font style is changed.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwSupportClasses updated (version 0.91)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Kees van Spelde\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added AutoSize property to the TmwGutter class to dynamically increase the number of digits for the line numbers.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwSupportProcs updated (version 0.91)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Moved GetEOL function from mwCustomEdit into this unit (which removed three identical local functions).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwLocalStr updated (version 0.91)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added strings for TpsVisualBasicSyn, TwbADSP21xxSyn, TwmPHPSyn, TwmSybSQLSyn and TwmMultiSyn highlighters.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwEditReg.dcr updated\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added component icons for TpsVisualBasicSyn, TwbADSP21xxSyn, TwmPHPSyn, TwmSybSQLSyn and TwmMultiSyn highlighters.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwEditReg updated (version 0.21)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added registration of TpsVisualBasicSyn, TwbADSP21xxSyn, TwmPHPSyn, TwmSybSQLSyn and TwmMultiSyn highlighter classes.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 wbADSP21xxSyn new (version 1.0)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Wynand Breytenbach\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 New syntax highlighter for ADSP21xx assembler. Added also a sample source file and a DCR file.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 psVisualBasicSyn new (version 1.01)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Max Horv\'e1th\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 New syntax highlighter for Visual Basic. Added also a sample source file and a DCR file.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwKeyCmds updated (version 0.91)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Wynand Breytenbach\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added ecTab editor command (to prevent Ctrl+I from being recognized as Tab key).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added ecShiftTab editor command (CommandProcessor does nothing yet).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwCustomEdit updated (version 0.91)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Wynand Breytenbach\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Removed tab handling from ecChar handler, added ecTab to the case statement.\b\par
+\b0{\pntext\f2\'B7\tab}Added new change reasons mwcrIndent and mwcrUnindent.\b\par
+\b0{\pntext\f2\'B7\tab}Added new methods DoBlockIndent and DoBlockUnindent.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Michael Hieke\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Removed fProcChar field, added new state flag fIgnoreNextChar (fProcChar did not work in every case). Now remapping of char keys to commands works as expected (the KeyPress method ignores them).\par
+{\pntext\f2\'B7\tab}Changed RecalcCharExtent method to base the maximum font width and height on the max values of [fsBold] AND [fsItalic] fonts. Now line height for Courier New 10pt is like in Delphi IDE (italic font is 1 pixel higher than normal font). \par
+{\pntext\f2\'B7\tab}Renamed all message handler parameters Message to Msg to not get them highlighted as keywords.\par
+{\pntext\f2\'B7\tab}Wrapped ListScanRanges in SetHighlighter method in Lines.BeginUpdate / Lines.EndUpdate calls to speed it up.\par
+{\pntext\f2\'B7\tab}New flags for OnStatusChange event: mwscModified, mwscSelection and mwscAll. mwscAll can be used to update all panes in a statusline when another TmwCustomEdit got the focus. Added the necessary SetModified method.\par
+{\pntext\f2\'B7\tab}Fixed several bugs with MaxLeftChar and horizontal scrolling. Enlarging the control will now decrement LeftChar when necessary.\par
+{\pntext\f2\'B7\tab}Changed CommandProcessor for ecDeleteLine command to save correct undo information when editor has only one line of text, and do nothing if this line is empty.\par
+{\pntext\f2\'B7\tab}Added method SpecialLineColors that calls the OnSpecialLineColors event and can be overridden in descendent classes. Added public InvalidateLine method (can be used to fire the OnSpecialLineColors event for a line, see updated D4demo app).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Nur Ismail\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Added check to WM_GETDLGCODE handler to ignore Ctrl+Tab and Ctrl+Shift+Tab key presses.\par
+{\pntext\f2\'B7\tab}Pressing the tab key is not ignored any longer in SmartTab mode if previous lines are shorter than the current line.\par
+{\pntext\f2\'B7\tab}Lines are right-trimmed now in DoTabKey to make the functionality similar to adding single spaces.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Eden Kirin\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Set mwsfInScrollLoop state flag for vertical and horizontal scrollbar handling to fix strange bug on Windows NT 4 in a program with a lot of controls.\b\par
+\b0{\pntext\f2\'B7\tab}Changed CommandProcessor for ecEditorBottom command.\b\par
+\b0{\pntext\f2\'B7\tab}Incremented maximum tab width.\b\par
+\b0{\pntext\f2\'B7\tab}Fixed bug in DoTabKey where number of spaces to insert was wrong Added call to EnsureCursorPosVisible to scroll control when necessary.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Kees van Spelde\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added call to fGutter. AutoSizeDigitCount to LinesChanged and to GutterChanged to dynamically increase the gutter digit count when it is to small to fully show the line numbers.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b Martijn Tonies\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Integrated the component with standard edit action handling in Delphi 4+. Added overridden ExecuteAction and UpdateAction methods and the StdActns unit to the implementation uses clause.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\tx360\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\b\fs20 0.9: 1999-12-04\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\fs16 general\b0\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Michael Hieke became a code maintainer\par
+{\pntext\f2\'B7\tab}General code cleanup.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Slightly different and more readable component icons.\par
+{\pntext\f2\'B7\tab}Grammar files for SQL and VBScript highlighters.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Moved ZIP file contents (mwSynGen, demo projects) into subdirectories\par
+{\pntext\f2\'B7\tab}New file to list bugs, features under construction, features requested and so on (mwEdit State Of Development.rtf). Everybody is encouraged to send things that should go into this file.\par
+{\pntext\f2\'B7\tab}Changes to adapt to Delphi 5: new conditionals in the mwEdit.inc file, moved property editor for key mappings into the mwEditReg unit (to remove DsgnIntf from the uses clause).\par
+{\pntext\f2\'B7\tab}New subdirectory Packages for designtime packages, package files for D3, D4, D5, CB3, CB4.\par
+{\pntext\f2\'B7\tab}New subdirectory Contribs, for contents description see the text file in the directory. \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Added new subdirectory Sample source files. This should contain small source files for all highlighters that demonstrate as much as possible of the constructs the highlighter recognizes. All you highlighter authors: would you please send files that you see as good examples for testing the highlighters?\par
+{\pntext\f2\'B7\tab}Added \{$B-\} (short boolean evaluation) and \{$H+\} (long strings) to the mwEdit.inc include file.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Made sources compatible with \{$T+\} compiler setting.\par
+{\pntext\f2\'B7\tab}Changed procedures Register in all component source files to register the components in one of two palette pages (one for general components, the other for highlighters); the names of these pages are in the mwLocalStr file as constants MWS_ComponentsPage and MWS_HighlightersPage. Had to add the mwLocalStr to the implementation part of some units. To get the new palette names run Regedit, open key open key HKCU\\Software\\Borland\\Delphi\\x.0\\Palette, and delete entry "mw".\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b Delphi demo\b0  updated (version 0.46)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Added printing demo.\par
+{\pntext\f2\'B7\tab}Added gutter numbering demo.\par
+{\pntext\f2\'B7\tab}Added new highlighters.\par
+{\pntext\f2\'B7\tab}Added exporters.\par
+{\pntext\f2\'B7\tab}Exposed new properties.\par
+{\pntext\f2\'B7\tab}Added new page "Search" to show find / replace capabilities; added find and replace standard dialog components\par
+{\pntext\f2\'B7\tab}Special handling for loading DFM files (convert to text first)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Added sample OnSpecialLineColors event handler.\par
+{\pntext\f2\'B7\tab}Changed layout to fit smaller screen resolutions.\par
+{\pntext\f2\'B7\tab}Added OnDropFiles event handler to open dropped file.\par
+{\pntext\f2\'B7\tab}Added CompletionProposal/AutoComplete demo.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b CodeExDemo\b0  new (version 0.13) \b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 Simple Code Explorer - demo for OnToken highlighter events.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 CodeExplorer for C++ Builder\b0  new (version 0.1)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 A simple Pascal code explorer example for C++Builder.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b all highlighters\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 All highlighter attribute names, default filter strings, and language names were moved into mwLocalStr. Replaced with string constants (Delphi 2) / resourcestrings (Delphi 3+).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwHighlighter\b0  updated (version 0.71)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 New capability: hcExportable (highlighter supports exporting).\par
+{\pntext\f2\'B7\tab}Added standard event handler DefHighlightChange to replace HighlightChange in the highlighter classes. Added SetAttributesOnChange method to assign the OnChange event for all attributes in the list (makes SetHighlightChange obsolete in most of the highlighters).\par
+{\pntext\f2\'B7\tab}Removed DoOnToken method. Calling this in the Next method slows painting down and is of limited use, since lines are not always scanned to the EOL and without any order. Added the ScanAllLineTokens method instead. Added virtual abstract method GetTokenKind.\par
+{\pntext\f2\'B7\tab}Added NextToEol method.\par
+{\pntext\f2\'B7\tab}Moved the IntegerStyle property from the published to the public section.\par
+{\pntext\f2\'B7\tab}Removed the TmwEditorList instance from the highlighter base class, added a TmwNotifyEventChain instance instead. See mwSupportClasses for this new class. New highlighter methods HookAttrChangeEvent and UnhookAttrChangeEvent are used now to register callback methods for attribute changes. \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b dmMlSyn\b0  new (version 0.30)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Highlighter for Standard ML language, new sample file for this in samples subdirectory.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b izIniSyn\b0  new (version 0.4)\tab\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Highlighter for INI files.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwDMLSyn\b0  new (version 0.52)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 New highlighter for GEMBASE, a 4GL programming language of Renaissance CS. For more information, see the comment header of the file. A Gembase file is included in the new source subdirectory for samples.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b nhAsmSyn\b0  new (version 0.56) \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Highlighter for x86 assembler files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b dmBatSyn\b0  new (version 0.23) \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Highlighter for MS-DOS batch files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b dmDfmSyn\b0  new (version 0.22)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Highlighter for text representation of binary Delphi and BCB form files.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mkGalaxySyn\b0  new (version 0.7)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Galaxy PBEM highlighter.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b wmSQLSyn\b0  new (version 0.54)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 SQL highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b siTCLTKSyn\b0  new (version 0.82)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 TCL/TK highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b hkHTMLSyn\b0  new (version 0.23)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 HTML highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b hkAWKSyn\b0  new (version 0.12)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 AWK highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b lbVBSSyn\b0  new (version 0.11)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 VBScript highlighter.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 odPySyn\b0  new (version 1.0)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Python highlighter\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 odPythonBehaviour\b0  new (version 0.13)\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 This component implements editing rules to apply to a python source file. Python has an unusual way to mark blocks (like begin/end in pascal): it uses indentation. So the rule is: after a ":" and a line break, we have to indent once.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwGeneralSyn\b0  updated (version 0.73)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Added new property StringDelim to switch between single-quoted and double-quoted strings.\par
+{\pntext\f2\'B7\tab}Added property IdentifierChars to ease changing of IdentChars.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b cbHPSyn\b0  updated (version 0.57)\par
+\b{\pntext\f2\'B7\tab}cwCACSyn\b0  updated (version 0.25)\par
+\b{\pntext\f2\'B7\tab}DcjCppSyn\b0  updated (version 0.78)\par
+\b{\pntext\f2\'B7\tab}DcjJavaSyn\b0  updated (version 0.54)\par
+\b{\pntext\f2\'B7\tab}DcjPerlSyn\b0  updated (version 0.58)\par
+\b{\pntext\f2\'B7\tab}mwPasSyn\b0  updated (version 0.66)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Added property D4syntax and removed conditional compilation (\{$IFDEF VER120\}).\par
+{\pntext\f2\'B7\tab}Added .DPR to the list of supported file extensions.\par
+{\pntext\f2\'B7\tab}Added exporter support.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwSynGen\b0  new (version 0.75)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Grammar generator, now part of standard distribution. \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwExporter\b0  new (version 1.04)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Base class for exporters.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwHTMLExport\b0  new (version 1.05)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Component to export mwCustomEdit to HTML format with syntax highlighting.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwRTFExport\b0  new (version 1.03)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Component to export mwCustomEdit to RTF format with syntax highlighting.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b mwCompletionProposal\b0  new (version 0.51)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Two components\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068 mwCompletionProposal presents a list of possible completion texts (like Ctrl+Space in Delphi).\par
+{\pntext\f2\'B7\tab}mwAutoComplete expands text before cursor (like Ctrl+J in Delphi).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b cbUtils\b0  updated (version 0.53)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\b mwEditStrings\b0  new (version 0.503)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 String list container with additional functionality.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwSupportClasses\b0  new (version 0.90)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 New unit for helper classes to decrease the size of mwCustomEdit.pas.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwSupportProcs\b0  new (version 0.90)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Helper routines used in mwCustomEdit and highlighters.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b uTextDrawer\b0  new\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 New text painter classes, see source for details on version history and copyright / licensing issues. Used in painting methods of mwCustomEdit.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwEditSearch\b0  new (version 2.41)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Very fast search engine (up to nearly twice as fast as Boyer-Moore), based on an article in the German computer magazine c't 8/1997.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwKeyCmds\b0  updated (version 0.89)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 IMM(Input Method Manager) control.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 Exception message moved to mwLocalStr unit.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b0 Changes to support keyboard commands with 2 keys.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwKeyCmdEditor\b0  updated (version 0.88)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Changes to support keyboard commands with 2 keys.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwKeyCmdsEditor\b0  updated (version 0.88)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Moved several messages to mwLocalStr unit.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b0 Changes to support keyboard commands with 2 keys.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b mwEditPropertyReg\b0  new (version 0.88)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Moved property editors for Shortcut, Font, and Command properties into this unit for proper separation of design-time and run-time code.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwEditReg\b0  updated (version 0.20)\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 Added registration for new components.\b\par
+\b0{\pntext\f2\'B7\tab}Added new component bitmaps.\b\par
+\b0{\pntext\f2\'B7\tab}Removed property editors for proper separation of design-time and run-time code.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 mwLocalStr\b0  new (version 0.9)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 New unit to hold all strings that might be localized.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068\b DBmwEdit\b0  new (version 0.35)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 DB-aware version of the mwCustomEdit component.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwCustomEdit.res\b0  changed\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Removed the bitmaps MARK_0..MARK_9, added the bitmap MWEINTERNALIMAGES. This was done to reduce resource consumption and to reduce the probability of name clashes in program resources (linker errors).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwCustomEdit\b0  updated (version 0.9)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Properties\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080 Packed several boolean fields (state flags) into one field of the new type TmwStateFlags.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360\b0 Packed several boolean fields (property flags) into one new field of the new type TmwEditorOptions. A set property Options replaces several single properties now. Removed the SetProperty methods, and moved the functionality into the new method SetOptions.\b\par
+\b0{\pntext\f2\'B7\tab}Added new option mweoDragDropEditing to disable drag and drop editing.\b\par
+\b0{\pntext\f2\'B7\tab}Added new option mweoSmartTabs to add spaces for smart indentation (default option).\par
+{\pntext\f2\'B7\tab}Added new option mweoHalfPageScroll to control PageUp/PageDown scrolling.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068 Added new option mweoShowScrollHint to control display of scroll hint window.\par
+{\pntext\f2\'B7\tab}Added CanPaste property.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added new option to make the editor a drop target for files. New event gets a TStrings list of the names of the dropped files.\par
+{\pntext\f2\'B7\tab}New types TmwSearchOption and TmwSearchOptions\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068 New property ClipboardFormats to select the formats for export to clipboard.\par
+{\pntext\f2\'B7\tab}New class TmwGutter:\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1440\tx1428 Replaces the mwEdit properties GutterWidth, GutterColor, LeadingZeros, LineNumbers and ZeroStart with own properties Width, Color, LeadingZeros, ShowLineNumbers and ZeroStart.\par
+{\pntext\f2\'B7\tab}Adds new subproperties DigitCount, LeftOffset, RightOffset.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\fi-360\li732\tx1068\tx2268\f1\tab\'b7\tab\f0 Added public property LineHeight (read-only access to fTextHeight field).\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068\b0 Added RightEdgeColor property and supporting code.\b\par
+\b0{\pntext\f2\'B7\tab}Tab support properties: WantTabs, TabWidth.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1068 Added SelectionMode property (Delphi IDE equivalent in parens)\fs18 :\fs16\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1416\tx1068 smNormal: The "standard" Windows selection behavior (Ctrl+O+K, default)\par
+{\pntext\f2\'B7\tab}smColumn: Selection does not extend to begin/end of lines, but is truly rectangular (Ctrl+O+C). One difference between my implementation and Delphi's is that Delphi's column mode is inclusive of the cursor X position and mine isn't. It was easier to implement, and I like it better. :)\par
+{\pntext\f2\'B7\tab}smLine: Selection always includes the full line (Ctrl+O+L)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\li1056 TmwKeyStrokes.ResetDefaults will generate default key commands for these; Ctrl+Shift+N = normal, Ctrl+Shift+C = column, , Ctrl+Shift+L = line. If you have existing editors with Keystrokes properties already assigned, they won't have these added. You'll have to add them manually, or regenerate the list from the property editor. \par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Methods\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added SetSelWord method to select the word at the cursor. \par
+{\pntext\f2\'B7\tab}Added methods MoveCaretHorz, MoveCaretVert and MoveCaretAndSelection. \par
+{\pntext\f2\'B7\tab}Renamed the LastWordPos method to PrevWordPos. Rewrote NextWordPos and PrevWordPos methods.\par
+{\pntext\f2\'B7\tab}New method SearchReplace adds search and replace functionality to mwCustomEdit\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068 New improved GetSelText method.\b\par
+\b0{\pntext\f2\'B7\tab}New public methods SaveStreamToClipboardFormat, SaveToFile, ExportToFile, ExportToClipboard, CopyToClipboardEx.\par
+{\pntext\f2\'B7\tab}Made CaretXPix and CaretYPix functions public.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Added procedure RefreshAllTokens.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Events\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Added the standard Sender parameter to several event types: TProcessCommandEvent, TPlaceMarkEvent, TReplaceTextEvent.\par
+{\pntext\f2\'B7\tab}Added new event OnStatusChange that is called when component properties have changed that are typically shown in statusbars: CaretXY, TopLine, LeftChar, InsertMode, ... Added new types TmwStatusChange, TmwStatusChanges and TStatusChangeEvent.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068 New OnSpecialLineColors event to set special colors for single lines (like breakpoints or current position in the Delphi IDE).\b\par
+\b0{\pntext\f2\'B7\tab}Added OnSelectionChange event.\b\par
+\b0{\pntext\f2\'B7\tab}Added OnDropFiles event.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\b0 Added OnCommandDone event - it's simple TNotifyEvent, and it's fired before program leaves CommandProcessor.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360 Functionality\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx360 Heavily modified TmwCustomEdit.MouseDown() so that the right mouse button functions similar to other applications. Right-clicking will bring up any assigned context menu, but if there is selected text available, then cursor and selection is left alone, menu is brought up. If text is not selected, cursor is brought to where right mouse button was pressed and then the context menu is brought up. Dragging not allowed with right mouse button.\par
+\cf1{\pntext\f2\'B7\tab}The maximum char width is now computed based on the width of bold chars only if at least one token attribute uses bold font. \cf0\par
+{\pntext\f2\'B7\tab}Changed painting code to replace a token attribute foreground or background color of clNone with the default colors of the component (Color or Font.Color). This could be used to implement the "Use default colors" checkboxes as seen in the Delphi IDE.\par
+{\pntext\f2\'B7\tab}Changes to support keyboard commands with 2 keys.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080\tx1068 New painting code without double-buffering and without using windows regions for painting the selected area, see comment in source file for an explanation of the changes.\b\par
+\b0{\pntext\f2\'B7\tab}Added scroll hint window to WMVScroll to show the current TopLine.\par
+{\pntext\f2\'B7\tab}Added wheel mouse support.\par
+{\pntext\f2\'B7\tab}Fixed vertical scrolling routines to allow for correct scrolling of more than 32768 lines.\par
+{\pntext\f2\'B7\tab}MBCS (Multi Byte Character Set) Support (controlled by MWE_MBCSSUPPORT define).\par
+{\pntext\f2\'B7\tab}Cursor control & IMM (Input Method Manager) control. Not available in Delphi 2 (and probably in C++ Builder 1 - can't check).\par
+{\pntext\f2\'B7\tab}Limited tab support (tabs are converted to spaces). Properties: WantTabs, TabWidth.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1080 Printing:\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1440\tx1080 TmwPrintOptions status:\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\li1440\tx2552\tx4536\tab Plain\tab Highlighted\par
+{\pntext\f2\'B7\tab}\tab ----------------\tab ----------------\par
+{\pntext\f2\'B7\tab}SelectedOnly:\tab Working\tab Working\par
+{\pntext\f2\'B7\tab}PrintRange:\tab Working\tab Working\par
+{\pntext\f2\'B7\tab}Copies:\tab Working\tab Working\par
+{\pntext\f2\'B7\tab}WrapLongLines:\tab Not implemented (1)\tab Not implemented (1)\par
+{\pntext\f2\'B7\tab}Margins:\tab Working\tab Working\par
+{\pntext\f2\'B7\tab}Title:\tab Working\tab Working\par
+{\pntext\f2\'B7\tab}Header:\tab Basic (2)\tab Basic (2)\par
+{\pntext\f2\'B7\tab}Footer:\tab Basic (2)\tab Basic (2)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\li1440 1) Wrapping is probably going to be a nightmare, but it probably really needs to be there, too...\par
+{\pntext\f2\'B7\tab}2) First following macros are replaced then line is printed left aligned:\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\li1800\tx3402\tx4536 $title$:\tab Title property of TmwPrintOptions\par
+{\pntext\f2\'B7\tab}$pagenum$:\tab current page number\par
+{\pntext\f2\'B7\tab}$time$:\tab printing start time\par
+{\pntext\f2\'B7\tab}$date$:\tab printing start date\par
+{\pntext\f2\'B7\tab}$timedate$:\tab time + date (default locale format)\par
+{\pntext\f2\'B7\tab}$datetime$:\tab date + time (default locale format)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\par
+\b\fs20{\pntext\f2\'B7\tab}0.8: 1999-01-19\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\fs16 general\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx360\b0 Dcj*Syn grammars included in standard distribution\b\par
+\b0{\pntext\f2\'B7\tab}mwGeneralSyn grammar included in standard distribution\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360 Delphi demo\b0  updated (version 0.31)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Added interface to allow changing highlight attributes at runtime.\par
+{\pntext\f2\'B7\tab}Implemented a runtime keyword editor for mwGeneralSyn.\par
+{\pntext\f2\'B7\tab}Updated code to be more highlighter-independent. To add new highlighter to the demo, just drop it onto the main form. Everything else is done at runtime.\par
+{\pntext\f2\'B7\tab}Adapted code to use TmwCustomHighlighter.Capability.\par
+{\pntext\f2\'B7\tab}Added keyboard assignment editor.\par
+{\pntext\f2\'B7\tab}Added code to illustrate new mark manager (Bookmark page).\b\par
+\b0{\pntext\f2\'B7\tab}DefaultFilter property is now used to create OpenDialog1.Filter.\b\par
+\b0{\pntext\f2\'B7\tab}Published ExtraLineSpacing property (Display page).\b\par
+\b0{\pntext\f2\'B7\tab}Added Redo interface.\b\par
+\b0{\pntext\f2\'B7\tab}Added support for new mwGeneralSyn comment types (Asm, Bas).\par
+{\pntext\f2\'B7\tab}Updated to demonstrate new highlighter properties.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\b BCB1 demo\b0  new\par
+\b{\pntext\f2\'B7\tab}BCB3 demo\b0  new\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwHighlighter\b0  updated (version 0.64)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Added IdentChars implementation to let the editor know which characters are non "whitespace".\par
+{\pntext\f2\'B7\tab}Extended TmwCustomHighlighter with properties Name, AttrCount, and Attribute; added corresponding Get functions (all pure virtual).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Renamed LoadFromRegistry to LoadFromBorlandRegistry.\par
+{\pntext\f2\'B7\tab}Added Capability property.\par
+{\pntext\f2\'B7\tab}Added code to save/load TmwCustomHighlighter to/from registry.\par
+{\pntext\f2\'B7\tab}Added code to save/load TmwHighLightAttributes to/from registry.\par
+{\pntext\f2\'B7\tab}Added property IntegerStyle.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\b all highlighters\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 Added IdentChars implementation to let the editor know which characters are non "whitespace".\par
+{\pntext\f2\'B7\tab}Added attribute names.\par
+{\pntext\f2\'B7\tab}Implemented GetName, GetAttribCount, GetAttribute.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwPasSyn\b0  updated (version 0.65)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Some changes that will update the Editor when any changes are made to the Highlighter. That is when any color or font style is changed and when the Highlighter is added or removed the Editor will be invalidated.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Implemented GetCapability.\par
+{\pntext\f2\'B7\tab}20% speedup.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b DcjCppSyn\b0  updated (version 0.73)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Implemented GetCapability.\b\par
+\b0{\pntext\f2\'B7\tab}Implemented Extended Token ID support.\par
+{\pntext\f2\'B7\tab}Added QuestionProc for conditional operator.\par
+{\pntext\f2\'B7\tab}Added InvalidAttri for unknown characters. Modified UseUserSettings to get the Illegal Char setting for InvalidAttri.\par
+{\pntext\f2\'B7\tab}Added default foreground color of clWindow to SpaceAttri and removed space conversion code in GetToken method.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b DcjPerlSyn\b0  new (version 0.57)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Perl highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b DcjJavaSyn\b0  new (version 0.53)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Java highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwGeneralSyn\b0  new (version 0.67)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 General highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b cbHPSyn\b0  new (version 0.53)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 HP48 assembler highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b cwCACSyn\b0  new (version 0.2)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 CA-Clipper highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwEditReg\b0  updated (version 0.16)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Added registration for DcjPerlSyn and mwGeneralSyn\par
+{\pntext\f2\'B7\tab}Added keystroke editor\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068 Moved initialisation code to mwKeyCmds to prevent "Invalid property value" error.\par
+{\pntext\f2\'B7\tab}Added registration for cbHPSyn.\par
+{\pntext\f2\'B7\tab}Added keystroke editor.\par
+{\pntext\f2\'B7\tab}Added registration for DcjJavaSyn. Added Java bitmap to DCR file.\b\par
+\b0{\pntext\f2\'B7\tab}Added registration for cwCACSyn. Added CA-Clipper bitmap to DCR file.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068 mwKeyCmds\b0  new (version 0.1)\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 Container for keyboard commands.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068 mwKeyCmdEditor\b0  new (version 0.1)\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 Design-time command editor.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068 mwKeyCmdsEditor \b0 new (version 0.1)\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx1068\b0 Design-time command editor.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx1068 mwCustomEdit\b0  updated (version 0.8)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 New mark manager.\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1068\tx1068\b0 Renamed ImageList property into BookmarkImages.\b\par
+\b0{\pntext\f2\'B7\tab}mwEdit now understands two kinds of gutter images - bookmarks and gutter marks. Bookmarks have built-in logic that prevents duplicate bookmarks (e.g. two bookmarks 0 are not allowed) and duplicate bookmarks on the same line (setting a new bookmark deletes old one) while gutter marks have no such internal logic.\b\par
+{\pntext\f2\'B7\tab}Bookmark insertion\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1428\tx1428\b0 Either application calls SetBookmark or user presses ecSetMarker0..ecSetMarker9 (and again SetBookmark is called).\par
+{\pntext\f2\'B7\tab}TMark instance (named \i mark\i0  in this example) is prepared with \i ImageIndex = bookmark number\i0 , \i BookmarkNumber = bookmark number\i0 , \i Visible = true\i0 , \i IsBookmark = true\i0 ; \i InternalImage = true\i0  if \i BookmarkImages = nil\i0 , false otherwise.\par
+{\pntext\f2\'B7\tab}If defined, OnPlaceBookmark(\b var\b0  mark) is called, which can\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1776\tx1776 Modify various fields of mark parameter to change the image index, image list, mark visibility etc;\par
+{\pntext\f2\'B7\tab}Dispose mark parameter and set it to nil; this will prevent bookmark from being set;\par
+{\pntext\f2\'B7\tab}Dispose mark parameter, create new TMark instance (or descendant!) and return it with all parameters set;\par
+{\pntext\f2\'B7\tab}Any combination of above; for example, if you want to use default bookmark images and custom gutter mark images, you can achieve it with a one-line event handler: \par
+\b{\pntext\f2\'B7\tab}if\b0  mark.IsBookmark \b then\b0  mark.InternalImage := true;\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1428\tx1428 If \i mark\i0  is not nil, bookmark is set.\par
+{\pntext\f2\'B7\tab}Note: if application wants to reuse (some of) ecSetMarker0..ecSetMarker9 commands for setting ordinary marks it should set IsBookmark property to false in OnPlaceBookmark handler (for commands that should set gutter mark and not bookmark).\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1068\tx1068\b Gutter mark insertion\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1428\tx1428\b0 Application allocates \i mark: TMark\i0  (descendant class can be used), sets all properties (IsBookmark should be set to false) and calls TMarkList.Place(mark).\par
+{\pntext\f2\'B7\tab}If defined, OnPlaceBookmark(mark) is called, it can do all the things listed above.\par
+{\pntext\f2\'B7\tab}If \i mark\i0  is not nil, gutter mark is set.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1068\tx1068\b Drawing\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1428\tx1428\b0 First, all bookmarks are painted, then ordinary marks are painted.\par
+{\pntext\f2\'B7\tab}First mark in a line is painted at a BookMarkOptions.LeftMargin offset.\par
+{\pntext\f2\'B7\tab}Possible subsequent marks are painted with a BookMarkOptions.XOffset offset.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li1428\tx720\tx1428 New methods: TMarkList.ClearLine (clear all marks on selected line), TMarkList.Place (place visual mark in gutter), TMarkList.GetMarksForLine (returns marks for selected line)\par
+{\pntext\f2\'B7\tab}Enhanced demo with the ability to put images into gutter. See Bookmarks page of demo app.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\tx12\tx709 Added ExtraLineSpacing property.\par
+{\pntext\f2\'B7\tab}Added GetBookmark and IsBookmark functions.\par
+{\pntext\f2\'B7\tab}Added ClearUndo procedure.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 Published OnMouseDown, OnMouseUp, OnMouseMove.\b\par
+\b0{\pntext\f2\'B7\tab}Implemented GetSelStart/SetSelStart and GetSelEnd/SetSelEnd.\b\par
+\b0{\pntext\f2\'B7\tab}Added Redo capability.\b\par
+\b0{\pntext\f2\'B7\tab}From-scratch property editor for Keystrokes property. \par
+{\pntext\f2\'B7\tab}Painting optimized. It's over 220% faster than before, so it shouldn't be sluggish anymore -- even on those old Pentium 100s.\par
+{\pntext\f2\'B7\tab}TmwKeystroke class will now raise an exception (EmwKeyError) if you assign a value to the ShortCut property that already exists in another item in the collection. Duplicate editor commands are allowed since you might want to have more that one key mapping for the same command (i.e. Ctrl+C and Ctrl+Ins for ecCopy). Duplicate shortcuts would only lead to confusion, though, since the first one is the only one that would ever execute. If you need to bypass this for some reason, you can use the public Key and Shift properties instead of ShortCut.\par
+{\pntext\f2\'B7\tab}Added BeginUpdate/EndUpdate.\b\par
+\b0{\pntext\f2\'B7\tab}Added Modified property.\b\par
+\b0{\pntext\f2\'B7\tab}Added code to convert #10 into #10#13 on paste.\b\par
+\b0{\pntext\f2\'B7\tab}Added mwKeyCmds unit. Moved all the editor command codes out of mwCustomEdit.pas and into this one. TmwEditorCommand type, too. This was mostly done to try to keep the mwCustomEdit.pas file from growing out of control, and making it a little bit easier to merge changes in new versions. This unit has the classes for the editor's Keystrokes property (see below).\par
+{\pntext\f2\'B7\tab}Added Keystrokes property to editor. It's a collection of linked shortcuts and editor commands. This allows the keystrokes to be defined for the different editor commands. If you really want to confuse someone, assign the <Left> key to ecRight, and <Right> to ecLeft. :)\par
+{\pntext\f2\'B7\tab}Changed ecSetMarker and ecGotoMarker to ecSetMarker0, ecSetMarker1, etc. because of the way the translation stuff ended up getting implemented. Also, I changed it such that the ecSetMarkerX commands always use the current caret pos for simplicity in the keystroke to editor command translations. I'll re-add the ability to set a marker with arbitrary positions in the next version via an ecSetMarkerAt command.\par
+{\pntext\f2\'B7\tab}Renamed TmwSelectedColor properties FG and BG into Foreground and Background.\par
+{\pntext\f2\'B7\tab}Added checks to ensure the cursor is visible on a cursor movement. I'm basing this on the way the Delphi IDE editor behaves. For example, if you position the cursor at the bottom of the screen and then use the scrollbars to move it such that the cursor is out of view, move the cursor after that will reset the editor such that the cursor is visible. This was being done in some of the handlers (VK_UP and VK_DOWN come to mind), but not all. I've changed it so that the processing is done in the write methods for CaretX and CaretY so that it will always happen without having to do the check in every cursor movement handler.\par
+{\pntext\f2\'B7\tab}Ctrl+PgUp/PgDn to move to top/bottom of window.\par
+{\pntext\f2\'B7\tab}Ctrl-Home/End looked bad. You could see the CaretY change and then the CaretX change. Fixed.\par
+{\pntext\f2\'B7\tab}Added public property CaretXY: TPoint. Changes both X and Y at once, and uses the paint locking so that you don't see the cursor jumping around like you would if you used CaretX := x and then CaretY := y.\par
+{\pntext\f2\'B7\tab}Added InsertCaret and OverwriteCaret to specify what the ins/ovr carets look like. TCaretType = ctVerticalLine, ctHorizontalLine, ctHalfBlock, ctBlock.\par
+{\pntext\f2\'B7\tab}Added ClearAll method.\par
+{\pntext\f2\'B7\tab}Some changes that will update the Editor when any changes are made to the Highlighter. That is when any color or font style is changed and when the Highlighter is added or removed, the Editor will be invalidated.\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\par
+\b\fs20{\pntext\f2\'B7\tab}0.7: 1998-12-18\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\fs16 mwPasSyn\b0  updated (version 0.6)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 hacked mwPasSyn to compile with BCB 3\par
+{\pntext\f2\'B7\tab}renamed UseDelphiSettings to UseUserSettings\par
+{\pntext\f2\'B7\tab}new procedure EnumUserSettings\par
+{\pntext\f2\'B7\tab}properties TmwHighLightAttributes.BG and VG renamed to Background and Foreground\par
+{\pntext\f2\'B7\tab}moved TmwCustomHighlighter and registry access routines into separate unit mwHighlighter\par
+{\pntext\f2\'B7\tab}included MWEDIT.INC\par
+{\pntext\f2\'B7\tab}fixed UseDelphiSettings to better handle default colours\par
+{\pntext\f2\'B7\tab}changed default foreground from clBlack to clWindowText\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\b DcjCppSyn\b0  new (version 0.61)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 C++ syntax highlighter\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\b mwEditReg\b0  new (version 0.11)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720 common registration unit\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b mwCustomEdit\b0  updated (version 0.7)\b\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 bookmarks (10 bookmarks, Ctrl+Shift+<number> sets/clears, Ctrl+<number> jumps, images hardcoded, exposed through property TmwBookMarkOpt)\par
+{\pntext\f2\'B7\tab}OnPaint event\par
+{\pntext\f2\'B7\tab}added ability to move or copy selected text by drag&drop\par
+{\pntext\f2\'B7\tab}changed drag&drop code to allow single click in the middle of selection to clear selection (fixed strayed MouseUp procession too)\par
+{\pntext\f2\'B7\tab}added overriden Notification to beter handle removal of associated highlighter\par
+{\pntext\f2\'B7\tab}added Set method for Highlighter property to beter handle removal of associated highlighter\par
+{\pntext\f2\'B7\tab}renamed values in TChangeReason\par
+{\pntext\f2\'B7\tab}added BCB 3 demo\par
+{\pntext\f2\'B7\tab}added BCB 1 demo\par
+{\pntext\f2\'B7\tab}MaxUndo property\par
+{\pntext\f2\'B7\tab}OnChange event\par
+{\pntext\f2\'B7\tab}added Undo capability (property CanUndu and procedure Undu), hardwired to the Alt+Backspace\par
+{\pntext\f2\'B7\tab}limited Font property dialog (IDE) to just fixed fonts\par
+{\pntext\f2\'B7\tab}added BorderStyle property\par
+{\pntext\f2\'B7\tab}published inherited properties ParentCtl3D, Anchors (D4), and Contstraints (D4)\par
+{\pntext\f2\'B7\tab}added HideSelection property\par
+{\pntext\f2\'B7\tab}added Ctrl-Up and Ctrl-Down keyboard commands: Scrolls editor up or down one line without moving caret position (unless the caret would not be visible) - same as Delpi IDE\par
+{\pntext\f2\'B7\tab}InsertMode published property for Inserting variable\par
+{\pntext\f2\'B7\tab}overwrite mode caret\par
+{\pntext\f2\'B7\tab}added property ScrollPastEOL to (dis)allow scrolling past EOL\par
+{\pntext\f2\'B7\tab}mirror on Dcj FTP Site and Dcj FTP Mirror Site (http://www.dcjournal.com/ftp/tidbits/mwedit.zip and ftp://ftp.safetystorage.com/pub/safetystor/journal/tidbits/mwedit.zip)\par
+{\pntext\f2\'B7\tab}mirror on Kwik-Rite Development (http://www.kwikrite.clara.net/mwEdit/mwedit.zip)\par
+{\pntext\f2\'B7\tab}created help file, generated with Time2Help (http://www.time2help.com)\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\par
+\b\fs20{\pntext\f2\'B7\tab}0.6: 1998-12-09\b0\fs18\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b\fs16 Primoz Gabrijelcic\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 became a source maintainer for mwCustomEdit and mwPasSyn\par
+{\pntext\f2\'B7\tab}renamed main .pas files to mwCustomEdit and mwPasSyn to enhance clarity\par
+{\pntext\f2\'B7\tab}created web page (http://www.eccentrica.org/gabr/mw/mwedit.htm, mirror on http://members.xoom.com/primozg/mw/mwedit.htm) and a mailing list (mwedit@listbot.com, subscription form available on mwCustomEdit web page) for mwEdit\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b Thomas Kurz\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 added ability to extend selection by pressing Shift before clicking\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b James Jacobson\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li720\b0 smoothing the caret movement\par
+{\pntext\f2\'B7\tab}new property and class to allow changing the Selected text colour\par
+{\pntext\f2\'B7\tab}fix to prevent putting name in control when loading in IDE and Text is empty\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlcont\pnf2\pnindent0{\pntxtb\'B7}}\nowidctlpar\par
+\b\fs18{\pntext\f2\'B7\tab}up to 0.53\par
+\pard{\pntext\f2\'B7\tab}{\*\pn\pnlvlblt\pnf2\pnindent360{\pntxtb\'B7}}\nowidctlpar\fi-360\li360\tx360\b0\fs16 source maintained by the author, version history unknown\par
+\pard\nowidctlpar\tx360\par
+}
+ 

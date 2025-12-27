@@ -1,0 +1,8 @@
+select * from GEMTCDIT
+WHERE MTR_CD = 'KTR'
+
+SELECT * FROM GEMDPIDT
+WHERE MTR_CD = 'KTR'
+
+
+

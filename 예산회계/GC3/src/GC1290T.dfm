@@ -1,0 +1,760 @@
+object GC1290S: TGC1290S
+  Left = 416
+  Top = 191
+  BorderStyle = bsSingle
+  Caption = 'GC1290S '#48708#50857#44228#51221' '#51077#44256#51088#47308#49373#49457
+  ClientHeight = 553
+  ClientWidth = 994
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = #44404#47548#52404
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = False
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 12
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 994
+    Height = 45
+    Align = alTop
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 7
+      Top = 15
+      Width = 48
+      Height = 12
+      Caption = #51077#44256#51068#51088
+    end
+    object Label3: TLabel
+      Left = 153
+      Top = 15
+      Width = 18
+      Height = 12
+      Caption = ' - '
+    end
+    object Label2: TLabel
+      Left = 285
+      Top = 15
+      Width = 30
+      Height = 12
+      Caption = #48512' '#49436
+    end
+    object Label4: TLabel
+      Left = 518
+      Top = 15
+      Width = 30
+      Height = 12
+      Caption = #44228' '#51221
+    end
+    object Label9: TLabel
+      Left = 752
+      Top = 15
+      Width = 36
+      Height = 12
+      Caption = #44144#47000#52376
+    end
+    object BitBtnSel: TBitBtn
+      Left = 901
+      Top = 8
+      Width = 85
+      Height = 30
+      Hint = #51312#44148#50640' '#47582#45716' '#51088#47308#47484' '#51312#54924#54616#44256' '#50630#51004#47732' '#49888#44508#46321#47197#54624#49688' '#51080#49845#45768#45796'.'
+      Caption = #51312#54924'(&F)'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+      OnClick = BitBtnSelClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333300000000
+        0000333377777777777733330FFFFFFFFFF033337F3FFF3F3FF733330F000F0F
+        00F033337F777373773733330FFFFFFFFFF033337F3FF3FF3FF733330F00F00F
+        00F033337F773773773733330FFFFFFFFFF033337FF3333FF3F7333300FFFF00
+        F0F03333773FF377F7373330FB00F0F0FFF0333733773737F3F7330FB0BF0FB0
+        F0F0337337337337373730FBFBF0FB0FFFF037F333373373333730BFBF0FB0FF
+        FFF037F3337337333FF700FBFBFB0FFF000077F333337FF37777E0BFBFB000FF
+        0FF077FF3337773F7F37EE0BFB0BFB0F0F03777FF3733F737F73EEE0BFBF00FF
+        00337777FFFF77FF7733EEEE0000000003337777777777777333}
+      NumGlyphs = 2
+    end
+    object dtp_from: TDateTimePicker
+      Left = 66
+      Top = 12
+      Width = 87
+      Height = 20
+      Date = 36081.560772685200000000
+      Time = 36081.560772685200000000
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 1
+      OnKeyPress = EnterKeyPress
+    end
+    object dtp_to: TDateTimePicker
+      Left = 169
+      Top = 12
+      Width = 87
+      Height = 20
+      Date = 36081.560868055600000000
+      Time = 36081.560868055600000000
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      TabOrder = 2
+      OnKeyPress = EnterKeyPress
+    end
+    object ed_DEPT: TEdit
+      Left = 323
+      Top = 12
+      Width = 39
+      Height = 20
+      CharCase = ecUpperCase
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      MaxLength = 5
+      TabOrder = 3
+      OnChange = ed_DEPTChange
+      OnKeyPress = EnterKeyPress
+    end
+    object dblcombx_dept_cd: TDBLookupComboBox
+      Left = 362
+      Top = 12
+      Width = 144
+      Height = 20
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      KeyField = 'DEPT_CD'
+      ListField = 'DEPT_NM'
+      ListSource = GCCmnDMS.DSCU
+      TabOrder = 4
+      OnClick = dblcombx_dept_cdClick
+      OnKeyPress = EnterKeyPress
+    end
+    object ed_ACCTCD: TEdit
+      Left = 556
+      Top = 12
+      Width = 49
+      Height = 20
+      CharCase = ecUpperCase
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      MaxLength = 6
+      TabOrder = 5
+      OnChange = ed_ACCTCDChange
+      OnKeyPress = EnterKeyPress
+    end
+    object dblcombx_acct_cd: TDBLookupComboBox
+      Left = 605
+      Top = 12
+      Width = 139
+      Height = 20
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      KeyField = 'ACCT_CD'
+      ListField = 'ACCT_NM'
+      ListSource = DSAC
+      TabOrder = 6
+      OnClick = dblcombx_acct_cdClick
+      OnKeyPress = EnterKeyPress
+    end
+    object med_Vendorcd: TMaskEdit
+      Left = 798
+      Top = 12
+      Width = 91
+      Height = 20
+      EditMask = '###-##-#####;0;'
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      MaxLength = 12
+      TabOrder = 7
+      OnKeyPress = EnterKeyPress
+    end
+    object bbtnDateSelector: TBitBtn
+      Left = 257
+      Top = 11
+      Width = 20
+      Height = 20
+      Hint = 'getSearchDateRange(DTPR1, DTPR2);'
+      Caption = #9679#9679#9679
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = 4227327
+      Font.Height = -4
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 8
+      OnClick = bbtnDateSelectorClick
+    end
+  end
+  object Panel2: TPanel
+    Left = 0
+    Top = 505
+    Width = 994
+    Height = 48
+    Align = alBottom
+    TabOrder = 1
+    object BitBtnNew: TBitBtn
+      Left = 644
+      Top = 6
+      Width = 85
+      Height = 36
+      Hint = #49888#44508' '#51088#47308#47484' '#52628#44032#54633#45768#45796'.'
+      Caption = #52628#44032'(&I)'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+      OnClick = BitBtnNewClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000130B0000130B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        33333333FF33333333FF333993333333300033377F3333333777333993333333
+        300033F77FFF3333377739999993333333333777777F3333333F399999933333
+        33003777777333333377333993333333330033377F3333333377333993333333
+        3333333773333333333F333333333333330033333333F33333773333333C3333
+        330033333337FF3333773333333CC333333333FFFFF77FFF3FF33CCCCCCCCCC3
+        993337777777777F77F33CCCCCCCCCC3993337777777777377333333333CC333
+        333333333337733333FF3333333C333330003333333733333777333333333333
+        3000333333333333377733333333333333333333333333333333}
+      NumGlyphs = 2
+    end
+    object BitBtnDel: TBitBtn
+      Left = 730
+      Top = 6
+      Width = 85
+      Height = 36
+      Hint = #49440#53469#54620' '#51088#47308#47484' '#49325#51228#54633#45768#45796'.'
+      Caption = #49325#51228'(&D)'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+      OnClick = BitBtnDelClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000130B0000130B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        3333333333333333FF3333333333333003333333333333377F33333333333307
+        733333FFF333337773333C003333307733333777FF333777FFFFC0CC03330770
+        000077777FF377777777C033C03077FFFFF077FF77F777FFFFF7CC00000F7777
+        777077777777777777773CCCCC00000000003777777777777777333330030FFF
+        FFF03333F77F7F3FF3F7333C0C030F00F0F03337777F7F77373733C03C030FFF
+        FFF03377F77F7F3F333733C03C030F0FFFF03377F7737F733FF733C000330FFF
+        0000337777F37F3F7777333CCC330F0F0FF0333777337F737F37333333330FFF
+        0F03333333337FFF7F7333333333000000333333333377777733}
+      NumGlyphs = 2
+    end
+    object BitBtnSav: TBitBtn
+      Left = 816
+      Top = 6
+      Width = 85
+      Height = 36
+      Hint = #51077#47141','#49688#51221#54620' '#45236#50857#51012' '#51200#51109#54633#45768#45796'.'
+      Caption = #51200#51109'(&S)'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+      OnClick = BitBtnSavClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        333333FFFFFFFFFFFFF33000077777770033377777777777773F000007888888
+        00037F3337F3FF37F37F00000780088800037F3337F77F37F37F000007800888
+        00037F3337F77FF7F37F00000788888800037F3337777777337F000000000000
+        00037F3FFFFFFFFFFF7F00000000000000037F77777777777F7F000FFFFFFFFF
+        00037F7F333333337F7F000FFFFFFFFF00037F7F333333337F7F000FFFFFFFFF
+        00037F7F333333337F7F000FFFFFFFFF00037F7F333333337F7F000FFFFFFFFF
+        00037F7F333333337F7F000FFFFFFFFF07037F7F33333333777F000FFFFFFFFF
+        0003737FFFFFFFFF7F7330099999999900333777777777777733}
+      NumGlyphs = 2
+    end
+    object BitBtnEnd: TBitBtn
+      Left = 902
+      Top = 6
+      Width = 85
+      Height = 36
+      Hint = #54868#47732#51012' '#51333#47308#54633#45768#45796'.'
+      Caption = #51333#47308'(&X)'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+      OnClick = BitBtnEndClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+    end
+    object bbtn_BudDataLoad: TBitBtn
+      Left = 6
+      Top = 6
+      Width = 158
+      Height = 36
+      Hint = #49888#44508' '#51088#47308#47484' '#52628#44032#54633#45768#45796'.'
+      Caption = #50696#49328#54633#51032#51088#47308' '#51312#54924
+      Enabled = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 4
+      OnClick = bbtn_BudDataLoadClick
+      NumGlyphs = 2
+    end
+  end
+  object Panel3: TPanel
+    Left = 0
+    Top = 45
+    Width = 994
+    Height = 460
+    Align = alClient
+    TabOrder = 2
+    object DBGrid1: TDBGrid
+      Left = 1
+      Top = 1
+      Width = 992
+      Height = 458
+      Align = alClient
+      DataSource = DS1
+      ImeMode = imSHanguel
+      ImeName = #54620#44397#50612' '#51077#47141' '#49884#49828#53596' (IME 2000)'
+      Options = [dgEditing, dgAlwaysShowEditor, dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
+      TabOrder = 0
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -12
+      TitleFont.Name = #44404#47548#52404
+      TitleFont.Style = []
+      OnColExit = DBGrid1ColExit
+      OnEditButtonClick = DBGrid1EditButtonClick
+      OnKeyPress = EnterKeyPress
+      Columns = <
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'FIS_DTE'
+          Title.Alignment = taCenter
+          Title.Caption = #51077#44256#51068#51088
+          Width = 78
+          Visible = True
+        end
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'ACCT_CD'
+          Title.Alignment = taCenter
+          Title.Caption = #44228#51221
+          Width = 51
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'LuACCT_CD'
+          Title.Alignment = taCenter
+          Width = 153
+          Visible = True
+        end
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'COST_UNT'
+          Title.Alignment = taCenter
+          Title.Caption = #48512#49436
+          Width = 41
+          Visible = True
+        end
+        item
+          Color = clWhite
+          Expanded = False
+          FieldName = 'LuCOST_UNT'
+          Title.Alignment = taCenter
+          Title.Caption = #48512#49436#47749
+          Width = 112
+          Visible = True
+        end
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'VENDOR_CD'
+          Title.Alignment = taCenter
+          Title.Caption = #49324#50629#51088#48264#54840
+          Width = 96
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'LuVENDOR_CD'
+          Title.Alignment = taCenter
+          Title.Caption = #44144#47000#52376#47749
+          Width = 159
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'MONY'
+          Title.Alignment = taCenter
+          Title.Caption = #51077#44256#44552#50529
+          Width = 103
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'DELAY_DAYS'
+          Title.Alignment = taCenter
+          Title.Caption = #51648#52404#51068#49688
+          Width = 58
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'DELAY_MONY'
+          Title.Alignment = taCenter
+          Title.Caption = #51648#52404#49345#44552
+          Width = 77
+          Visible = True
+        end
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'ORDER_DTE'
+          Title.Alignment = taCenter
+          Title.Caption = #45225#54408#51648#49884#51068
+          Width = 79
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'TEXT'
+          Title.Alignment = taCenter
+          Title.Caption = #54408#47749
+          Width = 246
+          Visible = True
+        end
+        item
+          Color = 14671839
+          Expanded = False
+          FieldName = 'BUD_KEY'
+          ReadOnly = True
+          Title.Alignment = taCenter
+          Width = 178
+          Visible = True
+        end
+        item
+          Alignment = taCenter
+          ButtonStyle = cbsEllipsis
+          Expanded = False
+          FieldName = 'EZTRAN'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 33023
+          Font.Height = -12
+          Font.Name = #44404#47548#52404
+          Font.Style = [fsBold]
+          Title.Alignment = taCenter
+          Width = 37
+          Visible = True
+        end>
+    end
+  end
+  object CDSet1: TADOQuery
+    Connection = GCCmnDMS.ADOConnection1
+    CursorType = ctStatic
+    LockType = ltBatchOptimistic
+    AfterOpen = CDSet1AfterOpen
+    AfterEdit = CDSet1AfterEdit
+    BeforePost = CDSet1BeforePost
+    AfterScroll = CDSet1AfterScroll
+    OnNewRecord = CDSet1NewRecord
+    Parameters = <>
+    SQL.Strings = (
+      'select '#9'SUBSTRING(a.PUTIN_NO, 1, 1)  PUTIN_CLS, '
+      '        SUBSTRING(a.PUTIN_NO, 2, 5)  DEPT_CD,'
+      '        SUBSTRING(a.PUTIN_NO, 7, 4)  YR,'
+      '        SUBSTRING(a.PUTIN_NO,11, 5)  SEQ,'
+      '        a.PUTIN_NO'#9'                 PUTIN_NO,'
+      #9'    a.COMP_YN'#9'                 COMP_YN,'
+      #9#9'a.FIS_DTE'#9'                 FIS_DTE,'
+      #9#9'a.REGDTE'#9'                 REGDTE,'
+      ' '#9#9'a.SLP_CD'#9'                 SLP_CD,'
+      #9#9'a.SEQNO'#9#9'                 SEQNO,'#9
+      ' '#9#9'a.ROWNO'#9#9'                 ROWNO,'
+      ' '#9#9'a.COST_UNT'#9'                 COST_UNT,'
+      ' '#9#9'a.ACCT_CD'#9'                 ACCT_CD,'
+      ' '#9#9'a.VENDOR_CD'#9'                 VENDOR_CD,'
+      ' '#9#9'a.ID'#9#9'                 ID,'
+      ' '#9#9'ISNULL(a.MONY,0)'#9#9'     MONY,'#9
+      '        ISNULL(a.DELAY_DAYS,0)       DELAY_DAYS,'
+      ' '#9#9'ISNULL(a.DELAY_MONY,0)'#9'     DELAY_MONY,'
+      ' '#9#9'a.TEXT'#9#9'                 TEXT,'
+      '        a.ORDER_DTE'#9'                 ORDER_DTE,'
+      ' '#9#9'a.RPLC_YN'#9'                 RPLC_YN,'
+      ' '#9#9'a.HOSPI                      HOSPI,'
+      ' '#9#9'b.VENDOR_NM'#9'                 VENDOR_NM,'
+      ' '#9#9'a.GCBGAGRT_NO                 BUD_KEY,'
+      
+        '                        '#39'N'#39'                                 EZTR' +
+        'AN,'
+      ' '#9#9#39#39#9#9'                     FLAG'
+      '   from GCSLNPYT a, '
+      ' '#9'   ( select a.VENDOR_CD, '
+      ' '#9'            a.VENDOR_NM, '
+      ' '#9'            a.BIZSNO, '
+      ' '#9'            Str_replace(b.CODNAME,'#39#51008#54665#39','#39#39')+'#39' '#39'+a.ACCNO ACCNO, '
+      ' '#9'            a.PRESI, '
+      ' '#9'            a.PHONE1'
+      
+        '           from GEVNDIFT a, (SELECT CCD, CODNAME FROM CCCODEST W' +
+        'HERE CODEGUBN = '#39'107'#39') b'
+      '          where ISNULL(a.VALID, '#39'Y'#39') <> '#39'N'#39
+      '            and  a.BNK_CD *= b.CCD            '
+      '       ) b'
+      '  where SUBSTRING(a.PUTIN_NO,2,5) LIKE rtrim('#39#39') + '#39'%'#39
+      '    and a.OG_DTE IS NULL'
+      '    and'#9'a.FIS_DTE between '#39'0'#39' AND '#39'9'#39
+      '    and a.ACCT_CD like '#39'%'#39' + rtrim('#39#39')'
+      '    and a.MONY <> 0'
+      '    and a.RPLC_YN = '#39'N'#39
+      '    and a.COMP_YN = '#39'M'#39
+      '    and a.VENDOR_CD *= b.BIZSNO'
+      '  order by a.FIS_DTE, a.PUTIN_NO, a.ACCT_CD')
+    Left = 15
+    Top = 177
+    object CDSet1LuACCT_CD: TStringField
+      DisplayLabel = #44228#51221#47749
+      DisplayWidth = 18
+      FieldKind = fkLookup
+      FieldName = 'LuACCT_CD'
+      LookupDataSet = CDSetAC
+      LookupKeyFields = 'ACCT_CD'
+      LookupResultField = 'ACCT_NM'
+      KeyFields = 'ACCT_CD'
+      LookupCache = True
+      Visible = False
+      Lookup = True
+    end
+    object CDSet1LuVENDOR_CD: TStringField
+      DisplayLabel = #49324#50629#51088#47749
+      FieldKind = fkLookup
+      FieldName = 'LuVENDOR_CD'
+      LookupDataSet = GCCmnDMS.CDSetVC
+      LookupKeyFields = 'BIZSNO'
+      LookupResultField = 'VENDOR_NM'
+      KeyFields = 'VENDOR_CD'
+      LookupCache = True
+      Lookup = True
+    end
+    object CDSet1LuHOSPI: TStringField
+      FieldKind = fkLookup
+      FieldName = 'LuHOSPI'
+      LookupDataSet = GCCmnDMS.CDSet07
+      LookupKeyFields = 'CCD'
+      LookupResultField = 'CODNAME'
+      KeyFields = 'HOSPI'
+      LookupCache = True
+      ReadOnly = True
+      Lookup = True
+    end
+    object CDSet1PUTIN_CLS: TStringField
+      FieldName = 'PUTIN_CLS'
+      Size = 1
+    end
+    object CDSet1DEPT_CD: TStringField
+      FieldName = 'DEPT_CD'
+      Size = 5
+    end
+    object CDSet1YR: TStringField
+      FieldName = 'YR'
+      Size = 4
+    end
+    object CDSet1SEQ: TStringField
+      FieldName = 'SEQ'
+      Size = 5
+    end
+    object CDSet1PUTIN_NO: TStringField
+      FieldName = 'PUTIN_NO'
+      Size = 15
+    end
+    object CDSet1COMP_YN: TStringField
+      FieldName = 'COMP_YN'
+      Size = 1
+    end
+    object CDSet1FIS_DTE: TStringField
+      FieldName = 'FIS_DTE'
+      EditMask = '9999-99-99;0'
+      Size = 8
+    end
+    object CDSet1REGDTE: TStringField
+      FieldName = 'REGDTE'
+      Size = 10
+    end
+    object CDSet1SLP_CD: TStringField
+      FieldName = 'SLP_CD'
+      Size = 2
+    end
+    object CDSet1SEQNO: TStringField
+      FieldName = 'SEQNO'
+      Size = 3
+    end
+    object CDSet1ROWNO: TIntegerField
+      FieldName = 'ROWNO'
+    end
+    object CDSet1COST_UNT: TStringField
+      FieldName = 'COST_UNT'
+      Size = 5
+    end
+    object CDSet1ACCT_CD: TStringField
+      FieldName = 'ACCT_CD'
+      OnChange = CDSet1ACCT_CDChange
+      Size = 9
+    end
+    object CDSet1VENDOR_CD: TStringField
+      FieldName = 'VENDOR_CD'
+      EditMask = '999-99-99999;0;'
+      Size = 10
+    end
+    object CDSet1ID: TStringField
+      FieldName = 'ID'
+      Size = 10
+    end
+    object CDSet1MONY: TBCDField
+      FieldName = 'MONY'
+      DisplayFormat = '\##,##0'
+      EditFormat = '0'
+      Precision = 16
+      Size = 2
+    end
+    object CDSet1DELAY_DAYS: TIntegerField
+      FieldName = 'DELAY_DAYS'
+      DisplayFormat = '##,##0'
+    end
+    object CDSet1DELAY_MONY: TBCDField
+      FieldName = 'DELAY_MONY'
+      DisplayFormat = '\##,##0'
+      EditFormat = '0'
+      Precision = 16
+      Size = 2
+    end
+    object CDSet1TEXT: TStringField
+      FieldName = 'TEXT'
+      Size = 70
+    end
+    object CDSet1ORDER_DTE: TStringField
+      FieldName = 'ORDER_DTE'
+      EditMask = '9999-99-99;0'
+      Size = 8
+    end
+    object CDSet1RPLC_YN: TStringField
+      FieldName = 'RPLC_YN'
+      Size = 1
+    end
+    object CDSet1HOSPI: TStringField
+      FieldName = 'HOSPI'
+      Size = 1
+    end
+    object CDSet1VENDOR_NM: TStringField
+      FieldName = 'VENDOR_NM'
+      Size = 40
+    end
+    object CDSet1FLAG: TStringField
+      FieldName = 'FLAG'
+      Size = 1
+    end
+    object CDSet1LuCOST_UNT: TStringField
+      FieldKind = fkLookup
+      FieldName = 'LuCOST_UNT'
+      LookupDataSet = CDSetCU
+      LookupKeyFields = 'DEPT_CD'
+      LookupResultField = 'DEPT_NM'
+      KeyFields = 'COST_UNT'
+      LookupCache = True
+      Size = 50
+      Lookup = True
+    end
+    object CDSet1BUD_KEY: TStringField
+      DisplayLabel = #50696#49328' '#54633#51032#51088#47308' '#48264#54840
+      FieldName = 'BUD_KEY'
+      Size = 60
+    end
+    object CDSet1EZTRAN: TStringField
+      DisplayLabel = 'EZ'
+      FieldName = 'EZTRAN'
+      Size = 1
+    end
+  end
+  object DS1: TDataSource
+    DataSet = CDSet1
+    Left = 57
+    Top = 178
+  end
+  object CDSetAC: TADOQuery
+    Connection = GCCmnDMS.ADOConnection1
+    Parameters = <>
+    SQL.Strings = (
+      'SELECT * '
+      '  FROM GCCACCTT'
+      'WHERE IN_ACCT_YN = '#39'Y'#39' '
+      '  AND BUD_CD LIKE '#39'2%'#39
+      'ORDER BY ACCT_BLN, ACCT_CD, LEVL, IN_ACCT_YN')
+    Left = 16
+    Top = 261
+  end
+  object CDSetCU: TADOQuery
+    Connection = GCCmnDMS.ADOConnection1
+    Parameters = <
+      item
+        Name = 'ACCT_CD'
+        DataType = ftString
+        Size = -1
+        Value = ''
+      end>
+    SQL.Strings = (
+      'select DISTINCT a.MGT_DEPT_CD DEPT_CD, b.DEPT_NM DEPT_NM'
+      '  from GEMGTACT a, CCDEPART b'
+      ' where a.ASSET_CLS = '#39'4'#39
+      '   And a.MGT_DEPT_CD = b.DEPT_CD'
+      '   and a.ACCT_CD LIKE  rtrim(:ACCT_CD)  +  '#39'%'#39
+      'ORDER BY b.DEPT_NM')
+    Left = 16
+    Top = 320
+  end
+  object DSAC: TDataSource
+    DataSet = CDSetAC
+    Left = 59
+    Top = 263
+  end
+end

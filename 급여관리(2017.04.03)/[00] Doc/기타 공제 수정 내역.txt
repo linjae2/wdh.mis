@@ -1,0 +1,46 @@
+
+
+select ID, PY_DT, EMP_INS, isNull(WFARE_ALW, 0), D_MONY_SUM, isNull(WFARE_ALW, 0) as WFARE_ALW, isNull(D_MONY_SUM, 0) -(
+   (IsNull(PY_GATAX_C, 0) + IsNull(BNS_GATAX_C, 0))   -- 소득세
++  (IsNUll(PY_RES_TAX, 0) + IsNull(BNS_RES_TAX, 0))   -- 주민세
++   IsNull(SPARE_2, 0)                                -- 건강보험
++   IsNull(SPARE_1, 0)                                -- 장기요양보험
++   IsNull(NPEN_MONY, 0)                              -- 국민연금
++   IsNull(EMP_INS, 0)                                -- 고용보험
++   IsNull(OTH_D_MN1, 0) + isNull(WFARE_ALW, 0)                              -- 기타공제
++   IsNull(RETCOM_ALW, 0) + isNull(RETCOM_D_MN, 0)    -- 연말정산
+) as suma, RETCOM_ALW, RETCOM_D_MN,   (IsNull(PY_GATAX_C, 0) + IsNull(BNS_GATAX_C, 0))   -- 소득세
++  (IsNUll(PY_RES_TAX, 0) + IsNull(BNS_RES_TAX, 0))   -- 주민세
++   IsNull(SPARE_2, 0)                                -- 건강보험
++   IsNull(SPARE_1, 0)                                -- 장기요양보험
++   IsNull(NPEN_MONY, 0)                              -- 국민연금
++   IsNull(EMP_INS, 0)                                -- 고용보험
++   IsNull(OTH_D_MN1, 0) + isNull(WFARE_ALW, 0)                              -- 기타공제
++   IsNull(RETCOM_ALW, 0) + isNull(RETCOM_D_MN, 0)
+, *
+FROM GBMOSALT
+-- update GBMOSALT set D_MONY_SUM = (IsNull(PY_GATAX_C, 0) + IsNull(BNS_GATAX_C, 0)) +  (IsNUll(PY_RES_TAX, 0) + IsNull(BNS_RES_TAX, 0)) + IsNull(SPARE_2, 0) + IsNull(SPARE_1, 0) + IsNull(NPEN_MONY, 0) + IsNull(EMP_INS, 0) +   IsNull(OTH_D_MN1, 0) + isNull(WFARE_ALW, 0) +   IsNull(RETCOM_ALW, 0) + isNull(RETCOM_D_MN, 0) +   IsNull(TEACH_MN, 0)
+-- update GBMOSALT set EMP_INS = isNull(D_MONY_SUM, 0) - ((IsNull(PY_GATAX_C, 0) + IsNull(BNS_GATAX_C, 0)) +  (IsNUll(PY_RES_TAX, 0) + IsNull(BNS_RES_TAX, 0)) + IsNull(SPARE_2, 0) + IsNull(SPARE_1, 0) + IsNull(NPEN_MONY, 0) + IsNull(EMP_INS, 0) +   IsNull(OTH_D_MN1, 0) + isNull(WFARE_ALW, 0) +   IsNull(RETCOM_ALW, 0) + isNull(RETCOM_D_MN, 0) +   IsNull(TEACH_MN, 0)) + EMP_INS 
+where isNull(D_MONY_SUM, 0) <> 
+   (IsNull(PY_GATAX_C, 0) + IsNull(BNS_GATAX_C, 0))   -- 소득세
++  (IsNUll(PY_RES_TAX, 0) + IsNull(BNS_RES_TAX, 0))   -- 주민세
++   IsNull(SPARE_2, 0)                                -- 건강보험
++   IsNull(SPARE_1, 0)                                -- 장기요양보험
++   IsNull(NPEN_MONY, 0)                              -- 국민연금
++   IsNull(EMP_INS, 0)                                -- 고용보험
++   IsNull(OTH_D_MN1, 0) + isNull(WFARE_ALW, 0)       -- 기타공제
++   IsNull(RETCOM_ALW, 0) + isNull(RETCOM_D_MN, 0)    -- 연말정산
++   IsNull(TEACH_MN, 0)                               -- 교원공제
+and PY_DT >= '20110101'
+--and PY_DT like '201101%'
+--and isNull(WFARE_ALW, 0) <> 0
+and ID not in ('2005001', '2005002', '2005003', '2005004', '2005005', '2005006', '2005007', '2005008', '2005010', '2005011', '2005012', '2005013', '2005014', '2005015', '2005016', '2005017', '2005018', '2005019', '2005020', '2005022', '2005023', '2005025', '2005026', '2006032', '2006035', '2006036', '2007037', '2007038', '2007039', '2007041', '2007042', '2007045', '2007047', '2008048', '2008049', '2008050', '2008051', '2008052', '2008053', '2008054', '2008055', '2008056', '2009057', '2009060', '2009061', '2009062', '2009063', '2009065', '2009068', '2009074', '2009079', '2010085', '2011092', 'A200501', 'A200502', 'A200503', 'A200504', 'A200505', 'A200506', 'A200601', 'A200602', 'A200603', 'A200701', 'A200705', 'A200707', 'A201001')
+and ID not like 'A%'
+
+
+select ID, PY_DT, PY_CD, JOBTYPE1_CD, PY_T_SUM, D_MONY_SUM, NETINCOM, IsNull(PY_T_SUM, 0) - IsNull(D_MONY_SUM, 0) - IsNull(NETINCOM, 0), isNull(WFARE_ALW, 0), IsNull(PY_T_SUM, 0) - IsNull(D_MONY_SUM, 0), *
+FROM GBMOSALT
+-- update GBMOSALT set NETINCOM = IsNull(PY_T_SUM, 0) - IsNull(D_MONY_SUM, 0)
+where PY_DT >= '20110101'
+and IsNull(PY_T_SUM, 0) - IsNull(D_MONY_SUM, 0) - IsNull(NETINCOM, 0) <> 0
+and isNull(WFARE_ALW, 0) <> 0

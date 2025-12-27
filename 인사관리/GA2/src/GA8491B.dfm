@@ -1,0 +1,1388 @@
+object GA8491R: TGA8491R
+  Left = 166
+  Top = 20
+  Width = 819
+  Height = 664
+  VertScrollBar.Position = 486
+  Caption = 'GA8491R'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OldCreateOrder = True
+  Scaled = False
+  PixelsPerInch = 96
+  TextHeight = 13
+  object QuickRep1: TQuickRep
+    Left = -1
+    Top = -486
+    Width = 794
+    Height = 1123
+    Frame.Color = clBlack
+    Frame.DrawTop = False
+    Frame.DrawBottom = False
+    Frame.DrawLeft = False
+    Frame.DrawRight = False
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = []
+    Functions.Strings = (
+      'PAGENUMBER'
+      'COLUMNNUMBER'
+      'REPORTTITLE')
+    Functions.DATA = (
+      '0'
+      '0'
+      #39#39)
+    Options = [FirstPageHeader, LastPageFooter]
+    Page.Columns = 1
+    Page.Orientation = poPortrait
+    Page.PaperSize = A4
+    Page.Values = (
+      100.000000000000000000
+      2970.000000000000000000
+      100.000000000000000000
+      2100.000000000000000000
+      100.000000000000000000
+      100.000000000000000000
+      0.000000000000000000)
+    PrinterSettings.Copies = 1
+    PrinterSettings.OutputBin = First
+    PrinterSettings.Duplex = False
+    PrinterSettings.FirstPage = 0
+    PrinterSettings.LastPage = 0
+    PrinterSettings.ExtendedDuplex = 0
+    PrinterSettings.UseStandardprinter = False
+    PrinterSettings.UseCustomBinCode = False
+    PrinterSettings.CustomBinCode = 0
+    PrinterSettings.UseCustomPaperCode = False
+    PrinterSettings.CustomPaperCode = 0
+    PrinterSettings.PrintMetaFile = False
+    PrintIfEmpty = True
+    SnapToGrid = True
+    Units = MM
+    Zoom = 100
+    PrevFormStyle = fsNormal
+    PreviewInitialState = wsNormal
+    object Band1: TQRBand
+      Left = 38
+      Top = 38
+      Width = 718
+      Height = 1039
+      Frame.Color = clBlack
+      Frame.DrawTop = False
+      Frame.DrawBottom = False
+      Frame.DrawLeft = False
+      Frame.DrawRight = False
+      AlignToBottom = False
+      Color = clWhite
+      ForceNewColumn = False
+      ForceNewPage = False
+      Size.Values = (
+        2749.020833333333000000
+        1899.708333333333000000)
+      BandType = rbDetail
+      object Subject: TQRLabel
+        Left = 88
+        Top = 325
+        Width = 439
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          232.833333333333300000
+          859.895833333333300000
+          1161.520833333333000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 
+          'Subject                :                              Career Cer' +
+          'tificate '
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel9: TQRLabel
+        Left = 88
+        Top = 393
+        Width = 144
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          232.833333333333300000
+          1039.812500000000000000
+          381.000000000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Full Name            :'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel10: TQRLabel
+        Left = 88
+        Top = 461
+        Width = 142
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          232.833333333333300000
+          1219.729166666667000000
+          375.708333333333300000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Date of Birth       :'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel11: TQRLabel
+        Left = 297
+        Top = 886
+        Width = 251
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          785.812500000000000000
+          2344.208333333333000000
+          664.104166666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Young Hyun PARK M, D. , Ph. D'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel12: TQRLabel
+        Left = 297
+        Top = 958
+        Width = 131
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          785.812500000000000000
+          2534.708333333333000000
+          346.604166666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Director General'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel8: TQRLabel
+        Left = 104
+        Top = 74
+        Width = 264
+        Height = 15
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          39.687500000000000000
+          275.166666666666700000
+          195.791666666666700000
+          698.500000000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = '28. Yongon-Dong Chongno-Gu, Seoul 110-744, Korea.'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 8
+      end
+      object QRLabel13: TQRLabel
+        Left = 104
+        Top = 88
+        Width = 247
+        Height = 15
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          39.687500000000000000
+          275.166666666666700000
+          232.833333333333300000
+          653.520833333333300000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'Tel (822) 762-5277, 760-2715, Fax (822) 743-2838'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 8
+      end
+      object QRLabel14: TQRLabel
+        Left = 458
+        Top = 75
+        Width = 228
+        Height = 15
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          39.687500000000000000
+          1211.791666666667000000
+          198.437500000000000000
+          603.250000000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = '100--744, '#49436#50872#29305#21029#24066' '#37758#36335#21312' '#63897#24314#27934' 28'#30058#22320
+        Color = clWhite
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 8
+      end
+      object QRLabel15: TQRLabel
+        Left = 458
+        Top = 88
+        Width = 209
+        Height = 15
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          39.687500000000000000
+          1211.791666666667000000
+          232.833333333333300000
+          552.979166666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = '(02)762-5277,760-2715, Fax:(02)743-2838'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 8
+      end
+      object QRLabel3: TQRLabel
+        Left = 32
+        Top = 32
+        Width = 280
+        Height = 16
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.333333333333340000
+          84.666666666666670000
+          84.666666666666670000
+          740.833333333333400000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'SEOUL NATIONAL UNIVERSITY HOSPITAL'
+        Color = clWhite
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clSilver
+        Font.Height = -15
+        Font.Name = #54756#46300#46972#51064
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 11
+      end
+      object QRLabel4: TQRLabel
+        Left = 459
+        Top = 32
+        Width = 209
+        Height = 16
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          42.333333333333340000
+          1214.437500000000000000
+          84.666666666666670000
+          552.979166666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = #49436' '#50872' '#22823' '#23416' '#26657' '#40786' '#31185' '#30149' '#38498
+        Color = clWhite
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = #48148#53461#52404
+        Font.Style = []
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 11
+      end
+      object QRShape1: TQRShape
+        Left = 0
+        Top = 120
+        Width = 721
+        Height = 17
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          44.979166666666670000
+          0.000000000000000000
+          317.500000000000000000
+          1907.645833333333000000)
+        Shape = qrsHorLine
+        VertAdjust = 0
+      end
+      object QRLabel1: TQRLabel
+        Left = 88
+        Top = 605
+        Width = 455
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          232.833333333333300000
+          1600.729166666667000000
+          1203.854166666667000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'This is to certify that the above mentioned person worked'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel5: TQRLabel
+        Left = 80
+        Top = 680
+        Width = 342
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          211.666666666666700000
+          1799.166666666667000000
+          904.875000000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'at Seoul National University Dental Hospital'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel6: TQRLabel
+        Left = 80
+        Top = 717
+        Width = 37
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          211.666666666666700000
+          1897.062500000000000000
+          97.895833333333330000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'from'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel7: TQRLabel
+        Left = 88
+        Top = 220
+        Width = 28
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          232.833333333333300000
+          582.083333333333300000
+          74.083333333333330000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'No.'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabelDate: TQRLabel
+        Left = 376
+        Top = 220
+        Width = 104
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          994.833333333333300000
+          582.083333333333300000
+          275.166666666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'QRLabelDate'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabelNM: TQRLabel
+        Left = 376
+        Top = 393
+        Width = 93
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          994.833333333333300000
+          1039.812500000000000000
+          246.062500000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'QRLabelNM'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabelBirth: TQRLabel
+        Left = 376
+        Top = 461
+        Width = 107
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          994.833333333333300000
+          1219.729166666667000000
+          283.104166666666700000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'QRLabelBirth'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabelEJoptype: TQRLabel
+        Left = 112
+        Top = 642
+        Width = 142
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          296.333333333333300000
+          1698.625000000000000000
+          375.708333333333300000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'QRLabelEJoptype'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabel16: TQRLabel
+        Left = 80
+        Top = 642
+        Width = 24
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          211.666666666666700000
+          1698.625000000000000000
+          63.500000000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'as '
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRLabelTerm: TQRLabel
+        Left = 136
+        Top = 717
+        Width = 108
+        Height = 20
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          52.916666666666670000
+          359.833333333333300000
+          1897.062500000000000000
+          285.750000000000000000)
+        Alignment = taLeftJustify
+        AlignToBand = False
+        AutoSize = True
+        AutoStretch = False
+        Caption = 'QRLabelTerm'
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -17
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+        FontSize = 13
+      end
+      object QRImage1: TQRImage
+        Left = 16
+        Top = 56
+        Width = 65
+        Height = 65
+        Frame.Color = clBlack
+        Frame.DrawTop = False
+        Frame.DrawBottom = False
+        Frame.DrawLeft = False
+        Frame.DrawRight = False
+        Size.Values = (
+          171.979166666666700000
+          42.333333333333330000
+          148.166666666666700000
+          171.979166666666700000)
+        Picture.Data = {
+          07544269746D6170124C0000424D124C00000000000036040000280000002101
+          00003F0000000100080000000000DC470000400B0000400B0000000100000000
+          0000FFFFFF00838383008C8C8C00939393009C9C9C00A5A5A500ADADAD00B5B5
+          B500BDBDBD00C6C6C600CECECE00D6D6D600DEDEDE00E7E7E700EFEFEF00F7F7
+          F700EFEFF700C6C6CE00CECED600DEDEE700B5B5BD00A5A5AD00ADADB500BDBD
+          C600ADADBD00B5B5C600EFF7E700F7FFEF00ADB5A500E7EFDE00EFF7DE00E7EF
+          D600ADB59C00D6E7AD00DEE7C600EFF7D600E7EFCE00D6DEBD00ADB59300A5AD
+          8C00CEDE9C009CAD6B0093AD49008CAD20007B9C10006B8C0000DEE7BD00CEDE
+          9300C6D68C00BDCE8300B5C67B009CAD6300B5CE6300ADC65900A5BD5100ADC6
+          510093AD41009CB5410093AD380083A5180083A510007B9C0800739300007B9C
+          0000E7EFC600D6DEB500CED6AD00A5AD8300C6D68300BDCE7B00B5C673009CAD
+          5900A5BD4900A5BD41009CB5380093AD30009CB530008CA5280093AD28008CA5
+          200083A5080083A50000DEE7B500CEDE8300C6D67B00BDCE7300B5C66B00ADBD
+          6300BDCE6B00B5C663009CAD510093A549009CAD490093A541009CB5280093AD
+          2000839C18008CA5180093AD1800839C10008CA510007B930000E7EFBD00D6DE
+          AD00CED6A500DEE7AD00A5AD7B00C6D67300BDCE6300ADBD5900B5C65900ADBD
+          5100A5B549009CAD410093A538009CAD380093A5300093AD1000839C08008CA5
+          0800839C00008CA50000D6DEA500CED69C00D6DE9C00CED69300C6CE8C00A5AD
+          7300BDC67B00A5AD6B00ADBD4900A5B54100ADBD4100A5B538009CAD300093A5
+          28009CAD280093A520009CAD200093A51800CED68C00C6CE8300C6CE7B00BDC6
+          7300A5AD6300BDC66B0093A51000F7F7EF00FFFFF700DEDED600E7E7DE00ADAD
+          A500B5B5AD00C6C6BD00F7F7E700DEDECE00D6D6C600BDBDAD00B5B5A500F7F7
+          DE00EFEFD600DEDEC600E7E7CE00EFEFCE00ADAD9300E7E7C600D6D6B500BDBD
+          9C00E7E7BD00ADAD8C00DEDEAD00EFE7E700DED6D600B5ADAD00C6BDBD00FFF7
+          FF00BDB5BD00ADA5AD00C6BDC600BDB5C600BDB5CE0000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000000000093A5930000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000007D7877822294A559562894225E59456F93
+          0F94000000000000000000000000000F00000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000F0F0C1108080808080A0C10
+          0F0F000000000000000000000000000000000000000000000000000000000000
+          000000000F8D2E00000000000000000F527D7D1E522E00678D592E9A7B912800
+          248E21307D8C8E1E00000000000000000021912E000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000E0B090707070708070707
+          0707070707090BAB000000000000000000000000000000000000000000000000
+          000000000000000F7A2E546800000000000000497D1AA07D568D4C2E24835294
+          8252A5836F457DA0932E57400F000000000094458F5945000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000000000C0907060909070706
+          0C09070706080C9807070707090C000000000000000000000000000000000000
+          0000000000000000000000947AA0008D7A00000093242E934C912493A34CA578
+          406F520F6F2E5556448C9352854C5585597B4000000F6F24248E000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000000000D08070798160D
+          931407980B0F080607090A07070709080707140D000000000000000000000000
+          00000000000000000000000000000000A059A0934552007A557B8C45A048455E
+          24456F2E406F686930590F55832456837A2E930093836E00935524A559930000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000E09070808
+          160798140D07071609AF0B97060B0AAD07160D0807070707090E000000000000
+          0000000000000000000000000000000000000000001E55A0008EA59A457A6724
+          31A38D7E2455552E8D1E7A7AA0A0457C5645A0457D2E85494CAA24A58F242E56
+          9400000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000C08
+          06090E0E991606080F990707090D0707160A0906070A0C070798140906070C00
+          0000000000000000000000000000000000000000000000000000248F1A1E8545
+          22306F83852E4C94912E82670000000000001E448D21307A5F9A6F8D48672E4C
+          522E6E0000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000B0707060A0A0A0C070706120914141406141414141414070D0D0707060A0F
+          0B08070B000000000000000000000000000000000000000000000000000000A8
+          827B242E697D3062007B484522942E00009493930F000000A000A8598F283082
+          7B5280A01F5F7A00000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000A07070707070C0D0C0707B0B197435A5C72723A2A47439E07140807
+          0707AB0F0B0707070A0F00000000000000000000000000000000000000000000
+          0000009345557A934AA56844247D44A0000F001B1E7B67698D2E940F940F0F40
+          93308D7D458228248628A50F0000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000B07090A060706080C11191C7F2A617678785178787878763C
+          5D7F97B31408100906070706070A000000000000000000000000000000000000
+          000000000000001E458A5F558DA28D3149412440A5A82252452EA01FA03030A5
+          2266A5402467828D6224A56E2E9A2E3000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000C06090E0C0C06079818147F87517878785178785178
+          7851787878764F291917AE060706060B0B070C00000000000000000000000000
+          000000000000000000006745A00F407D6E1E6E24677A286828687C687A2E3059
+          2E527C2828682868287A672424675F1F217A678C4A4000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000000000000000F0F0F00
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000D0707070C0F0D0B06B3264F78787851787878
+          51787851787878517878787887A4190716070C0D0A07070D0000000000000000
+          000000000000000000000000007A6FA0216E312464458E7E7C7A7A7A7A7A7A7A
+          7A7A527D7A7A677A7A7A7A7A7A7A30A52E498D008364917D44A5000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000C07
+          050404060B0F0000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000F07070706070C0AB0197F5078785178
+          7878517878785178517851787851787878508119079C1306060707080F000000
+          00000000000000000000000000000000009AA521838255A03586456E93000000
+          0000000000001E67940000000000000000001EA8688228946F4C28557B930000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000F0F0F0F000F0F0F0F0000000000000000000000000000000000000E0C0C0D
+          0000000000000000000000000000000000000000000000000000000000000000
+          0F0702010101010101050E00000000000000000F0F0F0F0F0F0F0F0F0F0F0F0F
+          0F0F0E0000000000000000000000000000000000090707070707070814477878
+          785178787851787878517878787878785178785178787847B417070607070707
+          0A0000000000000000000000000000000000000000408D678D48307A2E8C7A59
+          9A0000001B7A7B9A00001E6794001AA0A0A023A01E001E67A0558D7B7A7A6700
+          528E2E0000000000000000000000000000000000000000000000000000000B05
+          06060E0000000E070506050605060506050605060506050A0000000000000000
+          000000000B0403020A0004030406000000000000000000000000000000000000
+          060101020F000000000E0705060506050605060506050605060506040F000000
+          0000000006010101010101010101030E0000000000000A040403040304030403
+          040304030403040D0000000000000000000000000000000D0707070707071419
+          3378785178785178517851785178517851785178785178785178517833190707
+          07070707070F000000000000000000000000000000000000AA561E2E2E677D85
+          93457B599A0000004878518824001E7A001A856464646464850F9A2E41821A85
+          7BA549569A1E561E000000000000000000000000000000000000000000000000
+          0000080101020D00000009010101010101010101010101010101010600000000
+          0000000000000000090101010800010101030000000000000000000000000000
+          00000000060101020F000000000D020101010101010101010101010101010101
+          0E0000000000000A010101010408050101010106000000000000060101010101
+          01010101010101010101020C0000000000000000000000000000000907070707
+          0707147F3F787878517878787878787878787851787878517878785178787878
+          768114070707070707080000000000000000000000000000000000247E1E7A35
+          52A5557D005230599A0000A8787DA56248941E6700A0645F9159568B61941E52
+          5252001E529A4A7A83557D8F0000000000000000000000000000000000000000
+          000000000000080101010D000000090101010101010101010101010101010106
+          0000000000000000000000000901010108000201010400000000000000000000
+          0000000000000000060101020F000000000D0201010101010101010101010101
+          010101010F00000000000004010101090000000B020101010D00000000000601
+          0101010101010101010101010101020C00000000000000000000000000000E06
+          160607070707272C65653E3F3E653F6551767865655178783E3F7878783F3F65
+          653F653F3F65A4140707070607160E0000000000000000000000000000000045
+          4482837D7C522894001A52591A00003051A5006F88931E7A001E77831F941A85
+          5F941E52241E0000247D8E5567308F9A00000000000000000000000000000000
+          00000000000000000000080101020D0000000A01010105090908090809080908
+          0909080C0000000000000000000000000A010101080002010103000000000000
+          000000000000000000000000060101020F000000000E05040101010104020101
+          01040401010101030F00000000000D010101040000000000080101010B000000
+          000007010101050606060606060606020101010D000000000000000000000000
+          00000D0D9C0A0607080E7E55448E456F8D59827A635552596E76786156912E49
+          76288F82676E307B91557B0C0906060B9C0D0D00000000000000000000000000
+          0000009A5630947B48446800009A52599A00000F785F4C7730001E67001E4C51
+          77A048785F1BAB52A2A00000A5834E938C942144000000000000000000000000
+          050E0000000000000000050C0000080101020D0000000A010101020404040404
+          0404040404030408000000000000000000000000090101010800020101040000
+          00000000000000000000000000000000060101020F0000000000000E01010104
+          0E050101020E0F040101050F0000000000000C0101010900000000000C010101
+          0B0000000000060101010E0000000000000000070101020C0000000000000000
+          00000000000F080D0B0D050714226CA22E241E5693418D006065246732787887
+          7A2E45783CA02455008DA0247B52539B1907060E0B0D090F0000000000000000
+          0000000000009468529A6D245985A80000AB2E599A00A0408D774A597A001E7A
+          00A044827845856162941E5224A000001E30551E5055AB7A5200000000000000
+          0000000601030F0000000000000601040E00080101020D000000090101010101
+          010101010101010101010107000000000B060606060706070401010108000101
+          010400000000000E090B0A0B0A0B0B0B0A0B0B0B040101020F0000000000000F
+          010101040F050101030E0F03010105000000000000000C010101070000000000
+          0B0101010B0000000000060101010E0000000000000000070101020D00000000
+          0000000000000000000B070C1196150707A66E67588F526F528C5593612D687C
+          573F783B7D7D483E77672E8A1A567B8C56308E25AD07060C0A0C060C00000000
+          00000000000000000000A030A06F88307A670000009A52591A9A4A648B646D4C
+          88931E7A00AA787878516E488B0F1A5224A00000004594918E77A85948000000
+          0000000000000A010101040000000000090101010400090101010D0000000A02
+          0202020202020202020202020101010700000000040101010101010101010101
+          080002010104000000000009010101010101010101010101010101020F000000
+          0000000F010101040F050101020E0F030101050F0000000000000F030101020E
+          0000000F040101010C0000000000070101010E090A0A0D00000000070101020C
+          000000000000000000000000000A070B0A0C0514A45455AA8C457A557A59449A
+          603E8D7A244A787E288D576564527A5F40917D558C7A7C7A6A07050D090B070A
+          00000000000000000000000000008E498C564A8E412E0000001A52599A1E8B4C
+          6D5185644C931E67001F764452787D6F62949F52A5A00000008F678D5655551A
+          A39400000000000000000E03010101080000000E020101010C00080101020D00
+          00000F0C0C0C0C0C0C0C0C0C0C0C0D0A01010106000000000501010101010101
+          0101010108000201010300000000000901010101010101010101010101010102
+          0F0000000000000E010101040F050101020E0F03010105000000000000000007
+          010101020A0D0B04010101040F0000000000060101010D010101060004020201
+          0101010D0000000000000000000000000F08070C090C05075A6B7E313E3C7676
+          633D2DA04F3E8D5559A01FA5617C6F3E897D3E782C76767663307B2F3307060D
+          090C07080F000000000000000000000000007B2E673055306E7A0000009F2E59
+          9A1E5F7877786E885F931E7A001E79567C78286F610FAB52241E00000040308D
+          2E7A1E8D0F000000000000000000000D010101010E0000040101010A00000801
+          01020D0000000901010101010101010101010101010101070000000004010101
+          0203020302010101080002010104000000000009010102020202020101020201
+          020202040F0000000000000F010101040E050101030E0F040101050F00000000
+          0000000E03010101010101010101020B000000000000060101010D0101010600
+          030101010101020C0000000000000000000000000D08070C090D0A134658457E
+          6E6D6E86596E83A0613E3022718D695570246D65647A594A8D4A56489153302F
+          80130A0D090D06070E000000000000000000000000000030527CAA287B1E0000
+          004545591A9A4C597B5F454849931E7A9400457851839A6E88941EA5686E9300
+          00001A8C2E562E407D00000000000000000000000A01010106000B0101010500
+          0000080101020D00000008010101010101010101010101010101010600000000
+          050101020C0E0E0E0801010108000101010400000000000E0C0C0D0E0C0D0E0D
+          0C0C0C0C0C0C0C0D000000000000000F010101040F050101020E0F0301010500
+          00000000000000000C0301010101010101020B000000000000000B0707060E01
+          01010700030101010101020D0000000000000000000000000D07070C090D0C0F
+          7B6E5552677B2E289A2E5224633E8E1F9F24672852A0823F76AA9A8F1E30A07A
+          2E688D7D319413AB0A0C07070E00000000000000000000000000407D1E6D7DA5
+          7D00000000557C599A009A94009A949393009A2E0000942E6793001EA0001E52
+          A5489A000000821A8D7A44244500000000000000000000000F050101020E0401
+          01010E000000080101010D0000000C050405040504010101010404050404050D
+          00000000040101020E0000000A010101080002010104000000000000000F0905
+          0405080E00000000070303040F0000000000000E010101040F050101030E0F03
+          010105000000000000000000000F080201010101070C0F0E0E00000000000000
+          00000F01010107000A0A09040101020C0000000000000000000000000C07070B
+          0996120F6F568D7A7D588D8E1E67674063785F9A7A67A58DA27A4E3F64245259
+          9A9144307B7D287D821D0B0D090B06070E00000000000000000000000000AA7A
+          8D7A452855A5000000457A599A000000000000009A7A455630AA930000000000
+          00001E52246F1E0000008B5559685991446800000000000000000000000B0101
+          01030101010700000000080101020D0000000A05060606060602010101070606
+          060607070E000000050101020E00000009010101080002010103000000000000
+          0D0301010101010109000000060101020F0000000000000F010101040E050101
+          020E0F040101050F000000000C0D0C0D0C0D0E0B0907090E00080101010B0000
+          000803030303030101010104040408070101010D000000000000000000000000
+          0B07080C0D130D9BA8454C30A555304A7B8C8C2463653FA0457C283552454D65
+          637AA0352E497A552E8F494452A10D0F0C0D08070C0000000000000000000000
+          0000494448527A856F240000008F55599A0000000000007A59A59A9A9A67592E
+          0000000000001E2E6782930000941E839A8D24578D7A00000000000000000000
+          0000030101010101010D00000000090101020D00000006010101010101010101
+          01010101010101010C000000040101020E0000000A0101010800010101040000
+          0000000E0201010101010101010B0000060101020F0000000000000F01010103
+          0F050101020E0F03010105000000000701010101010101020301090000070101
+          010A0000000601010101010101010101010104070101020C0000000000000000
+          000000000B06090F0E0909A649566F93000F00940000001E568359A07D7B6E68
+          407A56498D0F009300000000001F6F6F8242170A0D0F08070B00000000000000
+          0000000000007B8D676941AA7D000000002367569A00000000007D4594000000
+          00001E8E7A00000000001E2E244000000000359A4478007A2300000000000000
+          000000000000060101010101050F00000000080101020D000000060101010101
+          0101010101010101010101010D000000050101020E000000090101010A000201
+          0104000000000008010101020A04010101040000050101020F0000000000000E
+          010101030F040101020E0F030101050000000003010101010101010101010809
+          02010101010B0000000601010101010101010101010104070101020D00000000
+          00000000000000000C06090F0F000B9C2E1E9A7D4C8582376F6F48A500932E1A
+          2E679A7B1E672E9A00528348356F83498544930F669C130F000D08070B000000
+          000000000000000000001B7D93358B1E452E0000009367859300000000245800
+          000000000094009A451E0000000093303093000000248D676F4483947D000000
+          000000000000000000000E0101010101080000070101010101010D0000000701
+          020202010101010101010101020202020C000000040101020E0000000A010101
+          010101010104000000000E030101030F0000060101010D00060101020F000F00
+          00000000000F0F0000000F0F00000E040101050F000000040101010101010101
+          0101080801010101010B0000000A05010101010203010101010308070101020C
+          0000000000000000000000000B0707070C0F0FA22F8C1A8D9131564883484C83
+          597A7D7C5F782B655F28678C6F48498283598E45587B1A4028A20E0F0B070607
+          0B0000000000000000000000000040414083586D7D3094000000946F67527B52
+          2E910F2EA000001B8D83591E2E45407B522E286F9A0000000067598F59865255
+          59000000000000000000000000000001010101010C0000070101010101020D00
+          0000000F0F000A0101010101010101040F0F0F0F00000000050101020E000000
+          09010101010101010103000000000D010101060000000A0101010D0006010101
+          0404070F00000000000000000000000000000F03010105000000000401010107
+          0A0A07010101080801010101010A000000000A01010104000007010101090007
+          0101010D0000000000000000000000000B070706070A0D1F5C3F8567676F8535
+          5959465983824A7D78614D4F617D6F8348826F6F35484E86A0524B6586240D08
+          070707070D00000000000000000000000000A0307D8D6F455924000000000000
+          9A557A1E248F28785E1A00917851767C938D1F5235A09A000000000000005952
+          1E2E456788000000000000000000000000000004010101020E00000601010101
+          01020D0000000000000C02010101010101010101060000000000000005010102
+          0E0000000A010101010101010104000000000E020101020E0000050101010E00
+          060101010101040000000000000000000000000000000F030101050F00000004
+          0101010C00000B010101070F0E060101010B00000000070101010E0000000101
+          010400080101020C0000000000000000000000000D070707070611A73D78701E
+          A84F3F787878787878783E8C767D8C525F7E643F78787878787878641F933665
+          3D9DB206070707070E00000000000000000000000000A54A67459A93557D0000
+          00000000678C000F6E8D487878858F51787879280055A500A0561B0000000000
+          00551AA34C9A7D2E00000000000000000000000000000009010101020E00000D
+          0A0B050101020D000000000000050101010800000D010101010D000000000000
+          040101020E000000090101010408010101040000000000080101010106020101
+          01040F00060101010101040F00000000000000000000000000000F0301010500
+          0000000401010101010101010101080C06030101010B00000000060101010E00
+          000F010101030F080101020D0000000000000000000000000D07070707070797
+          64785F2430767878517878787851654577596F674E443C787851787878517865
+          67A5613F611C1407070707070E0000000000000000000000000000947A935935
+          9A8D7C000000007D4E2E7D597E1E006F517851788677777B0055400000248E93
+          000000002E598D5567A0408F0000000000000000000000000000000A01010105
+          0F0000000000090101010D00000000000F04010105000000000C0101010A0000
+          0000000005010101090A090D0A0101010900020101040000000F090501010101
+          0101010101040800060101010707090000000B08090809080908090809090802
+          010105000000000401010101010101010101080801010101010B000000000801
+          01010900000C0101010600070101020C0000000000000000000000000E070707
+          07070707723F776E743E7978785178517851654451597A6F6131647878787851
+          787878785F703D782A070707070707070F000000000000000000000000000093
+          28947D7D3556591A0000287D40526F529A52000F6F78784C244E787B00594500
+          0000528D930000002482562445701B7A0000000000000000000000000000000C
+          01010106000000000000080101020D00000000000F040101040F0000000A0101
+          010900000000000005010101010101060A0101010800020101030000000E0301
+          01010101010101010101020E0601010200000000000005010101010101010101
+          010101010101050F0000000401010101010101010101080801010101010A0000
+          00000B01010101080A030101010900070101020C000000000000000000000000
+          00090707070707146A3F51657879787851787878517888007B7C522E8DA06F3F
+          79785178785178793F6579787F140706060707090F0000000000000000000000
+          000000937AA0837D676F679400677D00005967002E670000934862249462772F
+          008E917B0000002E8E2E7B9A8D52946752558F21000000000000000000000000
+          0000000C01010109000000000000080101020D00000000000F06010101080D0E
+          0B010101010E00000000000F05010101010101080A0101010800020101040000
+          000F030101010101010101010101020E060101020F0000000000060101010101
+          0101010101010101010105000000000401010104050504010101080B05020101
+          010B0000000000060101010101010101040F00070101020C0000000000000000
+          00000000000B070608080B1797637851785178517878517878657000287B7B8C
+          1A008865517878517878785178513F61A4170A090908070B0000000000000000
+          0000000000000094306D6E1E30007D457D628D5556379AA08352000000942400
+          935F785F673024302F0000007A6F30488D7D835E006F8C8D0000000000000000
+          000000000000000C01020109000000000000090102020D0000000000000D0201
+          0101010101010101060000000000000005010201020201070B02020109000202
+          01050000000F040303030201010102030303030F070101030F00000000000701
+          02020102010201020102020102010700000000040202010E00000E0101010800
+          00090102010B00000000000F05010101010101040E0000080102020D00000000
+          0000000000000000000E07080D0D0E0914333F78787878785178785178792D7B
+          8C218CA07D28657878517878517878787878784719070A0E0F08070D00000000
+          000000000000000000000094307D93678883288245227A4A7CA5685952A50000
+          0000000093627878557BA5008D7D00A88D1B7A358C4C30860064001E00000000
+          00000000000000000000000F0C0D0C0F0000000000000E0C0C0D000000000000
+          00000A0201010101010101050F000000000000000E0C0D0C0D0C0C0E0F0D0C0C
+          0E000D0C0D0D000000000E0E0E0E0B010101060F0E0E0E000E0D0D0D00000000
+          00000E0C0D0C0D0C0D0C0D0C0D0C0D0C0D0C0F000000000D0C0C0D0F00000F0C
+          0D0C0E00000E0C0D0C0F0000000000000F0905030404080F0000000E0D0D0D0F
+          000000000000000000000000000007080B080B0C08A44F785178517878785178
+          7878794E38467A3056703E79787878517878517851786398140B09080A070800
+          00000000000000000000000000000000009A24696F59456FAA945530007B6F9A
+          1E520000000000001B895186528C4000947D45561B7D8F6F419F863024860000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000C0602010101040A0000000000000000000000000000000000
+          0000000000000000000000000000000000000E0605050B000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000F0F0F0F000000000000
+          0000000000000000000000000000000000000B07070F0C0A0916903F78787878
+          78517851787851496768A07DA5363E79787851787851785178783314B2090A0F
+          0A060B0000000000000000000000000000000000001E6722358D2E2E2E55592E
+          A0359300242E000000000000936278626730A50000A0499A687D004059415267
+          5944000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000E0C0C0D0F0000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000007080C070C0C0A1672
+          3F795178517878785178784E52001A001D6F3E78517878785178787878720717
+          0B0C090A07070000000000000000000000000000000000000000557D8E1E8E7E
+          5267564559A000001F52000000000000935F787855284000001A7D5285240000
+          7D6F947D55A00000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000B06060C0A
+          0C0C15984F3F78787851787878517878632E941E60787978785178787851783F
+          879714960F090C08070C0000000000000000000000000000000000000000526D
+          4C1F2E4C5F5582491E000000A352000000939A931E5F786D1E8DA5000000A286
+          457D1E0000526E28000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000000000000000000000F
+          08070D0D0A0B0BB3274F785178785178517878784A1A59A55665517851787851
+          7878786427190B080B0E0907070F000000000000000000000000000000000000
+          00002E8E6FA055837A52A07D861E0000242E000094555F4C8651777A008F2400
+          00004055528F852400007A457D52000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000C07070A0C0C0E0814274F3F785178787878517864A5368C56655178
+          78785178783F4D201409000D080B08070C000000000000000000000000000000
+          00000000004045931E7C6D247D836E447D9F1A931E520000934A77647764647D
+          004524009A2EAA2E4559836FA0000045458B401B000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000A07080C0C0A0D0C14065D787878517851785178647A57
+          7878787851787878763807160B0C080F0D07070A000000000000000000000000
+          00000000000000002485488E6D5F551A224C486F52227D7D52A2000000A57A67
+          AA677A1E0055A83044A02493584A591E8324417A306D677E4000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000F0806080B0C0A0807B0167F4D783F78787878
+          786537393F51787978783F4D7FAD1709080E0B090A07080F0000000000000000
+          00000000000000000000005291A093457E40A25900596F7D67567A5F77457A30
+          249A0F24A01B931E7A59226E8B30677D2E7B40A07A6E7A8C8D94004059000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000E0807090A0606090A0807063372
+          3F3F7878513F83837878783E3F7490981617070E0C090E0A06070E0000000000
+          0000000000000000000000000000938D1F008C3094944459A08D7D005F528628
+          A0A0487C2E556E7A7A6D597A216FA30024597D7DA252A056287B7B5530A05900
+          7D00000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000000000D08070706080E0E0E
+          09070707A4294F767876517876764F81A40614070A950A0A0D0C0807080D0000
+          000000000000000000000000000000000000407A00308D00938F2E9A3059449A
+          7B55225230598D45A3A06D1E1E6F401A7D45566D5952451E52A25967A0824524
+          564C1A9A59000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000000000000000E080706
+          0C0E0D090E0D09081414061CA4A44327A4200614140A090C0B0C0C0A0C080608
+          0D00000000000000000000000000000000000000000022525230009A45520000
+          A87A67289486246F4C8230A5318B7A677A2E4E8C417A885F45A0481B7DA31B00
+          007B527D9A00A8592E0000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000E08070709090900090C090A080E140807170714110C07070E0B0C0E0C0A0A
+          0707080F000000000000000000000000000000000000000000009A6F8D00947D
+          5200000000000059946D7A9483552E7D7A9349307C88A2558E2E7C451EA5558D
+          8E0000001E67825230867A1B0000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000A0707060B0B070C070C0E090E0C090F0C0C0B0A06070C0A09
+          0D090707070A00000000000000000000000000000000000000000000000000A5
+          55285552000000000000001B6F7C451F522E59006F35A045551E305900567B7D
+          248E8D56000000002E6264554000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000D080707060B0C0B0C0C060E0D0F0C0B0E080B07
+          070B0C09070707080E0000000000000000000000000000000000000000000000
+          00000000009A00000000000000000000942E94598D7A52459A7B000000008C24
+          3067408F44941B00000000002445590000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000C080707060A070C0F090D0B0D07
+          0E070C070608080607080C0F0000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000000001B306E007C45557A00
+          0052568D8C00677C000000000000000000949400000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000D09070707070707
+          0808090708070707070707080E00000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          406E2E00001E912E000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000F0C
+          0B09080707070707070708090B0C0F0000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000E0E0D0D0D0D0D0D0E0000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000000000000000000000}
+      end
+    end
+  end
+end

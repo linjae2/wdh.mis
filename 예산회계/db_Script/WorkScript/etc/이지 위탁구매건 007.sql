@@ -1,0 +1,38 @@
+--단가계약명세.
+SELECT DEPT_CD,
+FROM GEUNCNDT
+WHERE EZTRAN = 'Y'
+GROUP BY DEPT_CD
+
+
+-- 계약 납품지시공통 / 명세
+-- 일반계약건
+SELECT *
+FROM GECDCMNT M, GECDDETT D
+WHERE M.CONT_SEND_CD = D.CONT_SEND_CD
+AND M.DEPT_CD = D.DEPT_CD
+AND M.YR = D.YR
+AND M.SEQ = D.SEQ
+AND ISNULL(M.CONT_CLS,'2') = '1'  --1: 일반계약 2 : 단가계약
+AND D.YR = '2005'
+AND M.CONT_SEND_CD = 'N' -- R: 납품지시 N: 계약정보
+AND M.PUTIN_NO IS NULL
+--AND D.EZTRAN = 'Y'
+
+-- 입고자료.
+SELECT *
+FROM GEMDPIDT
+WHERE YR = '2005'
+
+
+
+
+-- 계약 납품지시 공통
+-- 일반계약건의 이전전송건 입고번호.
+SELECT PUTIN_NO
+FROM GECDCMNT M
+WHERE YR='2005'
+AND CONT_CLS = '1'
+AND ISNULL(PUTIN_NO,'*') LIKE 'A%'
+
+

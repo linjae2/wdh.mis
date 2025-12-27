@@ -1,0 +1,1647 @@
+object GA8001S: TGA8001S
+  Left = 127
+  Top = 172
+  Width = 965
+  Height = 600
+  Caption = 'GA8001S '#51649#51333'/'#51649#44553#48324'/'#48512#49436#48324' '#51221#50896#46321#47197#44288#47532
+  Color = clBtnFace
+  Font.Charset = HANGEUL_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = #44404#47548#52404
+  Font.Style = []
+  FormStyle = fsMDIChild
+  OldCreateOrder = True
+  Position = poScreenCenter
+  Visible = True
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Splitter1: TSplitter
+    Left = 547
+    Top = 41
+    Width = -1
+    Height = 532
+    Beveled = True
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 957
+    Height = 41
+    Align = alTop
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    object bbt_close: TBitBtn
+      Left = 554
+      Top = 8
+      Width = 100
+      Height = 25
+      Caption = #51333#47308'(&X)'
+      TabOrder = 4
+      OnClick = bbt_closeClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+    end
+    object bbt_find: TBitBtn
+      Left = 16
+      Top = 8
+      Width = 100
+      Height = 25
+      Caption = #51312#54924'(&F)'
+      TabOrder = 0
+      OnClick = bbt_findClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000120B0000120B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333300000000
+        0000333377777777777733330FFFFFFFFFF033337F3FFF3F3FF733330F000F0F
+        00F033337F777373773733330FFFFFFFFFF033337F3FF3FF3FF733330F00F00F
+        00F033337F773773773733330FFFFFFFFFF033337FF3333FF3F7333300FFFF00
+        F0F03333773FF377F7373330FB00F0F0FFF0333733773737F3F7330FB0BF0FB0
+        F0F0337337337337373730FBFBF0FB0FFFF037F333373373333730BFBF0FB0FF
+        FFF037F3337337333FF700FBFBFB0FFF000077F333337FF37777E0BFBFB000FF
+        0FF077FF3337773F7F37EE0BFB0BFB0F0F03777FF3733F737F73EEE0BFBF00FF
+        00337777FFFF77FF7733EEEE0000000003337777777777777333}
+      NumGlyphs = 2
+    end
+    object bbt_delete: TBitBtn
+      Left = 341
+      Top = 8
+      Width = 100
+      Height = 25
+      Caption = #49325#51228'(&D)'
+      TabOrder = 2
+      OnClick = bbt_deleteClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000130B0000130B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        3333333333333333FF3333333333333003333333333333377F33333333333307
+        733333FFF333337773333C003333307733333777FF333777FFFFC0CC03330770
+        000077777FF377777777C033C03077FFFFF077FF77F777FFFFF7CC00000F7777
+        777077777777777777773CCCCC00000000003777777777777777333330030FFF
+        FFF03333F77F7F3FF3F7333C0C030F00F0F03337777F7F77373733C03C030FFF
+        FFF03377F77F7F3F333733C03C030F0FFFF03377F7737F733FF733C000330FFF
+        0000337777F37F3F7777333CCC330F0F0FF0333777337F737F37333333330FFF
+        0F03333333337FFF7F7333333333000000333333333377777733}
+      NumGlyphs = 2
+    end
+    object bbt_save: TBitBtn
+      Left = 441
+      Top = 8
+      Width = 100
+      Height = 25
+      Caption = #51200#51109'(&S)'
+      TabOrder = 3
+      OnClick = bbt_saveClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        04000000000000010000130B0000130B00001000000000000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333330070
+        7700333333337777777733333333008088003333333377F73377333333330088
+        88003333333377FFFF7733333333000000003FFFFFFF77777777000000000000
+        000077777777777777770FFFFFFF0FFFFFF07F3333337F3333370FFFFFFF0FFF
+        FFF07F3FF3FF7FFFFFF70F00F0080CCC9CC07F773773777777770FFFFFFFF039
+        99337F3FFFF3F7F777F30F0000F0F09999937F7777373777777F0FFFFFFFF999
+        99997F3FF3FFF77777770F00F000003999337F773777773777F30FFFF0FF0339
+        99337F3FF7F3733777F30F08F0F0337999337F7737F73F7777330FFFF0039999
+        93337FFFF7737777733300000033333333337777773333333333}
+      NumGlyphs = 2
+    end
+    object bbt_Clear: TBitBtn
+      Left = 128
+      Top = 8
+      Width = 100
+      Height = 25
+      Caption = 'Clear'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = bbt_ClearClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000D80E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFFFFFFFBFBFBFFFFFFFFFFFFFBFBFBFFFFFFF000000000000FFFFFFBFBFBF
+        FFFFFFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFFFFF
+        FFBFBFBFFFFFFFBFBFBFFFFFFFFFFFFF000000FFFF00000000FFFFFFFFFFFFBF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFFFFFFFBFBFBFFFFFFFBFBFBFFFFFFF
+        FFFFFFBFBFBFFFFFFFBFBFBF000000FFFF007F7F00000000BFBFBFFFFFFFFFFF
+        FFBFBFBFBFBFBF000000BFBFBF000000000000000000000000000000000000FF
+        FFFFFFFFFFBFBFBF000000FFFF007F7F007F7F00000000000000000000BFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBF
+        BFFFFFFF000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBF7F7F7F7F7F7F7F7F7F
+        000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFF0000000000007F7F7F7F7F7F7F7F7F000000FF
+        FF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFBFBFBFBFBFBF0000007F7F000000007F7F7F7F7F7F000000FFFF007F7F
+        7F7F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF00000000
+        0000000000000000FFFF007F7F000000007F7F7F000000FFFF000000007F7F00
+        000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF007F7F00000000000000FFFF007F7F007F7F00000000BF
+        BFBFFFFFFFBFBFBFBFBFBF000000BFBFBF000000FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF007F7F007F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFF
+        FFBFBFBFBFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFF007F
+        7F007F7F7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBF
+        BFBFBF000000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF0000007F7F007F7F7F7F7F
+        7F7F7F7F000000FFFF007F7F007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF00
+        0000BFBFBFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFF7F7F7F7F7F7F7F7F7F
+        7F7F7F000000FFFF007F7F00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBF
+        BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F000000FFFF00000000BFBFBFFFFFFFBFBFBFBFBFBF000000BFBFBFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000000
+        00000000000000FFFFFFFFFFFFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+    end
+    object bbt_input: TBitBtn
+      Left = 241
+      Top = 8
+      Width = 100
+      Height = 25
+      Caption = #52628#44032'(&N)'
+      TabOrder = 5
+      OnClick = bbt_inputClick
+      Glyph.Data = {
+        6E040000424D6E04000000000000360000002800000013000000120000000100
+        18000000000038040000CE0E0000C40E00000000000000000000BFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBF7F
+        7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F
+        7F7F7FBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBF
+        BFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBFBFBFBF00
+        0000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBFBFBFBF000000BFBF
+        BFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBF
+        BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFF000000BFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        000000BFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BF
+        BFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBF
+        BFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBF
+        BFBFBF000000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBFBFBFBFBFBFBFBFBFBFBF00
+        0000BFBFBFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFF000000FFFFFF7F7F7FBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBF
+        BFBFBFBFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+        00007F7F7FBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBF
+        BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000BFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000BFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBFBF
+        BFBFBFBFBFBFBFBFBFBFBFBFBFBFBF000000}
+    end
+  end
+  object Panel2: TPanel
+    Left = 0
+    Top = 41
+    Width = 326
+    Height = 532
+    Align = alLeft
+    Caption = 'Panel2'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+    object tv_List: TTreeView
+      Left = 1
+      Top = 19
+      Width = 324
+      Height = 512
+      Align = alClient
+      Color = clWhite
+      Images = imgList
+      Indent = 19
+      ReadOnly = True
+      TabOrder = 0
+      OnClick = tv_ListClick
+      OnCollapsed = tv_ListCollapsed
+      OnExpanded = tv_ListExpanded
+    end
+    object Panel3: TPanel
+      Left = 1
+      Top = 1
+      Width = 324
+      Height = 18
+      Align = alTop
+      Caption = #51649#51333'/'#51649#44553' '#49440#53469'    ('#51221#50896'/'#54788#50896')'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clNavy
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+    end
+  end
+  object Panel4: TPanel
+    Left = 546
+    Top = 41
+    Width = 411
+    Height = 532
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = 'Panel4'
+    TabOrder = 2
+    object Panel5: TPanel
+      Left = 0
+      Top = 0
+      Width = 411
+      Height = 115
+      Align = alTop
+      TabOrder = 0
+      object Label2: TLabel
+        Left = 204
+        Top = 50
+        Width = 60
+        Height = 13
+        Caption = #51201#50857#51068#51088
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object Label1: TLabel
+        Left = 8
+        Top = 83
+        Width = 45
+        Height = 13
+        Caption = #51221#50896#49688
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object Label3: TLabel
+        Left = 182
+        Top = 83
+        Width = 15
+        Height = 13
+        Caption = #47749
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object Label4: TLabel
+        Left = 8
+        Top = 50
+        Width = 46
+        Height = 13
+        Caption = #48512'  '#49436
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object Label7: TLabel
+        Left = 204
+        Top = 83
+        Width = 60
+        Height = 13
+        Caption = #45572#51201#51221#50896
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object Label8: TLabel
+        Left = 356
+        Top = 85
+        Width = 15
+        Height = 13
+        Caption = #47749
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object dblkcb_COST: TDBLookupComboBox
+        Left = 57
+        Top = 45
+        Width = 139
+        Height = 21
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        KeyField = 'CCD'
+        ListField = 'CODNAME'
+        TabOrder = 2
+        OnEnter = dblkcb_COSTEnter
+      end
+      object cbb_Dept: TComboBox
+        Left = 57
+        Top = 45
+        Width = 139
+        Height = 21
+        Color = 14548991
+        DropDownCount = 30
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = []
+        ImeMode = imSHanguel
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        ItemHeight = 13
+        ParentFont = False
+        TabOrder = 3
+        TabStop = False
+        OnClick = cbb_DeptClick
+        OnExit = cbb_DeptExit
+        OnKeyPress = cbb_DeptKeyPress
+      end
+      object dtp_Date: TDateTimePicker
+        Left = 272
+        Top = 46
+        Width = 96
+        Height = 21
+        Date = 36291.873493287040000000
+        Time = 36291.873493287040000000
+        DateFormat = dfLong
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        TabOrder = 5
+        TabStop = False
+        OnChange = dtp_DateChange
+      end
+      object dbe_DTE: TDBEdit
+        Left = 272
+        Top = 46
+        Width = 78
+        Height = 21
+        DataField = 'DTE'
+        DataSource = DS3
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        TabOrder = 4
+      end
+      object GroupBox1: TGroupBox
+        Left = 471
+        Top = 34
+        Width = 452
+        Height = 83
+        Ctl3D = False
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clNavy
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentCtl3D = False
+        ParentFont = False
+        TabOrder = 1
+        Visible = False
+        object Label10: TLabel
+          Left = 10
+          Top = 21
+          Width = 60
+          Height = 13
+          Caption = #51649#51333#44396#48516
+        end
+        object Label11: TLabel
+          Left = 231
+          Top = 21
+          Width = 60
+          Height = 13
+          Caption = #51649#44553#44396#48516
+        end
+        object Label5: TLabel
+          Left = 10
+          Top = 53
+          Width = 61
+          Height = 13
+          Caption = #51221' '#50896' '#49688
+        end
+        object Label6: TLabel
+          Left = 231
+          Top = 53
+          Width = 60
+          Height = 13
+          Caption = #51201#50857#51068#51088
+        end
+        object ed_JobType: TEdit
+          Left = 76
+          Top = 17
+          Width = 140
+          Height = 19
+          TabStop = False
+          Color = clBtnFace
+          Font.Charset = HANGEUL_CHARSET
+          Font.Color = clBlue
+          Font.Height = -13
+          Font.Name = #44404#47548#52404
+          Font.Style = []
+          ImeName = #54620#44397#50612'('#54620#44544')'
+          ParentFont = False
+          ReadOnly = True
+          TabOrder = 0
+        end
+        object ed_POSRK: TEdit
+          Left = 298
+          Top = 17
+          Width = 141
+          Height = 19
+          TabStop = False
+          Color = clBtnFace
+          Font.Charset = HANGEUL_CHARSET
+          Font.Color = clBlue
+          Font.Height = -13
+          Font.Name = #44404#47548#52404
+          Font.Style = []
+          ImeName = #54620#44397#50612'('#54620#44544')'
+          ParentFont = False
+          ReadOnly = True
+          TabOrder = 1
+        end
+        object DBEdit1: TDBEdit
+          Left = 298
+          Top = 49
+          Width = 80
+          Height = 19
+          Color = clBtnFace
+          DataField = 'DTE'
+          Font.Charset = HANGEUL_CHARSET
+          Font.Color = clBlue
+          Font.Height = -13
+          Font.Name = #44404#47548#52404
+          Font.Style = []
+          ImeName = #54620#44397#50612'('#54620#44544')'
+          ParentFont = False
+          ReadOnly = True
+          TabOrder = 2
+        end
+      end
+      object ed_Nusuck: TEdit
+        Left = 272
+        Top = 79
+        Width = 79
+        Height = 21
+        Color = clBtnFace
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clRed
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = []
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        ParentFont = False
+        ReadOnly = True
+        TabOrder = 7
+      end
+      object dbe_CAPA: TDBEdit
+        Left = 57
+        Top = 79
+        Width = 116
+        Height = 21
+        DataField = 'CAPA_CNT'
+        DataSource = DS3
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        MaxLength = 5
+        TabOrder = 6
+      end
+      object Panel8: TPanel
+        Left = 1
+        Top = 1
+        Width = 409
+        Height = 37
+        Align = alTop
+        Color = clGray
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        object Label9: TLabel
+          Left = 15
+          Top = 12
+          Width = 174
+          Height = 13
+          Caption = #51649#51333'/'#51649#44553#51032' '#48512#49436#48324' '#51221#50896
+        end
+        object Label13: TLabel
+          Left = 206
+          Top = 12
+          Width = 46
+          Height = 13
+          Caption = #48512'  '#49436
+        end
+        object dblkcb_DEPT: TDBLookupComboBox
+          Left = 256
+          Top = 7
+          Width = 140
+          Height = 21
+          Color = clSilver
+          Font.Charset = HANGEUL_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = #44404#47548#52404
+          Font.Style = [fsBold]
+          ImeName = #54620#44397#50612'('#54620#44544')'
+          KeyField = 'DEPT_CD'
+          ListField = 'DEPT_NM'
+          ListSource = DS4
+          ParentFont = False
+          TabOrder = 0
+          TabStop = False
+          OnClick = dblkcb_DEPTClick
+        end
+      end
+    end
+    object Panel9: TPanel
+      Left = 0
+      Top = 115
+      Width = 411
+      Height = 417
+      Align = alClient
+      BevelOuter = bvNone
+      Caption = 'Panel9'
+      TabOrder = 1
+      object DBGrid1: TDBGrid
+        Left = 0
+        Top = 0
+        Width = 411
+        Height = 417
+        Align = alClient
+        Color = clSilver
+        DataSource = DS3
+        Font.Charset = HANGEUL_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = #44404#47548#52404
+        Font.Style = []
+        ImeName = #54620#44397#50612'('#54620#44544')'
+        Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+        ParentFont = False
+        ReadOnly = True
+        TabOrder = 0
+        TitleFont.Charset = HANGEUL_CHARSET
+        TitleFont.Color = clNavy
+        TitleFont.Height = -13
+        TitleFont.Name = #44404#47548#52404
+        TitleFont.Style = [fsBold]
+        Columns = <
+          item
+            Expanded = False
+            FieldName = 'DEPT_LK'
+            Width = 191
+            Visible = True
+          end
+          item
+            Expanded = False
+            FieldName = 'DTE'
+            Width = 85
+            Visible = True
+          end
+          item
+            Expanded = False
+            FieldName = 'CAPA_CNT'
+            Title.Caption = #51221#50896#49688
+            Width = 92
+            Visible = True
+          end>
+      end
+    end
+  end
+  object Panel6: TPanel
+    Left = 326
+    Top = 41
+    Width = 221
+    Height = 532
+    Align = alLeft
+    Caption = 'Panel6'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    object Panel7: TPanel
+      Left = 1
+      Top = 1
+      Width = 219
+      Height = 18
+      Align = alTop
+      Caption = #48512'   '#49436
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clNavy
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+    end
+    object lb_Part: TListBox
+      Left = 1
+      Top = 19
+      Width = 219
+      Height = 512
+      Align = alClient
+      Color = clWhite
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = []
+      ImeName = #54620#44397#50612'('#54620#44544')'
+      ItemHeight = 13
+      ParentFont = False
+      TabOrder = 1
+      OnClick = lb_PartClick
+    end
+  end
+  object pl_Wait: TPanel
+    Left = 366
+    Top = 226
+    Width = 253
+    Height = 56
+    BevelInner = bvLowered
+    BevelWidth = 2
+    Caption = 'pl_Wait'
+    Color = 8421631
+    TabOrder = 4
+    Visible = False
+    object Label17: TLabel
+      Left = 77
+      Top = 23
+      Width = 160
+      Height = 13
+      Caption = #51088#47308#51312#54924' '#51473' '#51077#45768#45796'...'
+      Font.Charset = HANGEUL_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = #44404#47548#52404
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object Animate1: TAnimate
+      Left = 17
+      Top = 5
+      Width = 16
+      Height = 16
+      Active = True
+      CommonAVI = aviFindComputer
+      StopFrame = 8
+    end
+  end
+  object dbe_CAPA1: TDBEdit
+    Left = 388
+    Top = 148
+    Width = 140
+    Height = 21
+    Color = clBtnFace
+    DataField = 'CAPA_CNT'
+    Font.Charset = HANGEUL_CHARSET
+    Font.Color = clBlue
+    Font.Height = -13
+    Font.Name = #44404#47548#52404
+    Font.Style = []
+    ImeName = #54620#44397#50612'('#54620#44544')'
+    ParentFont = False
+    ReadOnly = True
+    TabOrder = 5
+    Visible = False
+  end
+  object DS3: TDataSource
+    DataSet = CDSet3
+    Left = 346
+    Top = 301
+  end
+  object EP1: TEnteraProvider
+    DeleteRPC.Index = 10
+    DeleteRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptOldValue
+      end>
+    InsertRPC.Index = 8
+    InsertRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'NM'
+        ParamType = ptNewValue
+      end>
+    SelectRPC.Attributes = [raIdempotent]
+    SelectRPC.Index = 30
+    SelectRPC.Name = 'gaa_sel_CCCODEST8000'
+    SelectRPC.Params = <
+      item
+        DataType = dtString
+        FieldName = '<'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iDTE'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'Rows'
+        ParamType = ptOutput
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'CCD'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'CODNAME'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'CAPASUM'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'CNT'
+        ParamType = ptColumn
+      end>
+    UpdateRPC.Index = 9
+    UpdateRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'NM'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptOldValue
+      end>
+    Left = 32
+    Top = 72
+  end
+  object DS1: TDataSource
+    DataSet = CDSet1
+    Left = 112
+    Top = 72
+  end
+  object DS2: TDataSource
+    DataSet = CDSet2
+    Left = 112
+    Top = 174
+  end
+  object EP2: TEnteraProvider
+    DeleteRPC.Index = 11
+    DeleteRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptOldValue
+      end>
+    InsertRPC.Index = 9
+    InsertRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'NM'
+        ParamType = ptNewValue
+      end>
+    SelectRPC.Attributes = [raIdempotent]
+    SelectRPC.Index = 31
+    SelectRPC.Name = 'gaa_sel_CCCODEST8001'
+    SelectRPC.Params = <
+      item
+        DataType = dtString
+        FieldName = '<'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iDTE'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'Rows'
+        ParamType = ptOutput
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'NM'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'CAPASUM'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'CNT'
+        ParamType = ptColumn
+      end>
+    UpdateRPC.Index = 10
+    UpdateRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'NM'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptOldValue
+      end>
+    Left = 32
+    Top = 174
+  end
+  object imgList: TImageList
+    Left = 530
+    Top = 331
+    Bitmap = {
+      494C010104000500040010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      0000000000003600000028000000400000002000000001001000000000000010
+      0000000000000000000000000000000000000000000000000000FF7FFF7FFF7F
+      FF7FFF7FFF7F00000000FF7FFF7FFF7FFF7F00000000FF7FFF7FFF7FFF7FFF7F
+      FF7FFF7FFF7F00000000FF7F00000000000000000000FF7FFF7FFC7FFB7FFB7F
+      FB7FFC7FFB7FFB7FFB7FFC7FFB7FFB7FFB7FFC7FFB7FFB7FFB7FFC7FFB7FFB7F
+      FB7FFC7FFB7FFB7FFB7FFC7FFB7FFB7F00000000000000000000FF7FFF7FFF7F
+      FF7FFF7FFF7FFF7FFF7F0000FF7F00000000FF7FFF7FFF7FFF7FFF7FFF7FFF7F
+      FF7FFF7FFF7FFF7F0000FF7FFF7FFF7FFF7FFF7F0000FF7FFF7FFB7FFB7FFB7F
+      FB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7F
+      FB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7F00009452945200000000FF7FFF7FFF7F
+      FF7FFF7FFF7FFF7FFF7FFF7F0000FF7FFF7FFF7FFF7FFF7FFF7FFF7FFF7FFF7F
+      FF7FFF7FFF7FFF7FFF7F0000FF7FFF7FFF7FFF7F0000FF7FFF7FFB7F00000000
+      00000000FB7FFC7FFB7FFB7F000000000000FB7FFB7FFC7F0000FB7FFB7FFC7F
+      FB7F000000000000FB7FFB7FFB7FFC7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7F0000FB7FFB7FFB7F
+      0000FB7FFB7FFB7F0000FB7FFB7FFB7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7F0000FC7FFB7FFB7F
+      FB7FFC7FFB7FFB7F0000FC7FFB7FFB7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7F0000FB7FFB7FFB7F
+      FB7F000000000000FB7FFB7FFB7FFB7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFC7F0000FB7FFB7FFC7F
+      0000FB7FFB7FFC7FFB7FFB7FFB7FFC7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7F00000000FB7FFB7F
+      0000FB7FFB7FFB7F0000FB7FFB7FFB7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7F0000FC7F0000FB7F
+      FB7F000000000000FB7FFC7FFB7FFB7F0000F75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7FFB7FFB7FFB7FFB7F
+      FB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7F0000000000000000000000000000F75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFC7FFB7FFB7FFB7FFC7F
+      FB7FFB7FFB7FFC7FFB7FFB7FFB7FFC7F0000000000000000000000000000F75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7FFB7FFB7FFB7FFB7F
+      FB7FFB7FFB7FFB7FFB7FFB7FFB7FFB7F0000000000000000000000000000F75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EFB7FFB7FFB7FFC7FFB7FFB7F
+      FB7FFC7FFB7FFB7FFB7FFC7FFB7FFB7F0000000000000000000000000000F75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75E000000000000000000007F00
+      000000000000000000000000000000000000000000000000000000000000F75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75E000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000F75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75EF75E
+      F75EF75EF75EF75EF75EF75EF75EF75EF75EF75E000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007F000000000000000000
+      0000FF7FFF7F0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      1F0000001F00000000000000000000000000000000000000000000000000FF7F
+      EF3DEF3DEF3DFF7F000000000000000000000000000000000000000000001F00
+      000000000000000000000000000000000000000000000000000000000000EF3D
+      FF7F00000000000000000000000000000000000000000000000000001F001F00
+      0000FF7F00001F000000000000000000000000000000000000000000EF3DEF3D
+      EF3D0000EF3DEF3DFF7F0000000000000000000000000000000000001F000000
+      1F000000000000000000000000000000000000000000000000000000EF3DEF3D
+      EF3DFF7F000000000000000000000000000000000000000000001F0000000000
+      FF7F0000FF7F00001F0000000000000000000000000000000000EF3DFF7FEF3D
+      0000EF3D0000EF3DEF3DFF7F00000000000000000000000000001F000000FF7F
+      00001F0000000000000000000000000000000000000000000000EF3DEF3D0000
+      EF3DEF3DFF7F0000000000000000000000000000000000001F0000000000FF7F
+      FF7FFF7F0000FF7F00001F0000000000000000000000FF7FEF3DEF3DEF3D0000
+      00000000EF3D0000EF3DEF3DFF7F000000000000000000001F000000FF7FFF7F
+      FF7F00001F00000000000000000000000000000000000000EF3DEF3DEF3DFF7F
+      0000EF3DEF3DFF7F0000000000000000000000001F001F000000FF7FFF7FFF7F
+      FF7FFF7FFF7F0000FF7F00001F00000000000000EF3DEF3DEF3D0000FF7F0000
+      000000000000EF3D0000EF3DEF3DFF7F0000000000001F001F001F000000FF7F
+      FF7FFF7F00001F000000000000000000000000000000EF3D00000000EF3DEF3D
+      FF7F0000EF3DEF3DFF7F00000000000000001F0000000000FF7F0000FF7FFF7F
+      FF7FFF7FFF7FFF7F0000FF7F00001F000000EF3DFF7FEF3D0000EF3D0000FF7F
+      0000000000000000EF3D0000EF3DEF3DFF7F00001F001F001F001F001F000000
+      FF7FFF7FFF7F00001F0000000000000000000000EF3D0000000000000000EF3D
+      EF3DFF7F0000EF3DEF3DFF7F00000000000000000000FF7FFF7FFF7F0000FF7F
+      FF7FFF7FFF7FFF7FFF7F0000FF7F00001F00EF3DEF3D000000000000EF3D0000
+      FF7F0000000000000000EF3D0000EF3DEF3D0F001F001F001F001F001F001F00
+      0000FF7FFF7FFF7F00001F00000000000000EF3DFF7F00000000000000000000
+      EF3DEF3DFF7F0000EF3DEF3DFF7F000000000000FF7FFF7FFF7FFF7FFF7F0000
+      FF7FFF7FFF7FFF7FFF7FFF7F0000FF7F0000EF3D0000FF7F000000000000EF3D
+      0000FF7F0000000000000000EF3D0000EF3D1F000F001F001F001F001F001F00
+      1F000000FF7FFF7FFF7F00001F0000000000EF3DEF3DFF7F000000000000FF7F
+      0000EF3DEF3DFF7F0000EF3DEF3DFF7F000000000000FF7FFF7FFF7FFF7FFF7F
+      0000FF7FFF7FFF7FFF7FFF7FFF7F000000000000EF3D0000FF7F000000000000
+      EF3D0000FF7F000000000000FF7FEF3D000000001F000F001F001F0000001F00
+      1F001F000000FF7FFF7FFF7F00001F0000000000EF3DEF3DFF7F0000EF3D0000
+      0000FF7FEF3DEF3DFF7F0000EF3DEF3D0000000000000000FF7FFF7FFF7FFF7F
+      FF7F0000FF7FFF7FFF7F000000000000000000000000EF3D0000FF7F00000000
+      0000EF3D0000FF7FFF7FEF3DEF3D00000000000000001F000F001F001F001F00
+      00001F001F000000FF7F00001F000000000000000000EF3DEF3DFF7F00000000
+      EF3DFF7F0000EF3DEF3DEF3DEF3D000000000000000000000000FF7FFF7FFF7F
+      FF7FFF7F0000000000000000000000000000000000000000EF3D0000FF7F0000
+      00000000EF3DEF3DEF3D00000000000000000000000000001F000F001F000000
+      00001F001F001F0000000000000000000000000000000000EF3DEF3DFF7FEF3D
+      EF3D000000000000EF3DFF7F00000000000000000000000000000000FF7FFF7F
+      FF7F000000000000000000000000000000000000000000000000EF3D0000FF7F
+      FF7FEF3D000000000000000000000000000000000000000000001F000F001F00
+      1F001F001F001F001F0000000000000000000000000000000000EF3DEF3DFF7F
+      000000000000FF7FEF3D00000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000000EF3DEF3D
+      EF3D00000000000000000000000000000000000000000000000000001F000F00
+      1F001F001F001F000000000000000000000000000000000000000000EF3DEF3D
+      FF7F0000EF3DEF3D000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001F00
+      0F001F000000000000000000000000000000000000000000000000000000EF3D
+      EF3DEF3D00000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000424D3E000000000000003E000000
+      2800000040000000200000000100010000000000000100000000000000000000
+      000000000000000000000000FFFFFF0000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000FFFFFF3FFFFFFFFFFE3FFC1FFDFFFCFF
+      F81FF88FF8FFF87FF40FF147F07FF23FE007C3A3E03FE11F80038BD1C01FD88F
+      400115E8800FBC4700003AF400073E2300005D7A00031D118001AEB980018B09
+      C003D743C003C643E00FEB8FE00FE0E7F07FF47FF00FF1CFF8FFF8FFF81FF89F
+      FFFFFFFFFC7FFC7FFFFFFFFFFFFFFFFF00000000000000000000000000000000
+      000000000000}
+  end
+  object EP3: TEnteraProvider
+    DeleteRPC.Index = 148
+    DeleteRPC.Name = 'gaa_del_GACAPACT'
+    DeleteRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DTE'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DEPT_CD'
+        ParamType = ptOldValue
+      end>
+    InsertRPC.Index = 65
+    InsertRPC.Name = 'gaa_ins_GACAPACT'
+    InsertRPC.Params = <
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DTE'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DEPT_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'CAPA_CNT'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'EDIT_ID'
+        ParamType = ptNewValue
+      end>
+    SelectRPC.Attributes = [raIdempotent]
+    SelectRPC.Index = 30
+    SelectRPC.Name = 'gaa_sel_GACAPACT'
+    SelectRPC.Params = <
+      item
+        DataType = dtString
+        FieldName = 'JOBTYPE_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iJOBTYPE_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtString
+        FieldName = 'POSRK_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iPOSRK_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtString
+        FieldName = 'DEPT_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iDEPT_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtString
+        FieldName = 'JOBTYPE_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iJOBTYPE_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtString
+        FieldName = 'POSRK_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iPOSRK_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtString
+        FieldName = 'DEPT_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iDEPT_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'Rows'
+        ParamType = ptOutput
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DTE'
+        ParamType = ptColumn
+      end
+      item
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DEPT_CD'
+        ParamType = ptColumn
+      end
+      item
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptColumn
+      end
+      item
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptColumn
+      end
+      item
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'CAPA_CNT'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'EDIT_ID'
+        ParamType = ptColumn
+      end>
+    UpdateRPC.Index = 104
+    UpdateRPC.Name = 'gaa_upd_GACAPACT'
+    UpdateRPC.Params = <
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'CAPA_CNT'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DTE'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'EDIT_ID'
+        ParamType = ptNewValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DTE'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'JOBTYPE_CD'
+        ParamType = ptOldValue
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'POSRK_CD'
+        ParamType = ptOldValue
+      end>
+    Left = 266
+    Top = 301
+  end
+  object EP4: TEnteraProvider
+    SelectRPC.Attributes = [raIdempotent]
+    SelectRPC.Index = 31
+    SelectRPC.Name = 'gaa_sel_GACAPACTDEPT'
+    SelectRPC.Params = <
+      item
+        DataType = dtString
+        FieldName = 'A.JOBTYPE_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iJOBTYPE_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtString
+        FieldName = 'A.POSRK_CD'
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'iPOSRK_CD'
+        ParamType = ptInput
+      end
+      item
+        DataType = dtInteger
+        FieldType = ftInteger
+        ParamName = 'Rows'
+        ParamType = ptOutput
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DEPT_CD'
+        ParamType = ptColumn
+      end
+      item
+        DataType = dtString
+        FieldSize = 20
+        FieldType = ftString
+        ParamName = 'DEPT_NM'
+        ParamType = ptColumn
+      end>
+    Left = 265
+    Top = 409
+  end
+  object DS4: TDataSource
+    DataSet = CDSet4
+    Left = 349
+    Top = 407
+  end
+  object CDSet1: TADOQuery
+    Connection = GADMCOS.ADOConn
+    CursorType = ctStatic
+    Parameters = <
+      item
+        Name = 'IN_DATE'
+        Size = -1
+        Value = Null
+      end>
+    SQL.Strings = (
+      'SELECT'
+      #9'A.CCD'#9#9#9'CCD,'
+      #9'A.CODNAME'#9#9'CODNAME,'
+      #9'ISNULL(D.CAPASUM,0)'#9'CAPASUM,'
+      '            COUNT(E.ID)'#9#9'CNT'
+      'FROM CCCODEST A,'
+      '  (SELECT F.JOBTYPE_CD, SUM(F.CAPA_CNT) CAPASUM FROM GACAPADT F,'
+      '    ( SELECT JOBTYPE_CD,POSRK_CD, MAX(DTE) DTEMAX FROM GACAPADT'
+      '      WHERE DTE <=ISNULL(:IN_DATE, DTE) '
+      '      GROUP BY JOBTYPE_CD,POSRK_CD) G'
+      '  WHERE F.JOBTYPE_CD = G.JOBTYPE_CD'
+      '  AND F.POSRK_CD = G.POSRK_CD'
+      '  AND F.DTE = G.DTEMAX'
+      '  GROUP BY F.JOBTYPE_CD) D, GAINSAMT E'
+      'WHERE A.CODEGUBN = '#39'005'#39
+      'AND   A.CCD *= D.JOBTYPE_CD '
+      'AND   A.CCD *= E.JOBTYPE_CD '
+      'AND   (E.RET_DTE IS NULL OR DATALENGTH(E.RET_DTE) = 0)'
+      
+        'AND   A.CCD NOT IN ('#39'11'#39','#39'12'#39','#39'20'#39','#39'23'#39','#39'91'#39','#39'99'#39','#39'Z01'#39','#39'Z02'#39','#39'Z' +
+        '03'#39','#39'Z04'#39','#39'Z05'#39')'
+      'AND   A.CCD NOT LIKE '#39'Z%'#39
+      'AND   A.YN = '#39'Y'#39
+      'GROUP BY A.CCD,A.CODNAME,D.CAPASUM')
+    Left = 72
+    Top = 71
+    object CDSet1CCD: TStringField
+      FieldName = 'CCD'
+    end
+    object CDSet1CODNAME: TStringField
+      FieldName = 'CODNAME'
+    end
+    object CDSet1CAPASUM: TBCDField
+      FieldName = 'CAPASUM'
+      Precision = 32
+      Size = 0
+    end
+    object CDSet1CNT: TIntegerField
+      FieldName = 'CNT'
+    end
+  end
+  object CDSet2: TADOQuery
+    Connection = GADMCOS.ADOConn
+    DataSource = DS1
+    Parameters = <
+      item
+        Name = 'IN_DATE'
+        Size = -1
+        Value = Null
+      end>
+    SQL.Strings = (
+      'SELECT'
+      '    A.JOBTYPE_CD            JOBTYPE_CD,'
+      '    A.POSRK_CD'#9#9' POSRK_CD,'
+      '    A.NM    '#9#9' NM,'
+      '    ISNULL(D.CAPASUM, 0) CAPASUM,'
+      '    COUNT(E.ID)'#9#9' CNT'
+      'FROM GAJOBPOT A,'
+      
+        '  (SELECT F.JOBTYPE_CD,F.POSRK_CD, F.CAPA_CNT CAPASUM FROM GACAP' +
+        'ADT F,'
+      '    ( SELECT JOBTYPE_CD,POSRK_CD, MAX(DTE) DTEMAX FROM GACAPADT'
+      '      WHERE DTE <= ISNULL(:IN_DATE, DTE)'
+      '      GROUP BY JOBTYPE_CD,POSRK_CD) G'
+      '  WHERE F.JOBTYPE_CD = G.JOBTYPE_CD'
+      '  AND F.POSRK_CD     = G.POSRK_CD'
+      '  AND F.DTE          = G.DTEMAX'
+      '  ) D, GAINSAMT E'
+      'WHERE A.JOBTYPE_CD *= D.JOBTYPE_CD'
+      'AND   A.JOBTYPE_CD *= E.JOBTYPE_CD'
+      'AND   A.POSRK_CD   *= E.POSRK_CD'
+      'AND   A.POSRK_CD   *= D.POSRK_CD'
+      'AND   (E.RET_DTE IS NULL OR DATALENGTH(E.RET_DTE) = 0)'
+      'GROUP BY A.JOBTYPE_CD,A.POSRK_CD,A.NM,D.CAPASUM'
+      'ORDER BY CONVERT(INTEGER, A.JOBTYPE_CD), A.POSRK_CD')
+    Left = 72
+    Top = 175
+    object CDSet2JOBTYPE_CD: TStringField
+      FieldName = 'JOBTYPE_CD'
+    end
+    object CDSet2POSRK_CD: TStringField
+      FieldName = 'POSRK_CD'
+    end
+    object CDSet2NM: TStringField
+      FieldName = 'NM'
+    end
+    object CDSet2CAPASUM: TBCDField
+      FieldName = 'CAPASUM'
+      Precision = 12
+      Size = 0
+    end
+    object CDSet2CNT: TIntegerField
+      FieldName = 'CNT'
+    end
+  end
+  object CDSet4: TADOQuery
+    Connection = GADMCOS.ADOConn
+    CursorType = ctStatic
+    Parameters = <
+      item
+        Name = 'IN_JOBTYPE_CD'
+        Size = -1
+        Value = Null
+      end
+      item
+        Name = 'IN_POSRK_CD'
+        Size = -1
+        Value = Null
+      end>
+    SQL.Strings = (
+      'SELECT'#9
+      '      DISTINCT A.DEPT_CD'#9'  DEPT_CD,'
+      '      B.DEPT_NM'#9'              DEPT_NM'
+      'FROM GACAPACT A, CCDEPART B'
+      'WHERE A.JOBTYPE_CD =  :IN_JOBTYPE_CD'
+      'AND   A.POSRK_CD      =  :IN_POSRK_CD'
+      'AND   A.DEPT_CD         = B.DEPT_CD'
+      'ORDER BY B.DEPT_NM')
+    Left = 306
+    Top = 407
+    object CDSet4DEPT_CD: TStringField
+      FieldName = 'DEPT_CD'
+      Size = 10
+    end
+    object CDSet4DEPT_NM: TStringField
+      FieldName = 'DEPT_NM'
+    end
+  end
+  object CDSet3: TADOQuery
+    Connection = GADMCOS.ADOConn
+    BeforeInsert = CDSet3BeforeInsert
+    AfterInsert = CDSet3AfterInsert
+    Parameters = <
+      item
+        Name = 'IN_JOBTYPE_CD'
+        Size = -1
+        Value = Null
+      end
+      item
+        Name = 'IN_POSRK_CD'
+        Size = -1
+        Value = Null
+      end
+      item
+        Name = 'IN_DEPT_CD'
+        Size = -1
+        Value = Null
+      end>
+    SQL.Strings = (
+      'SELECT'
+      '    DTE,              /*Y*/   /*'#51068#51088'*/'
+      '    DEPT_CD,      /*Y*/   /*'#52293#51076#54924#44228#45800#50948#53076#46300'*/'
+      '    JOBTYPE_CD, /*Y*/   /*'#51649#51333#53076#46300'*/'
+      '    POSRK_CD,    /*Y*/   /*'#51649#44553#53076#46300'*/'
+      '    ISNULL(CAPA_CNT,0)   CAPA_CNT,'
+      '    EDIT_ID'
+      'FROM GACAPACT'
+      'WHERE JOBTYPE_CD = :IN_JOBTYPE_CD'
+      'AND   POSRK_CD      = :IN_POSRK_CD'
+      'AND   DEPT_CD         = :IN_DEPT_CD'
+      'ORDER BY DTE DESC')
+    Left = 304
+    Top = 301
+    object CDSet3DTE: TStringField
+      DisplayLabel = #51201#50857#51068#51088
+      FieldName = 'DTE'
+      EditMask = '!9999-99-99;0; '
+    end
+    object CDSet3JOBTYPE_CD: TStringField
+      FieldName = 'JOBTYPE_CD'
+    end
+    object CDSet3POSRK_CD: TStringField
+      FieldName = 'POSRK_CD'
+    end
+    object CDSet3CAPA_CNT: TBCDField
+      FieldName = 'CAPA_CNT'
+      Precision = 12
+      Size = 0
+    end
+    object CDSet3EDIT_ID: TStringField
+      FieldName = 'EDIT_ID'
+    end
+    object CDSet3DEPT_CD: TStringField
+      FieldName = 'DEPT_CD'
+    end
+    object CDSet3DEPT_LK: TStringField
+      DisplayLabel = #48512#49436#47749
+      FieldKind = fkLookup
+      FieldName = 'DEPT_LK'
+      LookupDataSet = GADMCOS.CDSet099
+      LookupKeyFields = 'CCD'
+      LookupResultField = 'CODNAME'
+      KeyFields = 'DEPT_CD'
+      Size = 30
+      Lookup = True
+    end
+    object CDSet3CalcSum: TIntegerField
+      FieldKind = fkCalculated
+      FieldName = 'CalcSum'
+      Calculated = True
+    end
+  end
+end
